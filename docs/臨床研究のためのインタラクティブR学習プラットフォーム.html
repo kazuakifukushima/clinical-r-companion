@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>r学習プラットフォーム – Clinical R Companion</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b337f537912f5ab074b938eebad4c5d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Clinical R Companion</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./table1.html" aria-current="page"> 
+<span class="menu-text">記述統計</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./data_handling.html"> 
+<span class="menu-text">データハンドリング</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./hypothesis_testing.html"> 
+<span class="menu-text">仮説検定</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./visualization.html"> 
+<span class="menu-text">可視化</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./advanced_plots.html"> 
+<span class="menu-text">高度な可視化</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./survival.html"> 
+<span class="menu-text">生存時間解析</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./regression.html"> 
+<span class="menu-text">多変量解析</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./psm.html"> 
+<span class="menu-text">傾向スコアマッチング</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./gallery.html"> 
+<span class="menu-text">ギャラリー</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 1: Rの基礎と統計</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">はじめに (Introduction)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_loading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">データの読み込み (Data Loading)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_handling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">データハンドリング (Data Handling)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./table1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">記述統計 (Descriptive Statistics)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hypothesis_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">仮説検定 (Hypothesis Testing)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 2: 論文品質の可視化</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">可視化 (Visualization)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./advanced_plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高度な可視化 (Advanced Plots)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ggplot_customization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">グラフのカスタマイズ (ggplot2 Customization)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 3: 回帰分析と因果推論</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linear_regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">線形回帰 (Linear Regression)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">多変量解析 (Multivariable Analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./psm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">傾向スコアと因果推論 (Causal Inference)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 4: 専門的な解析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./survival.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">生存時間解析 (Survival Analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./meta_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">メタアナリシス (Meta-analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./roc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">診断検査の精度評価 (ROC/AUC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sample_size.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">サンプルサイズ計算 (Sample Size)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 5: リソースとレポート</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reporting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">レポート作成と再現性 (Reporting)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">必須パッケージと学習ガイド (Resources)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">お役立ち情報 (Information)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ギャラリー (Gallery)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#要件定義書臨床研究のためのインタラクティブr学習プラットフォーム" id="toc-要件定義書臨床研究のためのインタラクティブr学習プラットフォーム" class="nav-link active" data-scroll-target="#要件定義書臨床研究のためのインタラクティブr学習プラットフォーム">要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム</a>
+  <ul class="collapse">
+  <li><a href="#プロジェクト概要" id="toc-プロジェクト概要" class="nav-link" data-scroll-target="#プロジェクト概要">1. プロジェクト概要</a>
+  <ul class="collapse">
+  <li><a href="#背景" id="toc-背景" class="nav-link" data-scroll-target="#背景">1.1 背景</a></li>
+  <li><a href="#目的" id="toc-目的" class="nav-link" data-scroll-target="#目的">1.2 目的</a></li>
+  <li><a href="#ターゲットユーザー" id="toc-ターゲットユーザー" class="nav-link" data-scroll-target="#ターゲットユーザー">1.3 ターゲットユーザー</a></li>
+  </ul></li>
+  <li><a href="#システムアーキテクチャ" id="toc-システムアーキテクチャ" class="nav-link" data-scroll-target="#システムアーキテクチャ">2. システムアーキテクチャ</a>
+  <ul class="collapse">
+  <li><a href="#技術スタック" id="toc-技術スタック" class="nav-link" data-scroll-target="#技術スタック">2.1 技術スタック</a></li>
+  <li><a href="#データフロー" id="toc-データフロー" class="nav-link" data-scroll-target="#データフロー">2.2 データフロー</a></li>
+  </ul></li>
+  <li><a href="#機能要件-functional-requirements" id="toc-機能要件-functional-requirements" class="nav-link" data-scroll-target="#機能要件-functional-requirements">3. 機能要件 (Functional Requirements)</a>
+  <ul class="collapse">
+  <li><a href="#インタラクティブ実行環境-the-playground" id="toc-インタラクティブ実行環境-the-playground" class="nav-link" data-scroll-target="#インタラクティブ実行環境-the-playground">3.1 インタラクティブ実行環境 (The Playground)</a></li>
+  <li><a href="#動的シミュレーション-interactive-widgets" id="toc-動的シミュレーション-interactive-widgets" class="nav-link" data-scroll-target="#動的シミュレーション-interactive-widgets">3.2 動的シミュレーション (Interactive Widgets)</a></li>
+  <li><a href="#辞書検索機能-the-gallery" id="toc-辞書検索機能-the-gallery" class="nav-link" data-scroll-target="#辞書検索機能-the-gallery">3.3 辞書・検索機能 (The Gallery)</a></li>
+  </ul></li>
+  <li><a href="#カリキュラムコンテンツ要件" id="toc-カリキュラムコンテンツ要件" class="nav-link" data-scroll-target="#カリキュラムコンテンツ要件">4. カリキュラム・コンテンツ要件</a>
+  <ul class="collapse">
+  <li><a href="#level-1-導入と記述統計の極意重点拡充" id="toc-level-1-導入と記述統計の極意重点拡充" class="nav-link" data-scroll-target="#level-1-導入と記述統計の極意重点拡充">【Level 1: 導入と記述統計の極意】(重点拡充)</a></li>
+  <li><a href="#level-2-論文クオリティの可視化" id="toc-level-2-論文クオリティの可視化" class="nav-link" data-scroll-target="#level-2-論文クオリティの可視化">【Level 2: 論文クオリティの可視化】</a></li>
+  <li><a href="#level-3-統計解析とモデリング" id="toc-level-3-統計解析とモデリング" class="nav-link" data-scroll-target="#level-3-統計解析とモデリング">【Level 3: 統計解析とモデリング】</a></li>
+  </ul></li>
+  <li><a href="#uiux-デザイン要件" id="toc-uiux-デザイン要件" class="nav-link" data-scroll-target="#uiux-デザイン要件">5. UI/UX デザイン要件</a>
+  <ul class="collapse">
+  <li><a href="#ナビゲーション構造" id="toc-ナビゲーション構造" class="nav-link" data-scroll-target="#ナビゲーション構造">5.1 ナビゲーション構造</a></li>
+  <li><a href="#学習体験フロー" id="toc-学習体験フロー" class="nav-link" data-scroll-target="#学習体験フロー">5.2 学習体験フロー</a></li>
+  </ul></li>
+  <li><a href="#非機能要件" id="toc-非機能要件" class="nav-link" data-scroll-target="#非機能要件">6. 非機能要件</a></li>
+  <li><a href="#開発ロードマップ" id="toc-開発ロードマップ" class="nav-link" data-scroll-target="#開発ロードマップ">7. 開発ロードマップ</a>
+  <ul class="collapse">
+  <li><a href="#phase-1-mvp-minimum-viable-product" id="toc-phase-1-mvp-minimum-viable-product" class="nav-link" data-scroll-target="#phase-1-mvp-minimum-viable-product">Phase 1: MVP (Minimum Viable Product)</a></li>
+  <li><a href="#phase-2-コンテンツ拡充" id="toc-phase-2-コンテンツ拡充" class="nav-link" data-scroll-target="#phase-2-コンテンツ拡充">Phase 2: コンテンツ拡充</a></li>
+  <li><a href="#phase-3-完成と公開" id="toc-phase-3-完成と公開" class="nav-link" data-scroll-target="#phase-3-完成と公開">Phase 3: 完成と公開</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<hr>
+<section id="要件定義書臨床研究のためのインタラクティブr学習プラットフォーム" class="level1">
+<h1>要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム</h1>
+<p><strong>プロジェクト名:</strong> Clinical R Companion (CRC)</p>
+<p><strong>バージョン:</strong> 2.0 (最終決定版)</p>
+<p><strong>作成日:</strong> 2026年2月7日</p>
+<hr>
+<section id="プロジェクト概要" class="level2">
+<h2 class="anchored" data-anchor-id="プロジェクト概要">1. プロジェクト概要</h2>
+<section id="背景" class="level3">
+<h3 class="anchored" data-anchor-id="背景">1.1 背景</h3>
+<p>臨床医にとって、統計解析ソフト（SPSS等）は高額であり、Rは無料だが学習コスト（環境構築、エラー対応）が高い。既存のR学習サイトはエンジニア向けが多く、医学論文に必要な「Table 1作成」「生存時間解析」「多変量解析」への最短ルートが示されていない。</p>
+</section>
+<section id="目的" class="level3">
+<h3 class="anchored" data-anchor-id="目的">1.2 目的</h3>
+<ul>
+<li><p><strong>Zero Setup:</strong> ブラウザを開くだけでRが動く環境を提供し、環境構築の壁をなくす。</p></li>
+<li><p><strong>Clinical Oriented:</strong> 医学論文（NEJM/Lancet等）のQualityに準拠した図表作成をゴールとする。</p></li>
+<li><p><strong>Interactive Learning:</strong> コードを「読む」だけでなく、ブラウザ上で「動かし」「書き換える」体験を提供する。</p></li>
+</ul>
+</section>
+<section id="ターゲットユーザー" class="level3">
+<h3 class="anchored" data-anchor-id="ターゲットユーザー">1.3 ターゲットユーザー</h3>
+<ul>
+<li><p><strong>Level 1 (初学者):</strong> Excelしか使ったことがない医師。データの読み込みとTable 1作成が目標。</p></li>
+<li><p><strong>Level 2 (中級者):</strong> 基本的な検定はできるが、ggplot2での作図やデータの整形（Cleaning）に苦戦している医師。</p></li>
+<li><p><strong>Level 3 (上級者):</strong> 複雑なモデリング（Cox回帰、傾向スコア）や多重代入法を行いたい医師。</p></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="システムアーキテクチャ" class="level2">
+<h2 class="anchored" data-anchor-id="システムアーキテクチャ">2. システムアーキテクチャ</h2>
+<section id="技術スタック" class="level3">
+<h3 class="anchored" data-anchor-id="技術スタック">2.1 技術スタック</h3>
+<ul>
+<li><p><strong>フレームワーク:</strong> Quarto (v1.4以降)</p></li>
+<li><p><strong>実行エンジン:</strong> WebR (WebAssembly版 R) / Shinylive</p>
+<ul>
+<li><em>サーバーサイドでのR処理は行わず、全てユーザーのブラウザ内で完結させる。</em></li>
+</ul></li>
+<li><p><strong>ホスティング:</strong> GitHub Pages (無料・高速・セキュア)</p></li>
+<li><p><strong>デザイン:</strong> Bootstrap 5 (Quarto標準) + Custom CSS</p></li>
+</ul>
+</section>
+<section id="データフロー" class="level3">
+<h3 class="anchored" data-anchor-id="データフロー">2.2 データフロー</h3>
+<ol type="1">
+<li><p>ユーザーがブラウザでアクセス。</p></li>
+<li><p>WebAssemblyバイナリがダウンロードされ、ブラウザ内でR環境が起動。</p></li>
+<li><p>ユーザーがコードを実行 → ブラウザ内で計算 → 結果（図表）を表示。</p></li>
+<li><p><em>※ユーザーのローカルデータ（Excel等）を読み込む機能も実装するが、データは外部サーバーには送信されない（プライバシー保護）。</em></p></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="機能要件-functional-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="機能要件-functional-requirements">3. 機能要件 (Functional Requirements)</h2>
+<section id="インタラクティブ実行環境-the-playground" class="level3">
+<h3 class="anchored" data-anchor-id="インタラクティブ実行環境-the-playground">3.1 インタラクティブ実行環境 (The Playground)</h3>
+<ul>
+<li><p><strong>Live Code Block:</strong></p>
+<ul>
+<li><p>「Run Code」ボタンで実行可能。</p></li>
+<li><p>コードの編集が可能（書き換えて再実行できる）。</p></li>
+<li><p>実行結果（コンソール出力、プロット、HTMLテーブル）を直下に表示。</p></li>
+</ul></li>
+<li><p><strong>Data Sandbox:</strong></p>
+<ul>
+<li><p>練習用データセット（<code>trial</code>, <code>lung</code> 等）をプリロード済み。</p></li>
+<li><p>ユーザーが自身のExcelファイルをドラッグ＆ドロップで読み込める機能。</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="動的シミュレーション-interactive-widgets" class="level3">
+<h3 class="anchored" data-anchor-id="動的シミュレーション-interactive-widgets">3.2 動的シミュレーション (Interactive Widgets)</h3>
+<p>コードを書かずにスライダーやボタンで統計概念を理解する機能。</p>
+<ul>
+<li><p><strong>正規分布チェッカー:</strong> ヒストグラムのビン幅を変更したり、対数変換のON/OFFを切り替える。</p></li>
+<li><p><strong>Table 1 カスタマイザー:</strong> 「P値あり/なし」「平均値/中央値」をチェックボックスで切り替え、リアルタイムで表とコードを生成する。</p></li>
+</ul>
+</section>
+<section id="辞書検索機能-the-gallery" class="level3">
+<h3 class="anchored" data-anchor-id="辞書検索機能-the-gallery">3.3 辞書・検索機能 (The Gallery)</h3>
+<ul>
+<li><p><strong>逆引き検索:</strong> 「箱ひげ図」「カプランマイヤー」「ロジスティック回帰」等のキーワード検索。</p></li>
+<li><p><strong>Copy to Clipboard:</strong> ワンクリックでコードをコピー。</p></li>
+<li><p><strong>エラー翻訳集:</strong> 典型的なエラーメッセージと対処法のデータベース。</p></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="カリキュラムコンテンツ要件" class="level2">
+<h2 class="anchored" data-anchor-id="カリキュラムコンテンツ要件">4. カリキュラム・コンテンツ要件</h2>
+<section id="level-1-導入と記述統計の極意重点拡充" class="level3">
+<h3 class="anchored" data-anchor-id="level-1-導入と記述統計の極意重点拡充">【Level 1: 導入と記述統計の極意】(重点拡充)</h3>
+<section id="rの作法とデータハンドリング-tidyverse" class="level4">
+<h4 class="anchored" data-anchor-id="rの作法とデータハンドリング-tidyverse">4.1 Rの作法とデータハンドリング (Tidyverse)</h4>
+<ul>
+<li><p><strong>基本概念:</strong> オブジェクト指向、パイプ演算子 <code>|&gt;</code>。</p></li>
+<li><p><strong>データ整形 (dplyr):</strong></p>
+<ul>
+<li><p><code>filter</code> (除外基準の適用)</p></li>
+<li><p><code>select</code> (変数の選択)</p></li>
+<li><p><code>mutate</code> (計算とカテゴリー化: <code>if_else</code>, <code>case_when</code>)</p></li>
+<li><p><code>factor</code> (名義変数の順序付け: 重症度 I -&gt; II -&gt; III)</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="記述統計とtable-1-deep-dive" class="level4">
+<h4 class="anchored" data-anchor-id="記述統計とtable-1-deep-dive">4.2 記述統計とTable 1 (Deep Dive)</h4>
+<ul>
+<li><p><strong>データの健康診断:</strong> <code>skimr</code> パッケージによる欠測・外れ値の視覚的確認。</p></li>
+<li><p><strong>正規性の判断:</strong> ヒストグラム、Q-Qプロット、Shapiro-Wilk検定の使い分け。</p>
+<ul>
+<li><em>Demo:</em> 外れ値が平均値と中央値に与える影響のシミュレーション。</li>
+</ul></li>
+<li><p><strong>Table 1 作成 (gtsummary):</strong></p>
+<ul>
+<li><p><code>tbl_summary</code> の基本。</p></li>
+<li><p>連続量の使い分け（正規分布ならMean±SD、非正規ならMedian[IQR]）。</p></li>
+<li><p>検定の自動適用 (<code>add_p</code>) と手動設定（t検定 vs Wilcoxon）。</p></li>
+<li><p>論文用フォーマットへの調整（桁数、ラベル、脚注）。</p></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="level-2-論文クオリティの可視化" class="level3">
+<h3 class="anchored" data-anchor-id="level-2-論文クオリティの可視化">【Level 2: 論文クオリティの可視化】</h3>
+<section id="ggplot2-完全攻略" class="level4">
+<h4 class="anchored" data-anchor-id="ggplot2-完全攻略">4.3 ggplot2 完全攻略</h4>
+<ul>
+<li><p><strong>Grammar of Graphics:</strong> キャンバス＋幾何学オブジェクト＋テーマ。</p></li>
+<li><p><strong>必須グラフ:</strong></p>
+<ul>
+<li><p>箱ひげ図＋ドットプロット (<code>geom_boxplot</code> + <code>geom_jitter</code>)</p></li>
+<li><p>散布図＋回帰直線・信頼区間 (<code>geom_smooth</code>)</p></li>
+<li><p>積み上げ棒グラフ（割合の比較）</p></li>
+<li><p>エラーバー付き棒グラフ</p></li>
+</ul></li>
+<li><p><strong>論文対応:</strong></p>
+<ul>
+<li><p><code>ggpubr</code> によるP値の自動描画。</p></li>
+<li><p><code>theme_classic()</code> 等のスタイル適用。</p></li>
+<li><p><code>ggsave()</code> による高解像度 (300dpi/TIFF) 保存。</p></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="level-3-統計解析とモデリング" class="level3">
+<h3 class="anchored" data-anchor-id="level-3-統計解析とモデリング">【Level 3: 統計解析とモデリング】</h3>
+<section id="比較検定と解釈" class="level4">
+<h4 class="anchored" data-anchor-id="比較検定と解釈">4.4 比較検定と解釈</h4>
+<ul>
+<li><p><strong>検定フローチャート:</strong> データの種類（連続/名義/生存）に応じた検定の選び方。</p></li>
+<li><p><strong>2群・多群検定:</strong> t検定、Mann-Whitney U、カイ二乗、Fisher、ANOVA、Kruskal-Wallis。</p></li>
+</ul>
+</section>
+<section id="多変量解析-multivariable-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="多変量解析-multivariable-analysis">4.5 多変量解析 (Multivariable Analysis)</h4>
+<ul>
+<li><p><strong>線形・ロジスティック回帰:</strong> <code>lm</code>, <code>glm</code> の使い方。</p></li>
+<li><p><strong>モデル評価:</strong> AIC, 多重共線性 (VIF)。</p></li>
+<li><p><strong>結果の表作成:</strong> <code>tbl_regression</code> によるOdds Ratio / 95% CI の算出と整形。</p></li>
+</ul>
+</section>
+<section id="生存時間解析-survival-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="生存時間解析-survival-analysis">4.6 生存時間解析 (Survival Analysis)</h4>
+<ul>
+<li><p><strong>カプランマイヤー法:</strong> <code>survfit</code>, <code>ggsurvplot</code> (Risk table付き)。</p></li>
+<li><p><strong>Log-rank検定:</strong> 群間比較。</p></li>
+<li><p><strong>Cox比例ハザードモデル:</strong> <code>coxph</code> によるハザード比の算出と、比例ハザード性の検証。</p></li>
+</ul>
+</section>
+<section id="発展advanced" class="level4">
+<h4 class="anchored" data-anchor-id="発展advanced">4.7 発展（Advanced）</h4>
+<ul>
+<li><p><strong>欠測値処理:</strong> <code>mice</code> による多重代入法。</p></li>
+<li><p><strong>傾向スコア:</strong> <code>MatchIt</code> によるマッチング解析。</p></li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="uiux-デザイン要件" class="level2">
+<h2 class="anchored" data-anchor-id="uiux-デザイン要件">5. UI/UX デザイン要件</h2>
+<section id="ナビゲーション構造" class="level3">
+<h3 class="anchored" data-anchor-id="ナビゲーション構造">5.1 ナビゲーション構造</h3>
+<ul>
+<li><p><strong>Left Sidebar:</strong> 全カリキュラムのツリー構造（Level 1 -&gt; 2 -&gt; 3）。</p></li>
+<li><p><strong>Top Navbar:</strong></p>
+<ul>
+<li><p><strong>Home:</strong> 概要とスタートガイド。</p></li>
+<li><p><strong>Gallery:</strong> グラフから探せる逆引き図鑑。</p></li>
+<li><p><strong>Cheatsheet:</strong> 印刷用PDF配布。</p></li>
+</ul></li>
+<li><p><strong>Right Sidebar:</strong> ページ内の見出し移動。</p></li>
+</ul>
+</section>
+<section id="学習体験フロー" class="level3">
+<h3 class="anchored" data-anchor-id="学習体験フロー">5.2 学習体験フロー</h3>
+<ol type="1">
+<li><p><strong>Read:</strong> 概念の短い解説（数式は最小限）。</p></li>
+<li><p><strong>Try:</strong> ブラウザ上のエディタでコードを実行（初期コードは入力済み）。</p></li>
+<li><p><strong>Modify:</strong> 「色を変えてみよう」「変数を年齢からBMIに変えてみよう」という課題。</p></li>
+<li><p><strong>Copy:</strong> 完成したコードをコピーして自分の研究に使う。</p></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="非機能要件" class="level2">
+<h2 class="anchored" data-anchor-id="非機能要件">6. 非機能要件</h2>
+<ul>
+<li><p><strong>レスポンシブ対応:</strong> iPad等のタブレットでもコード実行・閲覧が可能であること。</p></li>
+<li><p><strong>パフォーマンス:</strong> WebAssemblyの初回ロード時間を短縮するため、Service Workerを用いたキャッシュ戦略を実装する。</p></li>
+<li><p><strong>アクセシビリティ:</strong> カラーユニバーサルデザイン（色覚多様性に配慮したグラフ配色の推奨）を取り入れる。</p></li>
+<li><p><strong>保守:</strong> コンテンツはMarkdown (<code>.qmd</code>) で記述し、医師自身が容易に修正・追記できるようにする。</p></li>
+</ul>
+<hr>
+</section>
+<section id="開発ロードマップ" class="level2">
+<h2 class="anchored" data-anchor-id="開発ロードマップ">7. 開発ロードマップ</h2>
+<section id="phase-1-mvp-minimum-viable-product" class="level3">
+<h3 class="anchored" data-anchor-id="phase-1-mvp-minimum-viable-product">Phase 1: MVP (Minimum Viable Product)</h3>
+<ul>
+<li><p><strong>期間:</strong> 1週間</p></li>
+<li><p><strong>実装内容:</strong></p>
+<ul>
+<li><p>Quartoウェブサイトの立ち上げ。</p></li>
+<li><p>WebRの組み込み。</p></li>
+<li><p>コンテンツ: 「導入」「Table 1 (基本)」「ggplot2 (箱ひげ図)」のみ。</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="phase-2-コンテンツ拡充" class="level3">
+<h3 class="anchored" data-anchor-id="phase-2-コンテンツ拡充">Phase 2: コンテンツ拡充</h3>
+<ul>
+<li><p><strong>期間:</strong> 2週間</p></li>
+<li><p><strong>実装内容:</strong></p>
+<ul>
+<li><p>記述統計の深掘り（正規性チェック、外れ値デモ）。</p></li>
+<li><p>生存解析、ロジスティック回帰の実装。</p></li>
+<li><p>ギャラリーページの作成。</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="phase-3-完成と公開" class="level3">
+<h3 class="anchored" data-anchor-id="phase-3-完成と公開">Phase 3: 完成と公開</h3>
+<ul>
+<li><p><strong>期間:</strong> 1週間</p></li>
+<li><p><strong>実装内容:</strong></p>
+<ul>
+<li><p>UIの日本語化・洗練。</p></li>
+<li><p>スマホ実機テスト。</p></li>
+<li><p>ユーザーガイド（「自分のデータの読み込み方」）の作成。</p></li>
+</ul></li>
+</ul>
+<hr>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

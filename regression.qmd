@@ -1,0 +1,122 @@
+---
+title: "多変量解析 (Multivariable Analysis)"
+filters:
+  - webr
+---
+
+# ロジスティック回帰 (Logistic Regression)
+
+2値のアウトカム（例：死亡あり/なし、反応あり/なし）に対する因子の影響を調べます。
+交絡因子を調整するために多変量解析を行います。
+
+※ 連続値（血圧や検査値）の解析は **[線形回帰 (Linear Regression)](linear_regression.qmd)** を参照してください。
+
+
+## モデルの作成
+
+腫瘍の反応 (`response`) を、年齢 (`age`) と治療法 (`trt`) で予測するモデルを作ります。
+
+```{webr-r}
+# glm関数 (Generalized Linear Model) を使用
+# family = binomial でロジスティック回帰を指定
+logit_model <- glm(response ~ age + trt, data = trial, family = binomial)
+
+summary(logit_model)
+```
+
+
+## 結果の可視化 (Odds Ratio)
+
+係数 (Log-odds) のままでは解釈しにくいため、オッズ比 (Odds Ratio) に変換して表にします。
+
+```{webr-r}
+library(gtsummary)
+
+logit_model |>
+  tbl_regression(exponentiate = TRUE) |> # オッズ比に変換
+  add_global_p() # 全体的なP値
+
+# モデルの適合度 (Hosmer-Lemeshow Test)
+# P > 0.05 ならばモデルの適合は良好と判断されます。
+# webr::install("ResourceSelection")
+library(ResourceSelection)
+hoslem.test(logit_model$y, fitted(logit_model), g = 10)
+
+```
+
+## モデルの比較 (Univariate vs Multivariable)
+
+論文では、単変量解析（Univariate）と多変量解析（Multivariable）の結果を並べて表示することがよくあります。
+`tbl_merge` を使うと簡単に実現できます。
+
+```{webr-r}
+# 単変量解析の表を作成 (年齢のみ)
+tbl_uni <- glm(response ~ age, data = trial, family = binomial) |>
+  tbl_regression(exponentiate = TRUE)
+
+# 多変量解析の表を作成 (年齢 + 治療)
+tbl_multi <- glm(response ~ age + trt, data = trial, family = binomial) |>
+  tbl_regression(exponentiate = TRUE)
+
+# 2つの表を結合
+tbl_merge(
+  tbls = list(tbl_uni, tbl_multi),
+  tab_spanner = c("**Univariate**", "**Multivariable**")
+)
+```
+
+# 因果推論とDAG (Causal Diagrams)
+
+回帰モデルに含める変数は、ステップワイズ法などの機械的な方法ではなく、**DAG (有向非巡回グラフ)** と臨床知識に基づいて選択することが推奨されています。
+
+`ggdag` パッケージを使ってDAGを描画できます。
+
+```{webr-r}
+# webr::install("ggdag")
+library(ggdag)
+library(ggplot2)
+
+# DAGの定義
+dag <- dagitty::dagitty('dag {
+  Age -> BP
+  Age -> CVD
+  BP -> CVD
+  Smoking -> BP
+  Smoking -> CVD
+}')
+
+# 座標の設定と描画
+tidy_dagitty(dag) |>
+  ggdag() +
+  theme_dag()
+```
+
+この例では、「Smoking」と「Age」が「BP (血圧)」と「CVD (心血管疾患)」の両方に影響する交絡因子であることが視覚化されます。
+
+# ポアソン回帰 (Poisson Regression)
+
+「入院回数」や「イベント発生数」のような **カウントデータ（正の整数）** を解析する場合、ポアソン回帰を用います。
+
+```{webr-r}
+# サンプルデータ作成：患者ごとのイベント発生回数
+# 追跡期間 (person_years) が異なると仮定
+df_count <- data.frame(
+  id = 1:100,
+  treatment = rep(c("A", "B"), each = 50),
+  event_count = rpois(100, lambda = c(rep(2, 50), rep(1, 50))),
+  person_years = runif(100, 1, 5) # 1年〜5年の追跡
+)
+
+# ポアソン回帰
+# オフセット項 offset(log(person_years)) で追跡期間の違いを調整
+pois_model <- glm(event_count ~ treatment + offset(log(person_years)),
+                  data = df_count,
+                  family = poisson)
+
+summary(pois_model)
+
+# 発生率比 (IRR: Incidence Rate Ratio)
+exp(coef(pois_model))
+```
+
+過分散（平均より分散が大きい）がある場合は、**負の二項回帰 (Negative Binomial Regression)** を検討します（`MASS::glm.nb`など）。

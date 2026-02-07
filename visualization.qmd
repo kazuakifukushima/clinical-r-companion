@@ -1,0 +1,242 @@
+---
+title: "可視化 (Visualization)"
+filters:
+  - webr
+---
+
+# ggplot2 による作図
+
+論文品質のグラフを作成するために `ggplot2` を使います。
+
+
+## グラフの分割 (Faceting)
+
+`ggplot2` の真骨頂機能です。データをサブグループごとに分割して並べます。
+「性別ごとに傾向を見たい」「グレードごとに分けたい」といった場合に一瞬で対応できます。
+
+```{webr-r}
+# 必要なパッケージを読み込む
+library(tidyverse)
+library(gtsummary) # trialデータセットを使用するため
+library(patchwork) # グラフの結合に使用
+
+# グレードごとにパネルを分割
+trial |>
+  ggplot(aes(x = age, y = marker, color = trt)) +
+  geom_point() +
+  facet_wrap(~ grade) + # gradeで分割
+  theme_bw() +
+  labs(title = "Marker vs Age by Grade")
+```
+
+
+## 平均値とエラーバー (Mean & Error Bars)
+
+生データ（点）だけでなく、要約値（平均 ± 標準誤差）を重ねて表示すると、傾向がより明確になります。
+
+```{webr-r}
+trial |>
+  ggplot(aes(x = trt, y = marker, fill = trt)) +
+  # 生データをプロット (jitterで重なりを防ぐ)
+  geom_jitter(width = 0.2, alpha = 0.3) +
+  # 平均値と標準誤差 (Mean SE) をプロット
+  stat_summary(fun.data = "mean_se", geom = "errorbar", width = 0.2, size = 1) +
+  stat_summary(fun = "mean", geom = "point", size = 3) +
+  theme_classic() +
+  labs(title = "Marker Level by Treatment (Mean +/- SE)") +
+  guides(fill = "none") # 凡例を消す
+```
+
+## 見た目の調整 (Scales & Themes)
+
+論文用に見た目を整えます。
+
+### 軸と色の調整
+
+```{webr-r}
+trial |>
+  ggplot(aes(x = grade, fill = response_char)) + # response_charは文字型に変換したものと仮定
+  geom_bar(position = "fill") + # 100%積み上げ棒グラフ
+  scale_y_continuous(labels = scales::percent) + # Y軸を％表示に
+  scale_fill_brewer(palette = "Set1") + # カラーパレット変更
+  labs(y = "Percentage", fill = "Response") +
+  theme_minimal()
+```
+
+
+## 基本的なグラフ (Basic & Advanced Plots)
+
+### 棒グラフ (Bar Chart)
+
+**実数 (Count) vs 割合 (Percent)**
+
+`ggplot2` はデフォルトで件数 (count) を集計しますが、割合 (prop) も計算させることができます。
+
+```{webr-r}
+# 左：件数（デフォルト）
+p1 <- ggplot(trial, aes(x = grade)) + 
+  geom_bar(fill = "steelblue") +
+  labs(title = "Count")
+
+# 右：割合（プロポーション）
+p2 <- ggplot(trial, aes(x = grade, y = after_stat(prop), group = 1)) + 
+  geom_bar(fill = "tomato") +
+  scale_y_continuous(labels = scales::percent) +
+  labs(title = "Percentage")
+
+
+library(patchwork) # グラフを並べるパッケージ
+# もしpatchworkが動かない場合は、以下のように個別に表示してください
+# p1
+# p2
+
+p1 + p2
+```
+
+**積み上げ (Stacked) vs 並列 (Dodged)**
+
+グループ分けをする際の配置方法です。
+
+```{webr-r}
+# Stacked (積み上げ) - 割合を見るのに適している
+p3 <- ggplot(trial, aes(x = grade, fill = response_char)) +
+  geom_bar(position = "fill") +
+  labs(title = "Stacked (100%)")
+
+# Dodged (並列) - グループ間の値を比較するのに適している
+p4 <- ggplot(trial, aes(x = grade, fill = response_char)) +
+  geom_bar(position = "dodge") +
+  labs(title = "Dodged")
+
+p3 + p4
+```
+
+
+### 円グラフ (Pie Chart)
+
+`ggplot2` には `geom_pie` は存在しません。棒グラフを極座標 (`coord_polar`) で丸めて作ります。
+※ 統計的には比較が難しいため、棒グラフの方が推奨されることが多いです。
+
+```{webr-r}
+df_pie <- data.frame(
+  group = c("A", "B", "C"),
+  value = c(20, 30, 50)
+)
+
+ggplot(df_pie, aes(x = "", y = value, fill = group)) +
+  geom_bar(stat = "identity", width = 1) +
+  coord_polar("y", start = 0) +
+  theme_void() + # 背景や軸を消す
+  labs(title = "Pie Chart Example")
+```
+
+### 散布図 (Scatter Plot)
+
+2変数の関係を見ます。情報を色や形、大きさで追加できます。
+
+```{webr-r}
+trial |>
+  ggplot(aes(x = age, y = marker)) +
+  geom_point(aes(color = trt, shape = grade), size = 3, alpha = 0.7) +
+  # 回帰直線と信頼区間 ("smooth") を追加
+  geom_smooth(method = "lm", color = "black") + 
+  theme_bw() +
+  labs(title = "Age vs Marker by Treatment & Grade")
+```
+
+### 折れ線グラフ (Line Plot)
+
+時系列データの可視化です。
+
+```{webr-r}
+# 時系列サンプルデータ
+df_time <- data.frame(
+  time = rep(c("T1", "T2", "T3"), 2),
+  group = rep(c("Control", "Treatment"), each = 3),
+  value = c(100, 105, 108, 100, 90, 85)
+)
+
+ggplot(df_time, aes(x = time, y = value, group = group, color = group)) +
+  geom_line(size = 1) +
+  geom_point(size = 3) +
+  labs(title = "Time Course Plot") +
+  theme_classic()
+```
+
+## 箱ひげ図 (Boxplot)
+
+
+年齢の分布を治療群ごとに比較してみましょう。
+
+```{webr-r}
+library(ggplot2)
+
+trial |>
+  ggplot(aes(x = trt, y = age, fill = trt)) +
+  geom_boxplot() +
+  theme_classic() +
+  labs(x = "Treatment", y = "Age (years)")
+```
+
+# 論文用グラフの保存 (Exporting Plots)
+
+作成したグラフを論文投稿用に高解像度で保存する方法です。
+`ggsave` 関数を使います。
+
+```r
+# 直前に表示したプロットを保存
+ggsave("Figure1.tiff", width = 180, height = 120, units = "mm", dpi = 300)
+
+# PDF形式で保存（ベクター画像なので拡大しても劣化しない）
+ggsave("Figure1.pdf", width = 7, height = 5)
+```
+
+## 論文用テーマ (Publication Theme)
+
+毎回 `theme_bw()` や `theme_classic()` を指定して細かい調整をするのは大変です。
+「完全ガイド」でも推奨されている、論文投稿用のカスタムテーマを定義しましょう。
+これをコピーペーストして使えば、一発で整ったグラフになります。
+
+```{webr-r}
+# 論文用カスタムテーマ定義
+theme_publication <- theme_bw() +
+  theme(
+    text = element_text(size = 12, family = "sans"), # フォント
+    plot.title = element_text(size = 14, face = "bold", hjust = 0.5), # タイトル中央寄せ
+    axis.title = element_text(size = 12, face = "bold"),
+    axis.text = element_text(size = 10, color = "black"), # 軸の文字色
+    legend.position = "bottom", # 凡例は下
+    legend.title = element_text(size = 11, face = "bold"),
+    legend.text = element_text(size = 10),
+    panel.grid.minor = element_blank(), # 細かいグリッドは消す
+    strip.background = element_rect(fill = "grey90"), # ファセットの背景
+    strip.text = element_text(face = "bold")
+  )
+
+# テーマを適用してみる
+trial |>
+  ggplot(aes(x = age, y = marker, color = trt)) +
+  geom_point(size = 2, alpha = 0.7) +
+  labs(title = "Publication Ready Plot",
+       x = "Age (years)", y = "Marker Level") +
+  theme_publication +
+  scale_color_brewer(palette = "Set1") # 色もはっきりしたものに
+```
+
+### 色覚多様性への配慮 (Color Blind Friendly)
+
+論文では白黒印刷や色覚多様性への配慮が求められます。
+`ggsci` パッケージで有名ジャーナルの配色を再現できます。
+
+```{webr-r}
+# webr::install("ggsci")
+library(ggsci)
+
+trial |>
+  ggplot(aes(x = grade, fill = response)) +
+  geom_bar(position = "fill") +
+  theme_publication +
+  scale_fill_npg() + # Nature Publishing Group スタイル
+  labs(title = "NPG Style", y = "Proportion")
+```
+

@@ -1,0 +1,205 @@
+---
+title: "記述統計 (Descriptive Statistics)"
+filters:
+  - webr
+---
+
+# Table 1 の作成
+
+医学論文の最初の表（Table 1）を作成します。
+ここでは `gtsummary` パッケージを使用します。
+
+## サンプルデータの確認
+
+まず、内蔵されている `trial` データセットを見てみましょう。
+
+```{webr-r}
+library(tidyverse)
+library(gtsummary)
+head(trial)
+```
+
+
+## 基本的な集計
+
+`tbl_summary()` 関数を使うだけで、きれいな表が作成できます。
+
+```{webr-r}
+library(gtsummary)
+
+trial |>
+  select(trt, age, grade) |>
+  tbl_summary(by = trt) |>
+  add_p() |>
+  as_gt()
+```
+
+
+
+## 集計表のカスタマイズ (Detailed Customization)
+
+実務では、デフォルトの設定だけでは不十分なことがよくあります。
+`tbl_summary` は柔軟なカスタマイズが可能です。
+
+### 統計量の変更 (Statistics)
+デフォルトでは、連続変数は `中央値 (IQR)`、カテゴリ変数は `実数 (%)` です。
+これを `平均値 (標準偏差)` などに変更できます。
+
+```{webr-r}
+trial |>
+  select(age, marker) |>
+  tbl_summary(
+    statistic = list(
+      all_continuous() ~ "{mean} ({sd})",        # 全ての連続変数を 平均 (SD) に
+      all_categorical() ~ "{n} / {N} ({p}%)"    # 全てのカテゴリ変数を 分子/分母 (%) に
+    ),
+    digits = list(all_continuous() ~ 2)          # 連続変数の桁数を2桁に
+  ) |>
+  as_kable()
+
+
+```
+
+### ラベルと欠測値の扱い (Labels & Missing)
+変数名を日本語にしたり、欠測値の表示有無を制御します。
+
+```{webr-r}
+trial |>
+  select(trt, age, response) |>
+  tbl_summary(
+    label = list(
+      trt ~ "治療法",
+      age ~ "年齢 (歳)",
+      response ~ "腫瘍縮小効果"
+    ),
+    missing = "no" # 欠測値の行を非表示にする (デフォルトは "ifany")
+  ) |>
+  as_kable()
+
+
+```
+
+## 正規性の確認 (Normality Check)
+
+
+データの分布が正規分布に従っているかを確認することは、適切な検定手法（パラメトリック vs ノンパラメトリック）を選ぶために重要です。
+
+### ヒストグラム (Histogram)
+
+まずは目で見て確認しましょう。
+
+```{webr-r}
+library(ggplot2)
+
+# マーカー（Marker）レベルの分布を見てみる
+trial |>
+  ggplot(aes(x = marker)) +
+  geom_histogram(binwidth = 0.5, fill = "skyblue", color = "black") +
+  theme_classic() +
+  labs(title = "Histogram of Marker Levels")
+```
+
+### Q-Q プロット
+
+視覚的な確認のもう一つの方法です。データが直線上に並べば正規分布に近いと言えます。
+
+```{webr-r}
+trial |>
+  ggplot(aes(sample = marker)) +
+  stat_qq() +
+  stat_qq_line() +
+  theme_classic() +
+  labs(title = "Q-Q Plot")
+```
+
+### Shapiro-Wilk 検定
+
+検定による判断です。P < 0.05 なら「正規分布ではない」と判断します。
+（ただし、サンプルサイズが大きいと少しのズレでも有意になるため注意が必要です）
+
+```{webr-r}
+shapiro.test(trial$marker)
+```
+
+## 外れ値の影響 (Outliers)
+
+平均値と中央値の違いを、わざと外れ値を入れて体験してみましょう。
+
+```{webr-r}
+# 正常なデータ
+v1 <- c(1, 2, 3, 4, 5)
+mean(v1)
+median(v1)
+
+# 極端な外れ値 (100) を入れたデータ
+v2 <- c(1, 2, 3, 4, 100)
+mean(v2)   # 平均値は大きく引っ張られる
+median(v2) # 中央値は影響を受けにくい
+```
+
+## 論文品質の表 (Publication Ready Tables)
+
+`gtsummary` は主要な医学ジャーナルのフォーマットに対応したテーマを持っています。
+これを使うだけで、JAMAやLancetなどのスタイルに準拠した表が作れます。
+
+```{webr-r}
+# JAMAスタイルを適用
+theme_gtsummary_journal("jama")
+
+trial |>
+  select(trt, age, grade) |>
+  tbl_summary(by = trt) |>
+  add_p() |>
+  as_gt() |>
+  gt::tab_header(title = "JAMA Style Table")
+
+# テーマをリセット
+reset_gtsummary_theme()
+
+# tableone パッケージによる作成
+
+以前から使われている `tableone` パッケージも根強い人気があります。
+`gtsummary` よりもシンプルで、論文用のフォーマット（カテゴリ変数を1列にまとめるなど）に最初からなっています。
+
+## 基本的な使い方
+
+```{webr-r}
+# webr::install("tableone")
+library(tableone)
+
+# 含める変数を指定
+vars <- c("age", "grade", "response", "marker")
+# カテゴリ変数を指定
+cat_vars <- c("grade", "response")
+
+# テーブル作成
+tab1 <- CreateTableOne(vars = vars, strata = "trt", data = trial, factorVars = cat_vars)
+
+# 表示 (SMD: Standardized Mean Difference も表示)
+print(tab1, smd = TRUE, showAllLevels = TRUE)
+```
+
+## ファイルへの保存 (Export)
+
+作成した表をExcelやCSVで保存して、論文に貼り付けたい場合の手順です。
+
+```{webr-r}
+# マトリックス形式に変換
+tab1_mat <- print(tab1, quote = FALSE, noSpaces = TRUE, printToggle = FALSE)
+
+# データフレームに変換してから保存
+df_tab1 <- as.data.frame(tab1_mat)
+
+# CSVとして保存 (WebR環境では仮想ファイルシステムに保存されます)
+write.csv(df_tab1, "table1_output.csv")
+
+# 補足：自分のPCに保存するには、一度クリップボードにコピーする方法もあります（RStudioの場合）
+# write.table(df_tab1, "clipboard", sep="\t", col.names=NA)
+```
+
+WebR環境では、以下のボタンで作成したCSVをダウンロードできます（※実装準備中）。
+実務のRStudioでは `write.csv()` で保存されたファイルをExcelで開けばOKです。
+
+```
+
+

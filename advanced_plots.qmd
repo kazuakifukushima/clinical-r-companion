@@ -1,0 +1,134 @@
+---
+title: "高度な可視化 (Advanced Plots)"
+filters:
+  - webr
+---
+
+# 論文で使える美しいグラフ
+
+学会発表や論文で映える、情報量の多いグラフを紹介します。
+ここでは `visualization.qmd` で定義した `theme_publication` を使用して、そのまま投稿できる品質を目指します。
+
+```{webr-r}
+# 共通の準備
+library(tidyverse)
+library(gtsummary) # trialデータ
+library(ggsci)     # 配色
+
+# 論文用テーマ（再掲）
+theme_publication <- theme_bw() +
+  theme(
+    text = element_text(size = 12, family = "sans"),
+    plot.title = element_text(size = 14, face = "bold", hjust = 0.5),
+    axis.title = element_text(size = 12, face = "bold"),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank()
+  )
+```
+
+## Raincloud Plot (雨雲プロット)
+
+「分布の形状（バイオリン）」「要約値（箱ひげ）」「個々のデータ（散布図）」をすべて表現できる、現在最も推奨される可視化手法の一つです。
+
+```{webr-r}
+# Raincloud Plot風の作成
+trial |>
+  ggplot(aes(x = grade, y = age, fill = grade)) +
+  # 1. バイオリンプロット（分布）
+  geom_violin(alpha = 0.5, color = NA) +
+  # 2. 箱ひげ図（要約値）: 幅を狭くして重ねる
+  geom_boxplot(width = 0.1, color = "black", alpha = 0.8, outlier.shape = NA) +
+  # 3. 散布図（実データ）: ジッターで少しずらす
+  geom_jitter(width = 0.1, size = 1, alpha = 0.5) +
+  
+  # 見た目の調整
+  scale_fill_npg() + # Nature配色
+  theme_publication +
+  labs(title = "Raincloud Plot: Age distribution by Grade",
+       x = "Grade", y = "Age (years)") +
+  guides(fill = "none") # 凡例は不要
+```
+
+## 相関行列ヒートマップ (Correlation Heatmap)
+
+多数の変数間の相関関係を一目で把握します。
+`ggcorrplot` パッケージが便利です。
+
+```{webr-r}
+# webr::install("ggcorrplot")
+library(ggcorrplot)
+
+# 数値データのみ抽出
+cor_data <- trial |>
+  select(age, marker, ttdeath) |>
+  cor(use = "complete.obs") # 欠測除去して相関行列を作成
+
+# ヒートマップ作成
+ggcorrplot(cor_data, 
+           lab = TRUE,        # 相関係数を表示
+           type = "lower",    # 下半分だけ表示
+           colors = c("#4DBBD5FF", "white", "#E64B35FF"), # 青(負) -> 白(0) -> 赤(正)
+           title = "Correlation Matrix") +
+  theme_publication
+```
+
+## Swimmer Plot (スイマープロット)
+
+個々の患者の治療経過やイベント発生を可視化します。抗がん剤の奏効期間や有害事象の発生時期を示すのによく使われます。
+
+```{webr-r}
+# サンプルデータ作成
+swimmer_data <- data.frame(
+  id = factor(1:10),
+  months = c(12, 8, 15, 5, 20, 10, 6, 18, 14, 9), # 観察期間
+  response = c("CR", "PR", "SD", "PD", "CR", "PR", "PD", "CR", "SD", "PD"),
+  event_time = c(10, 6, NA, 3, NA, 8, NA, NA, 12, 5), # イベント発生時期
+  event_type = c("Progression", "Progression", NA, "Death", NA, "Progression", NA, NA, "Progression", "Death")
+)
+
+# プロット作成
+ggplot(swimmer_data, aes(id, months)) +
+  # 1. バー（観察期間）
+  geom_bar(stat = "identity", aes(fill = response), width = 0.7) +
+  
+  # 2. ポイント（イベント）
+  geom_point(data = subset(swimmer_data, !is.na(event_time)),
+             aes(y = event_time, shape = event_type),
+             size = 3) +
+  
+  # 見た目の調整
+  coord_flip() + # 横向きにする
+  scale_fill_npg() +
+  scale_shape_manual(values = c("Progression" = 4, "Death" = 1)) + # 4:x印, 1:○印
+  theme_publication +
+  labs(title = "Swimmer Plot: Patient Journey",
+       x = "Patient ID", y = "Months since treatment",
+       fill = "Best Response", shape = "Event")
+```
+
+
+## フォレストプロット (Forest Plot)
+
+回帰分析の結果（オッズ比など）を可視化します。
+`broom` パッケージでモデルの結果を整然データにしてから `ggplot2` で描画します。
+
+```{webr-r}
+library(broom)
+
+# ロジスティック回帰モデル
+model <- glm(response ~ age + trt + grade, data = trial, family = binomial)
+
+# データフレーム化（オッズ比と信頼区間を計算）
+res <- tidy(model, conf.int = TRUE, exponentiate = TRUE) |>
+  filter(term != "(Intercept)") # 切片は除外
+
+# プロット
+ggplot(res, aes(y = term, x = estimate)) +
+  geom_point(size = 3, color = "darkblue") +
+  geom_errorbarh(aes(xmin = conf.low, xmax = conf.high), height = 0.2) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") + # OR=1の線
+  scale_x_log10() + # X軸を対数スケールに
+  theme_publication +
+  labs(title = "Forest Plot (Odds Ratios)",
+       x = "Odds Ratio (Log scale)", y = "")
+```

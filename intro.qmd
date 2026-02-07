@@ -1,0 +1,134 @@
+---
+title: "はじめに (Introduction)"
+filters:
+  - webr
+---
+
+# Rの基本概念
+
+Rは統計解析に特化したプログラミング言語です。
+CRCでは、現代的なRの書き方である **Tidyverse** を中心に学びます。
+
+## RとRStudioのインストール (Installation)
+
+Rを始めるには、**R本体** と **RStudio (IDE)** の2つをインストールする必要があります。
+自動車に例えると、Rは「エンジン」、RStudioは「ハンドルやダッシュボード」です。
+
+1.  **R本体のインストール**: [CRAN (The Comprehensive R Archive Network)](https://cran.r-project.org/) から、自分のOS (Windows/Mac) に合ったものをダウンロードしてインストールします。
+2.  **RStudioのインストール**: [Posit社 (旧RStudio社) の公式サイト](https://posit.co/download/rstudio-desktop/) から、"RStudio Desktop (Free)" をダウンロードしてインストールします。
+
+## Rの基本操作 (Basics)
+
+### 計算と変数 (Calculations & Variables)
+
+Rは高機能な電卓として使えます。計算結果を「変数」に保存するには `<-` (アロー演算子) を使います。
+ショートカットキー `Alt + -` (Macは `Option + -`) で入力できます。
+
+```{webr-r}
+# 四則演算
+1 + 2 * 3
+
+# 変数への代入
+x <- 10
+y <- 5
+x + y
+```
+
+### データ構造 (Data Structures)
+
+Rにはいくつかのデータ型がありますが、臨床研究で最も重要なのは **データフレーム (Data Frame)** です。
+
+**1. ベクトル (Vector)**
+
+数字や文字の並び。 `c()` 関数で作ります。
+
+```{webr-r}
+weights <- c(60, 72, 58, 85)
+weights
+```
+
+**2. データフレーム (Data Frame)**
+
+行と列を持つ表データ。Excelのシートのようなものです。
+
+```{webr-r}
+# データフレームの作成例
+df <- data.frame(
+  id = 1:4,
+  weight = c(60, 72, 58, 85),
+  group = c("A", "A", "B", "B")
+)
+df
+```
+
+
+## Hello, World!
+
+
+下のコードブロックの「Run Code」ボタンを押してみてください。
+
+```{webr-r}
+print("Hello, Clinical R Companion!")
+1 + 1
+```
+
+
+## パッケージの利用 (Using Packages)
+
+Rの強力な機能の多くは「パッケージ」として提供されています。
+使う前には **インストール** と **読み込み** が必要です。
+
+### インストール (Installation)
+
+通常、Rを使っている場合は `install.packages("パッケージ名")` を実行します。
+このWebR環境では、必要なパッケージの多くは既に読み込まれていますが、追加したい場合は `webr::install("パッケージ名")` を使います。
+
+### パッケージの一括管理 (pacman)
+
+実務では多くのパッケージを使うため、`pacman` パッケージを使うと便利です。インストールと読み込みを同時にやってくれます。
+
+```r
+# install.packages("pacman") # 初回のみ
+pacman::p_load(tidyverse, survival, gtsummary) # 一括で準備完了
+```
+
+
+### 読み込み (Loading)
+
+インストールしたパッケージを使うには、`library()` 関数で読み込む必要があります。
+
+```{webr-r}
+# ggplot2パッケージを読み込む
+library(ggplot2)
+
+# 読み込んだパッケージの機能を使ってみる
+qplot(mpg, wt, data = mtcars)
+```
+
+## 学習環境とヘルプ (Environment & Help)
+
+### RStudio について
+
+このサイトではブラウザ上でRを実行していますが、本格的な解析には **RStudio** という統合開発環境 (IDE) を使うのが一般的です。
+RStudioでは、「プロジェクト機能 (`.Rproj`)」を使うことで、ファイルパスの管理が楽になります。
+
+### 困ったときは？
+
+Rには膨大な機能があり、全てを覚える必要はありません。
+関数の使い方が分からないときは、`?` を使ってヘルプを引きます。
+
+```{webr-r}
+# mean関数のヘルプを見る（WebRでは簡易表示になる場合があります）
+?mean
+```
+
+また、エラーが出たときは、エラーメッセージをそのままGoogle検索したり、ChatGPTなどのAIに聞くのが解決の近道です。
+質問する際は、再現可能な最小限のコード (Reprex) を提示すると回答が得やすくなります。
+
+## パイプ演算子 `|>`
+
+`|>` (パイプ) は「左側のデータを右側の関数に渡す」という意味です。
+```r
+data |> filter(age > 60) |> select(id, age)
+```
+これは、「データ」から「年齢60歳以上」を絞り込み、「IDと年齢」を選択する、という流れを表します。

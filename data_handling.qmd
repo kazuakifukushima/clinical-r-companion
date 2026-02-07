@@ -1,0 +1,150 @@
+---
+title: "データハンドリング (Data Handling)"
+filters:
+  - webr
+---
+
+# Tidyverse によるデータ操作
+
+Rでのデータ操作は **Tidyverse** パッケージ群（特に `dplyr` と `tidyr`）を使うのが標準的です。
+「データフレームをパイプ `|>` で加工していく」というスタイルを身につけましょう。
+
+## dplyr の5大機能 (The 5 Verbs)
+
+データの加工は、以下の5つの操作の組み合わせでほとんどカバーできます。
+
+### 1. 列を選ぶ: `select()`
+
+必要な変数（列）だけを取り出します。
+
+```{webr-r}
+library(tidyverse)
+library(gtsummary) # trialデータを使用
+
+# trt, age, grade の3列だけを取り出す
+trial |>
+  select(trt, age, grade) |>
+  head()
+```
+
+### 2. 行を選ぶ: `filter()`
+
+条件に合うデータ（行）だけを残します。
+
+```{webr-r}
+# 年齢が50歳以上、かつ (AND)、グレードが "I" の人
+trial |>
+  filter(age >= 50, grade == "I") |>
+  head()
+```
+
+### 3. 列を作る/更新する: `mutate()`
+
+新しい変数を作ったり、既存の変数を計算して上書きします。
+`case_when()` と組み合わせると強力です。
+
+```{webr-r}
+trial |>
+  select(age, marker) |>
+  mutate(
+    # マーカー値を100で割った新しい列
+    marker_scaled = marker / 100,
+    
+    # 年齢カテゴリを作成 (case_when)
+    age_group = case_when(
+      age < 60 ~ "Young",
+      age >= 60 ~ "Old",
+      TRUE ~ "Unknown"
+    )
+  ) |>
+  head()
+```
+
+### 4. 並べ替える: `arrange()`
+
+データの順序を並べ替えます。降順にする場合は `desc()` を使います。
+
+```{webr-r}
+# マーカー値が高い順に並べ替え
+trial |>
+  select(id, marker) |>
+  arrange(desc(marker)) |>
+  head()
+```
+
+### 5. 集計する: `summarise()` (+ `group_by()`)
+
+グループごとの平均や合計を計算します。臨床研究で最もよく使うパターンです。
+
+```{webr-r}
+trial |>
+  group_by(trt) |> # 治療群でグループ化
+  summarise(
+    n = n(),                           # 例数
+    mean_age = mean(age, na.rm = TRUE), # 年齢の平均
+    sd_age = sd(age, na.rm = TRUE)      # 年齢の標準偏差
+  )
+```
+
+## データの変形 (tidyr)
+
+解析や作図のために、データの形式を「横長 (Wide)」から「縦長 (Long)」に変える（またはその逆）操作です。
+
+### 横から縦へ: `pivot_longer()`
+
+`ggplot2` で作図する際などに必須です。
+複数の列（例：時点1, 時点2...）を、「時点」列と「値」列の2列にまとめます。
+
+```{webr-r}
+# サンプルデータ（横長）
+df_wide <- data.frame(
+  id = 1:2,
+  bp_v1 = c(120, 130), # 訪問1の血圧
+  bp_v2 = c(115, 125)  # 訪問2の血圧
+)
+
+# 縦長に変換
+df_long <- df_wide |>
+  pivot_longer(
+    cols = starts_with("bp"), # "bp"で始まる列を対象
+    names_to = "visit",       # 列名の行き先
+    values_to = "bp"          # 値の行き先
+  )
+
+df_long
+```
+
+### 縦から横へ: `pivot_wider()`
+
+表として表示する際などに使います。
+
+```{webr-r}
+# 縦長データを元に戻す
+df_long |>
+  pivot_wider(
+    names_from = visit,
+    values_from = bp
+  )
+```
+
+## 実践テクニック
+
+### 欠測値の確認
+
+データに欠測 (NA) が含まれているかを確認します。
+
+```{webr-r}
+# 各列の欠測数を確認
+colSums(is.na(trial))
+```
+
+### 日付の処理 (lubridate)
+
+日付計算には `lubridate` パッケージを使います。
+
+```{webr-r}
+library(lubridate)
+
+# 文字列を日付型に変換
+ymd("2023-01-01") + days(30) # 30日後を計算
+```

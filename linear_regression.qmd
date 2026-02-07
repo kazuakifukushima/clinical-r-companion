@@ -1,0 +1,81 @@
+---
+title: "線形回帰 (Linear Regression)"
+filters:
+  - webr
+---
+
+# 線形回帰とモデル診断
+
+連続値のアウトカムを予測・説明するために線形回帰を用います。
+臨床研究では、モデルの前提条件（正規性、等分散性など）を確認する**モデル診断**が重要です。
+
+## 単回帰分析 (Simple Linear Regression)
+
+年齢 (`age`) がマーカー値 (`marker`) に与える影響を調べます。
+
+```{webr-r}
+# モデル作成
+lm_simple <- lm(marker ~ age, data = trial)
+summary(lm_simple)
+```
+
+- **Estimate**: 回帰係数。年齢が1歳増えるとマーカーがどれだけ変化するか。
+- **Pr(>|t|)**: P値。
+- **R-squared**: 決定係数。モデルの当てはまりの良さ。
+
+## 重回帰分析 (Multiple Linear Regression)
+
+複数の変数で調整します。
+
+```{webr-r}
+# 年齢と治療法で調整
+lm_multi <- lm(marker ~ age + trt, data = trial)
+summary(lm_multi)
+
+# gtsummaryできれいに表示
+library(gtsummary)
+tbl_regression(lm_multi)
+```
+
+## モデル診断 (Diagnostics)
+
+線形回帰にはいくつかの仮定があります。これを満たしていないと結果の信頼性が揺らぎます。
+
+### 標準プロットによる診断
+
+Rの標準機能 `plot()` で基本的な診断プロットを作成できます。
+
+```{webr-r}
+# 画面分割して4つのプロットを表示
+par(mfrow = c(2, 2))
+plot(lm_multi)
+par(mfrow = c(1, 1)) # 設定を戻す
+```
+
+1.  **Residuals vs Fitted**: 残差の等分散性。水平な帯状ならOK。U字型などは非線形の示唆。
+2.  **Normal Q-Q**: 残差の正規性。点線に乗っていればOK。
+3.  **Scale-Location**: 等分散性の確認。水平ならOK。
+4.  **Residuals vs Leverage**: 外れ値・影響点の影響度。Cookの距離（点線）を超えている点があれば要注意。
+
+### performance パッケージによる診断
+
+`performance` パッケージを使うと、より直感的にチェックできます。
+（WebR上で動作しない場合は `plot()` を使用してください）
+
+```{webr-r}
+# webr::install("performance")
+# webr::install("see") # 可視化用
+library(performance)
+library(see)
+
+check_model(lm_multi)
+```
+
+### 多重共線性の確認 (VIF)
+
+説明変数同士の相関が高すぎると、推定が不安定になります。VIF (Variance Inflation Factor) で確認します。
+一般に VIF > 5 (または10) で問題ありと判断されます。
+
+```{webr-r}
+check_collinearity(lm_multi)
+```

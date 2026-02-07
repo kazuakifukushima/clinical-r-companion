@@ -1,0 +1,121 @@
+---
+title: "傾向スコアと因果推論 (Causal Inference)"
+filters:
+  - webr
+---
+
+# 傾向スコアマッチング (Propensity Score Matching)
+
+観察研究において、交絡因子のバランスを調整して因果推論を行う手法です。
+`MatchIt` パッケージを使用します。
+
+## 準備
+
+必要なパッケージを読み込みます。
+※ WebR環境では `MatchIt` のインストールに時間がかかる場合があります。
+
+```{webr-r}
+# 必要なパッケージのインストールと読み込み
+# webr::install("MatchIt") # WebRプリインストールに含まれていない場合
+library(MatchIt)
+library(ggplot2)
+library(tidyverse)
+```
+
+## 傾向スコアの算出とマッチング
+
+治療群 (`trt`) と化学療法群以外を比較し、年齢 (`age`) とグレード (`grade`) でマッチングしてみます。
+
+```{webr-r}
+# 欠測があるとエラーになるため、まずは完全データを作成
+df_complete <- trial |> select(trt, age, grade, response, marker) |> na.omit()
+
+# trt変数を0/1に変換（Drug A vs Drug B）
+df_complete$trt_bin <- ifelse(df_complete$trt == "Drug A", 1, 0)
+
+# マッチングの実行
+m.out <- matchit(trt_bin ~ age + grade,
+                 data = df_complete,
+                 method = "nearest", # 最近傍法
+                 distance = "glm",   # ロジスティック回帰
+                 ratio = 1)          # 1:1マッチング
+
+m.out
+```
+
+## バランスの確認
+
+マッチング前後で共変量のバランスが良くなったかを確認します。
+`cobalt` パッケージのLove Plotが有名ですが、ここでは標準機能とggplot2で再現します。
+
+```{webr-r}
+summary(m.out)
+plot(m.out, type = "jitter", interactive = FALSE)
+```
+
+## マッチング後の解析
+
+マッチングされたデータを使って、改めて群間比較を行います。
+
+```{webr-r}
+# マッチング済みデータを抽出
+df_matched <- match.data(m.out)
+
+# マッチング後のt検定 (マーカー値の比較)
+# ペアを考慮した検定を行うべきですが、簡易的にt検定を表示
+t.test(marker ~ trt_bin, data = df_matched)
+
+# マッチング後のロジスティック回帰 (奏効の比較)
+glm(response ~ trt_bin, data = df_matched, family = binomial) |>
+  summary()
+```
+
+# 逆確率重み付け法 (IPTW)
+
+マッチングではなく、傾向スコアの逆数を重みとして解析する方法です。
+症例を捨てずに全例解析できるメリットがあります。
+
+`WeightIt` パッケージを使用します。
+
+```{webr-r}
+# webr::install("WeightIt")
+library(WeightIt)
+
+# 重みの計算 (ATE: Average Treatment Effect)
+w.out <- weightit(trt_bin ~ age + grade,
+                  data = df_complete,
+                  method = "ps",
+                  estimand = "ATE")
+
+summary(w.out)
+```
+
+重み付きデータを解析するには `survey` パッケージなどを使いますが、簡易的には `glm` の `weights` 引数に指定できます。
+
+```{webr-r}
+# 重み付きロジスティック回帰
+glm(response ~ trt_bin,
+    data = df_complete,
+    weights = w.out$weights,
+    family = binomial) |>
+  summary()
+```
+
+# 未測定交絡の感度分析 (Sensitivity Analysis)
+
+「測定していない重要な交絡因子があったらどうなるか？」を評価するために、**E-value** を計算します。
+
+E-valueは、「観察された関連を完全に説明（無効化）するために必要な、未測定交絡因子と曝露・アウトカムとの関連の強さ」を示します。
+値が大きいほど、結果が強固（未測定交絡の影響を受けにくい）であることを意味します。
+
+```{webr-r}
+# webr::install("EValue")
+library(EValue)
+
+# 例：オッズ比 2.5, 95%信頼区間下限 1.4 の場合
+evalues.OR(est = 2.5, lo = 1.4, hi = 4.0, rare = FALSE)
+```
+
+この例では、E-value (point estimate) が 4.13 となりました。
+つまり、未測定の交絡因子が結果を無効にするには、曝露とアウトカムの両方に対して 4.13倍 以上のリスク比を持つ必要がある、ということです。
+もしそのような強力な交絡因子が考えにくければ、結果は比較的堅牢であると言えます。

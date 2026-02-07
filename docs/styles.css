@@ -1,0 +1,14 @@
+/* CRC Custom Styles */
+.navbar-brand {
+    font-weight: bold;
+    color: #007bff !important;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+.level-1 {
+    border-left: 5px solid #28a745;
+    padding-left: 10px;
+}

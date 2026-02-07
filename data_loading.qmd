@@ -1,0 +1,58 @@
+---
+title: "データの読み込み (Data Loading)"
+filters:
+  - webr
+---
+
+# データの読み込み
+
+研究データは通常、ExcelやCSV形式で保存されています。Rで解析を行うための第一歩は、これらのデータを読み込むことです。
+
+## デモデータの利用
+
+このサイトでは、学習用に `gtsummary` パッケージに含まれる `trial` データセットを使用しています。
+
+```{webr-r}
+library(gtsummary)
+head(trial)
+```
+
+## 自分のデータを読み込む方法
+
+自分のPCにあるデータを読み込むには、RStudioの「Import Dataset」機能を使うのが一番簡単ですが、コードで書く方法も覚えておきましょう。
+
+### CSVファイルの読み込み
+
+`readr` パッケージ（Tidyverseの一部）の `read_csv()` を使います。
+
+```r
+library(tidyverse)
+
+# file_path は実際のファイルパスに置き換えてください
+# Windows: "C:/Users/name/Documents/data.csv"
+# Mac: "/Users/name/Documents/data.csv"
+
+df_csv <- read_csv("data.csv")
+```
+
+### Excelファイルの読み込み
+
+`readxl` パッケージの `read_excel()` を使います。
+
+```r
+library(readxl)
+
+# sheet引数で読み込むシートを指定できます（名前または番号）
+df_excel <- read_excel("data.xlsx", sheet = 1)
+```
+
+### RStudioの便利な機能
+
+RStudioには、マウス操作だけでデータを読み込む機能があります。
+
+1.  画面右上の **"Environment"** タブにある **"Import Dataset"** をクリック
+2.  **"From Text (readr)..."** (CSVの場合) または **"From Excel..."** を選択
+3.  ファイルを指定すると、プレビュー画面が表示されます
+4.  **"Import"** をクリックすると、読み込みコードが自動的にコンソールに生成されます
+
+この自動生成されたコードをスクリプトファイルにコピーしておくと、次回から再現可能になります。

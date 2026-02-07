@@ -1,0 +1,1477 @@
+[
+  {
+    "objectID": "table1.html",
+    "href": "table1.html",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "医学論文の最初の表（Table 1）を作成します。 ここでは gtsummary パッケージを使用します。\n\n\nまず、内蔵されている trial データセットを見てみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\ntbl_summary() 関数を使うだけで、きれいな表が作成できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n実務では、デフォルトの設定だけでは不十分なことがよくあります。 tbl_summary は柔軟なカスタマイズが可能です。\n\n\nデフォルトでは、連続変数は 中央値 (IQR)、カテゴリ変数は 実数 (%) です。 これを 平均値 (標準偏差) などに変更できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n変数名を日本語にしたり、欠測値の表示有無を制御します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nデータの分布が正規分布に従っているかを確認することは、適切な検定手法（パラメトリック vs ノンパラメトリック）を選ぶために重要です。\n\n\nまずは目で見て確認しましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n視覚的な確認のもう一つの方法です。データが直線上に並べば正規分布に近いと言えます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n検定による判断です。P &lt; 0.05 なら「正規分布ではない」と判断します。 （ただし、サンプルサイズが大きいと少しのズレでも有意になるため注意が必要です）\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n平均値と中央値の違いを、わざと外れ値を入れて体験してみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\ngtsummary は主要な医学ジャーナルのフォーマットに対応したテーマを持っています。 これを使うだけで、JAMAやLancetなどのスタイルに準拠した表が作れます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n作成した表をExcelやCSVで保存して、論文に貼り付けたい場合の手順です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nWebR環境では、以下のボタンで作成したCSVをダウンロードできます（※実装準備中）。 実務のRStudioでは write.csv() で保存されたファイルをExcelで開けばOKです。\n```",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#サンプルデータの確認",
+    "href": "table1.html#サンプルデータの確認",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "まず、内蔵されている trial データセットを見てみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#基本的な集計",
+    "href": "table1.html#基本的な集計",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "tbl_summary() 関数を使うだけで、きれいな表が作成できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#集計表のカスタマイズ-detailed-customization",
+    "href": "table1.html#集計表のカスタマイズ-detailed-customization",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "実務では、デフォルトの設定だけでは不十分なことがよくあります。 tbl_summary は柔軟なカスタマイズが可能です。\n\n\nデフォルトでは、連続変数は 中央値 (IQR)、カテゴリ変数は 実数 (%) です。 これを 平均値 (標準偏差) などに変更できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n変数名を日本語にしたり、欠測値の表示有無を制御します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#正規性の確認-normality-check",
+    "href": "table1.html#正規性の確認-normality-check",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "データの分布が正規分布に従っているかを確認することは、適切な検定手法（パラメトリック vs ノンパラメトリック）を選ぶために重要です。\n\n\nまずは目で見て確認しましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n視覚的な確認のもう一つの方法です。データが直線上に並べば正規分布に近いと言えます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n検定による判断です。P &lt; 0.05 なら「正規分布ではない」と判断します。 （ただし、サンプルサイズが大きいと少しのズレでも有意になるため注意が必要です）\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#外れ値の影響-outliers",
+    "href": "table1.html#外れ値の影響-outliers",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "平均値と中央値の違いを、わざと外れ値を入れて体験してみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#論文品質の表-publication-ready-tables",
+    "href": "table1.html#論文品質の表-publication-ready-tables",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "gtsummary は主要な医学ジャーナルのフォーマットに対応したテーマを持っています。 これを使うだけで、JAMAやLancetなどのスタイルに準拠した表が作れます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "table1.html#ファイルへの保存-export",
+    "href": "table1.html#ファイルへの保存-export",
+    "title": "記述統計 (Descriptive Statistics)",
+    "section": "",
+    "text": "作成した表をExcelやCSVで保存して、論文に貼り付けたい場合の手順です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nWebR環境では、以下のボタンで作成したCSVをダウンロードできます（※実装準備中）。 実務のRStudioでは write.csv() で保存されたファイルをExcelで開けばOKです。\n```",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "記述統計 (Descriptive Statistics)"
+    ]
+  },
+  {
+    "objectID": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html",
+    "href": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html",
+    "title": "臨床研究におけるR統計解析・データ処理・可視化ガイド",
+    "section": "",
+    "text": "臨床研究（観察研究から介入研究・RCTまで）で頻用される統計解析手法と、そのRによる実装方法を整理します。各項目で代表的なRパッケージや関数、実践的なコード例を示し、必要に応じて参考教材やチュートリアルへのリンクも提示します。\n\n\n臨床研究でよく使われる主要な統計解析手法と、それぞれに対応するRの関数・パッケージを以下にまとめます。基本的な解析はRの標準関数や {stats} パッケージで実行できますが、特殊な解析や高度な手法には専用パッケージの利用が便利です 。\n\nt検定 (t-test): 2群の平均値の差の検定。Rではt.test()関数（{stats}）で実行できます。例えばWelchのt検定（等分散でない場合のデフォルト）を行うには以下のようにします 。等分散を仮定する場合は引数var.equal=TRUEを指定します 。コード例:\n\n# 2群（drug_A2_c群で群分け）の平均在院日数を比較するt検定\nt.test(length_of_stay ~ drug_A2_c, data = df)\n# 等分散を仮定する場合\nt.test(length_of_stay ~ drug_A2_c, var.equal = TRUE, data = df)\n\n※t.test()はデフォルトでWelchの2標本t検定を行います 。対応のあるt検定の場合は引数paired=TRUEを指定します 。出力にはt値、p値、平均差の95%信頼区間、各群の平均値などが表示されます 。\n分散分析 (ANOVA): 3群以上の平均値の比較。1要因の分散分析はaov()関数またはlm()とanova()で実行できます。例:\n\n# 3群での収縮期血圧の差の検定 (群変数 group が3水準)\nresult &lt;- aov(SBP ~ group, data = df)\nsummary(result)    # 分散分析表の出力\n\n多重比較が必要な場合はTukeyのHSD検定をTukeyHSD(result)で実行できます。2要因以上の分散分析や繰り返し測定の分散分析には{stats}のaov()の他、線形混合モデル（後述）で対応する方法もあります。\nカイ二乗検定・Fisherの検定: カテゴリカルデータの割合比較に使用。例えば2群の割合比較にはchisq.test()（カイ二乗検定）を使います。サンプル数が少なく期待度数5未満のセルがある場合はfisher.test()（Fisherの正確検定）を用います 。例:\n\n# カイ二乗検定：死亡率(death)と介入(drug)の独立性検定\nchisq.test(df$death, df$drug)\n# Fisher検定：上と同じクロス集計に対し\nfisher.test(df$death, df$drug)\n\n出力されるp値により、有意水準で帰無仮説（独立性）を棄却できるか判断します。なお、クロス集計表を事前にtable()関数で作成し、その結果をchisq.test()に渡す方法でも実行できます。\nWilcoxon検定 (マンホイットニーU検定): 非正規分布データの場合のノンパラメトリック検定。2独立群の中央値比較にはwilcox.test()を使用できます（t.test()のノンパラ版） 。対応のある場合はpaired=TRUEを指定します。3群以上の非ノンパラ検定にはKruskal-Wallis検定（kruskal.test()）を用い、事後比較にDunn検定（{FSA}パッケージのdunnTest()など）を組み合わせます。\n線形回帰 (Linear regression): 連続値アウトカムと説明変数の関係モデル化。Rではlm()関数（{stats}）で実行します。例:\n\n# 収縮期血圧(SBP)を年齢と性別で説明する線形回帰\nmodel_lm &lt;- lm(SBP ~ age + sex, data = df)\nsummary(model_lm)\n\n回帰係数の推定値とp値、決定係数などが出力されます。多重共線性のチェックや標準化残差の確認などモデル診断には{performance}パッケージが便利です 。\nロジスティック回帰 (Logistic regression): 二値アウトカム（例:有無、生死）と複数因子との関係を解析する多変量解析手法です。Rでは一般化線形モデルglm()関数をロジスティックリンク (family=binomial)で使用します。例:\n\n# 二項ロジスティック回帰：アウトカム death を年齢と治療群で予測\nmodel_glm &lt;- glm(death ~ age + treatment, data = df, family = binomial)\nsummary(model_glm)\n\n出力の係数のエクスポネント（exp(coef)）を取るとオッズ比(OR)になります。例えばexp(coef(model_glm))で各説明変数のORを算出可能です（95%CIはconfint()で計算）。ロジスティック回帰の結果はオッズ比と信頼区間で報告されるため、{broom}パッケージで結果をtidyデータにしてからexp(estimate)を計算すると一覧表を作りやすくなります 。また、後述のようにフォレストプロットで可視化することもあります 。\n生存時間解析 (Survival analysis): Kaplan–Meier法による生存曲線作成とログランク検定、およびCox比例ハザードモデルが代表的です。\n\nKaplan–Meier曲線とログランク検定: Rの{survival}パッケージを用い、生存オブジェクト****Surv(生存時間, イベント)****を作成して****survfit()****関数で生存曲線を推定します。例えば****fit &lt;- survfit(Surv(time, status) ~ group, data=df)****とし、****plot(fit)****または後述の{survminer}パッケージで曲線を描画できます。ログランク検定はsurvdiff()関数で実施し、対立仮説「群間で生存曲線に差がある」の検定を行います。\nCox比例ハザードモデル: 共変量を調整したハザード比(HR)を推定する多変量解析です。Rではcoxph()関数（{survival}）で実行します 。例:\n\n\nlibrary(survival)\ncox_model &lt;- coxph(Surv(time, status) ~ age + treatment, data = df)\nsummary(cox_model)\n\n\n出力される回帰係数のエクスポネントがハザード比(HR)です。例えばexp(coef(cox_model))でHRを算出します。モデルの比例ハザード性の仮定チェックにはスケーリング残差を用いたcox.zph()検定などがあります。生存曲線やCox回帰の結果まとめには{survminer}や{ggsurvfit}（後述）を組み合わせると便利です 。\n\nその他の多変量解析手法: 上記以外にも、臨床研究で状況に応じ用いられる解析があります。例えば、混合効果モデル（階層構造データや縦断データの解析に使用）には{lme4}パッケージの****lmer()****/****glmer()****関数が用いられます** 。GEE(一般化推定方程式)による解析には{geepack}パッケージが利用できます 。これらは繰り返し測定やクラスター試験の解析で用いる高度な手法ですが、近年の臨床研究では頻繁に活用されています。また、メタアナリシスには{meta}パッケージや{metafor}パッケージ、必要サンプルサイズ計算には{pwr}**パッケージなどが利用可能です。日本の臨床研究向けRフロントエンドであるEZRでもメタ解析や傾向スコア解析、サンプルサイズ計算などの機能が統合されています 。\n\n参考: 初学者には、医療統計の初心者向け解説として自治医科大学が公開しているEZR (Easy R)マニュアルや、統計ソフトEZRを使った書籍が参考になります 。また、東京大学医療情報学分野のノート記事ではt.test()関数の使い方が解説されており、Rによる基本的な検定の実行例として参考になります 。臨床データ解析の包括的な学習には、長崎大学の佐藤俊太朗氏による記事で紹介された各種Rパッケージ群 や、名古屋大学の統計スクリプト集なども有用です。\n\n\n\n傾向スコアマッチング (Propensity Score Matching; PSM) は観察研究において交絡調整による因果効果推定を行う代表的手法です 。ランダム化比較試験 (RCT) のように背景因子が均衡した比較を実現するため、処置群と対照群で傾向スコア（介入を受ける確率）が近い症例同士をペアにすることで疑似的なRCT集団を構築します 。これにより観察データのバイアスを調整し、より妥当な因果効果推定を可能にします 。現在では医学分野をはじめ、経済学やマーケティング分野でも必須の手法として広く利用されています 。\n\n傾向スコア (PS): 年齢や性別、重症度などの共変量\\(X\\)に基づき、「その個体が処置群に割り当てられる確率」\\(e(X)\\)として定義されます 。傾向スコアには「同じ値のPSを持つ対象同士では処置割付とアウトカムが独立」となる性質があり、PSが等しい集団内では処置はランダム割付とみなせます 。実務上は、PSの推定には処置を目的変数、共変量を説明変数としたロジスティック回帰が用いられることが多いです 。\n主要なPS調整法: 傾向スコアを用いた調整には複数のアプローチがあります 。代表的なのは以下の2つです:\n(a) 傾向スコア・マッチング (PSM) – PSが近い処置群と対照群の個体をマッチさせる 。マッチングによって交絡因子の分布を整えた新しいデータセットを作成し、その中で介入効果を比較します。\n(b) 逆確率重み付け (IPW) – 推定した傾向スコアの逆数を重みとして各症例に付与し、重み付きデータで全体の共変量バランスをとる 。これにより仮想的に共変量を均質化した集団全体で効果推定を行います（重み付きコックス回帰など）。\n※他にも「傾向スコアによる層別化」「傾向スコアを共変量に含めた回帰調整」などがあります 。\n\n以下では、最もよく用いられる1対1の最近傍マッチングによるPSMの実装例を示します。\n\n\nRでは{MatchIt}パッケージを使うと、傾向スコアの推定（ロジスティック回帰）からマッチングまでを一括で行うことができます** 。さらに、マッチング後のバランス確認には{cobalt}**パッケージが有用です（標準化平均差の算出・Loveプロット作成） 。以下に基本的な手順を示します。\n# パッケージ読み込み\nlibrary(MatchIt)  # マッチング実施用\nlibrary(cobalt)   # バランス評価用（Love Plotなど）\n\n# 1. 傾向スコアのモデル設定とマッチング実行\nm.out &lt;- matchit(treatment ~ age + sex + severity + ...,\n                data = df,\n                method = \"nearest\",   # 最近傍マッチング\n                distance = \"glm\",    # ロジスティック回帰でPS推定\n                caliper = 0.2,       # キャリパー=0.2（標準偏差の0.2倍）\n                ratio = 1)           # 1対1でマッチ\n上記のコードでは、処置変数treatmentを目的変数、年齢・性別・重症度などの共変量を説明変数としたロジスティック回帰により各個体の傾向スコアが算出されます 。method=“nearest”は最近傍法によるマッチングを指定しており、PSが最も近い対照群を各処置群に対応付けます （キャリパー0.2を超えてPSが離れたペアはマッチしない設定） 。以上により、「PSが近似する処置群・対照群ペア」が作られました 。\n# 2. マッチング後データの抽出\nmatched_df &lt;- match.data(m.out)    # マッチングされたデータセット\n\n# 3. バランスの評価：マッチング前後の標準化差分を表示\nsummary(m.out)       # 数値でSMD等を確認\nlove.plot(m.out, binary = \"std\", thresholds = 0.1)  # Loveプロット描画\nsummary(m.out)の出力にはマッチング前後の各共変量の平均値 (Means) や標準化平均差 (Std. Mean Diff.) が表示されます 。理想的にはマッチング後の標準化差分が0に近づき、例えば絶対値0.1未満に収まることが目安となります 。cobalt::love.plot()関数を用いれば、マッチング前 (Unadjusted)とマッチング後 (Adjusted)の標準化差分(SMD)をプロットできます。点線の閾値0.1の内側に全変数のプロット点が収まっていれば、バランスが改善し交絡バイアスが十分軽減されたことを示します 。Loveプロットは論文中でも頻繁に用いられる視覚化法です 。\n# 4. 効果の推定：マッチ後データで平均アウトカムを比較\nmatched_df &lt;- match.data(m.out)\nt.test(outcome ~ treatment, data = matched_df)\n# （あるいは glm() や coxph() で処置群の効果を回帰モデルで推定）\nマッチング後のデータmatched_dfに対して改めて処置群と対照群のアウトカムの差を検定・推定します 。例えばアウトカムが連続値であれば上記のようにt検定で平均差を検定できますし、二値アウトカムであればロジスティック回帰でオッズ比を算出することもできます 。Hira Laboの例では、妊娠中の喫煙有無を処置としたPSM後に出生体重の差をt検定で検証し、非喫煙群平均3145gに対し喫煙群2779gと平均約366gの減少が統計的に有意であることが示されました 。このように、傾向スコアマッチングによって背景因子を調整した上でも介入の有意な効果が確認できます。\n\nℹ️ 参考: 傾向スコアマッチングの概念や実装手順について詳しく学ぶには、平田朋子氏による解説記事  や、ねこすたっと氏のブログ記事  が参考になります。特にHira Laboの記事では、マッチング方法の比較（最近傍法、フルマッチング、最適マッチング）やLoveプロットによるバランス確認、マッチ後の効果推定まで詳述されています  。また、自治医大のEZRマニュアル第3版にも傾向スコア解析やIPTWの項目が含まれており、GUI上で同等の解析を行う方法が紹介されています 。傾向スコア解析は万能ではなく未測定交絡は残る可能性がありますが、適切に用いることで観察データから高いエビデンスを引き出せる強力なツールです 。ぜひ実データ解析に活用してみてください 。\n\n\n\n\n\n観察研究や介入研究では、生データから解析に適した形へ整えるデータハンドリングが極めて重要です。ここではデータクリーニング（前処理）、欠測値処理、変数変換について、Rでの代表的な方法を紹介します。これらの操作には近年tidyverseパッケージ群（特に{dplyr}, {tidyr}）が広く使われます 。\n\nデータクリーニング（前処理）:\nデータ解析前に異常値や入力ミスのチェック・除外、フォーマット統一、必要なサブセット抽出などを行います。Rではdplyrパッケージの関数をパイプ (%&gt;%) でつなぐ手法が直感的です。例えば:\n\nlibrary(dplyr)\ndf_clean &lt;- df_raw %&gt;%\n  filter(!is.na(id)) %&gt;%                # ID欠損行を除外\n  mutate(sex = factor(sex, levels=0:1, labels=c(\"M\",\"F\")),  # 性別を因子型に\n         age = ifelse(age &lt; 0, NA, age)) %&gt;%                # 年齢の異常値をNAに\n  distinct()                              # 重複行の削除\n\n上記は一例ですが、filter()で条件に合わないレコードを除去し、mutate()で新たな変数作成や型変換、distinct()で重複データの削除をしています。カテゴリ変数を因子型に変換することでモデルに投入可能な形式に整えることも重要です 。例えば上の例では数値0/1で表されていた性別をfactorにし、ラベルを付与しています。また、アウトライアやあり得ない値（例: 年齢が負など）はNAに置換する処理も行っています。\nRにはこの他にも列名の一括変更（rename()や{janitor}パッケージの****clean_names()****）、データ型の変換（****as.Date()****で文字列を日付型にするなど）、データ結合（****left_join()****で別データの情報を付加）など多彩な前処理機能があります。例えば日付データの処理には{lubridate}、文字列処理には{stringr}、日本の住所や和暦の処理には{zipangu}など、目的別のパッケージも利用できます 。\n欠測値の処理:\n欠測データへの対処は分析結果を左右します。基本的な方法はリストワイズ除外（欠測を持つケースを除く）ですが、情報損失を防ぐため多重代入法 (multiple imputation) が推奨される場合もあります。Rでは欠測の探索にis.na()やsummary()で欠測数を把握したり、{visdat}パッケージのvis_miss()で欠測パターンを可視化できます 。簡単な単一代入ならtidyr::replace_na()で特定値を補完することも可能です （例: 欠測を一律に「Unknown」に置換するなど）。\n多重代入には代表的に{mice}パッケージや{Amelia}パッケージが用いられます 。mice()関数を使うと複数の欠測補完データセットを生成し、各々で解析を行った結果を統合できます。例えば:\n\nlibrary(mice)\nimp &lt;- mice(df, m=5, maxit=50, seed=123)   # 5つの代入データを生成\nfit &lt;- with(imp, lm(Y ~ X1 + X2))         # それぞれで回帰モデルを適合\npooled &lt;- pool(fit)                       # 統合結果（プール）を取得\nsummary(pooled)\n\nこれにより欠測の不確実性を考慮した推定が可能です。注意: 多重代入法を用いる場合、欠測の発生メカニズム（MCAR, MAR, MNAR）の検討や、解析結果の解釈に注意が必要です。また、感度分析として欠測を除外した場合との結果比較も推奨されます。簡易的な方法として「欠測かどうか」のダミー変数を作成してモデルに入れる手法もありますが、原則として欠測自体は統計的に適切に処理することが重要です。\n変数変換・派生変数の作成:\nデータ解析を進める上で、新たな指標の計算やスケール変換も頻出します。Rではmutate()内での演算や条件分岐で容易に実装できます。例えば対数変換で右に歪んだ連続変数を正規化したり、カテゴリ変換で連続変数を離散化する処理などです。例:\n\ndf &lt;- df %&gt;%\n  mutate(BMI = weight / (height/100)^2,           # BMI算出\n         CRP_log = log(CRP + 1),                  # CRP値の対数変換(0回避のため+1)\n         age_grp = cut(age, breaks=c(0, 64, 74, Inf),\n                      labels=c(\"64-以下\",\"65-74\",\"75-以上\")))  # 年齢カテゴリ化\n\n上記では身長・体重からBMIを計算、新たな列として追加しています。またCRPのような連続値は対数変換し、新たな変数を作っています。cut()関数で年齢をカテゴリに分け、高齢者区分のカテゴリー変数age_grpを作成しています。標準化（平均0標準偏差1へのスケーリング）はscale()関数で可能ですし、0/1データの因子化や因子レベルのリラベルにはfactor()/relevel()が使えます。これらの変換により、解析モデルに適した形で変数を扱うことができます。\n\n\nℹ️ 参考資料: データクリーニング全般については、オープンアクセスの「疫学のためのRハンドブック」日本語版のデータクリーニング章が具体例豊富で参考になります  。欠測値処理については同ハンドブックの「欠損データの処理」章に詳細な解説があります 。また、Rによるデータ前処理の実践解説記事（Qiita「Rによるデータクリーニング実践」など）も実例が載っており勉強になります。医学系のデータについては、Nothing without Poisonブログの連載（医療ビッグデータ解析の初心者向けシリーズ）で変数の作成 やデータ記述、検定の実行 が順を追って解説されており、実践的な入門教材として有用です。\n\n\n\n\nggplot2はRにおける強力な可視化パッケージで、Grammar of Graphicsの理念に基づき柔軟かつ美しいグラフを描けます 。臨床研究でもデータ分布の把握や結果の可視化にグラフ作成は欠かせません。ここではggplot2の基本と、臨床研究でよく用いられる図表の作成ポイントを解説します。\n\nggplot2の基本構造:\nggplot(data, aes(x, y)) + geom_xxx() + …という構文で、データフレームdataと美的要素マッピングaes()を指定し、geom_関数で描画レイヤを追加していきます。例えば散布図ならgeom_point(), 箱ひげ図ならgeom_boxplot(), 折れ線ならgeom_line()といった具合です。さらにlabs()でタイトルや軸ラベル、theme()で体裁を整えることができます。基本例:\n\nlibrary(ggplot2)\nggplot(df, aes(x = age, y = SBP)) +\n  geom_point(color=\"blue\") +\n  geom_smooth(method=\"lm\", se=FALSE) +\n  labs(title=\"年齢と収縮期血圧の相関\",\n       x=\"年齢\", y=\"収縮期血圧\") +\n  theme_minimal()\n\n上記は年齢と収縮期血圧の散布図に回帰直線を重ねた例です。geom_smooth(method=“lm”)で線形回帰の当てはめ線を追加し、se=FALSEで信頼帯をオフにしています。theme_minimal()は白背景で余計な枠線を除いたシンプルなテーマを適用しています。\n箱ひげ図 (Boxplot):\n箱ひげ図は連続値の分布比較に適します。例えば2群間あるいは複数群間での分布差を示すのに用います。ggplot2ではgeom_boxplot()で描画できます。例:\n\nggplot(df, aes(x = treatment, y = BMI)) +\n  geom_boxplot(fill=\"skyblue\") +\n  labs(title=\"介入群別BMIの分布\", x=\"介入群\", y=\"BMI\") +\n  theme_classic()\n\n水平線は中央値、箱はIQR（四分位範囲）、ひげは±1.5IQRまで、外れ値は点で表示されます。fill引数で箱の塗り色を指定しています。群ごとのサンプル数が少ない場合は、箱ひげ図に加えてgeom_jitter()で各データ点を重ね描画すると分布のばらつきを直感的に示せます。\n散布図・回帰直線 (Scatter plot with regression):\n連続変数同士の関係を見る基本図です。上記基本例のようにgeom_point()で散布図を描き、相関傾向を見るためにgeom_smooth(method=“lm”)で回帰直線を併せて描くことができます。相関係数自体を表示したい場合、cor.test()で算出した結果をannotate()でグラフ上に書き込む方法もあります。複数群で色分けする場合、aes(color=group)のように美的マッピングにグループを指定すれば、群別の散布図・回帰線を色違いで描くことも可能です。\n生存曲線 (Kaplan–Meier曲線):\n生存解析ではKaplan–Meier曲線をプロットし、群間比較を可視化します。base Rでもplot(survfit(…))で描けますが、{survminer}パッケージのggsurvplot()関数が便利です 。例:\n\nlibrary(survival); library(survminer)\nfit &lt;- survfit(Surv(time, status) ~ group, data = surv_df)\nggsurvplot(fit, data = surv_df, conf.int = TRUE, pval = TRUE,\n           risk.table = TRUE, risk.table.height=0.2)\n\nこれで群別の生存曲線に加え、p値（ログランク検定）や信頼区間、リスクテーブル（生存者数表）も含めて出力できます。{ggsurvfit}パッケージを使えばggplot2の文法で生存曲線を作図可能です 。臨床論文では介入群と対照群の生存曲線を並べ、ログランク検定のp値と主要な生存指標（中央値生存期間など）を併記するのが一般的です。ggsurvplotではpval = TRUEやsurv.median.line = “hv”オプションでそれらを自動表示できます 。生存曲線のプロットは見やすさのために色覚に配慮したパレット（例えばpalette = “Dark2”など）を指定したり、凡例ラベルを論文フォーマットに合わせるカスタマイズも行います。\nオッズ比・ハザード比の可視化 (フォレストプロット):\nロジスティック回帰やCox回帰の結果、多数の変数の効果量(ORやHR)を図示するにはフォレストプロットが用いられます。Rでは{forestplot}パッケージが便利で、回帰分析結果（またはメタ解析結果）の点推定と95%CIを一覧の図として表示できます 。例えば、前処理としてbroom::tidy()で回帰結果からORとCIを計算したデータフレームを作成し、そこからforestplot()関数に渡すと美しいフォレストプロットが得られます 。シンプルな例:\n\nlibrary(forestplot)\ntable &lt;- data.frame(\n  Variable = c(\"治療群 (新薬 vs 従来)\", \"年齢 (10歳刻み)\", \"男性 (vs 女性)\"),\n  OR = c(1.45, 1.10, 0.85),\n  LL = c(1.05, 0.95, 0.70),  # 下限95%CI\n  UL = c(2.00, 1.27, 1.03)   # 上限95%CI\n)\nforestplot(labeltext = table$Variable,\n           mean  = table$OR, \n           lower = table$LL, upper = table$UL,\n           xlog = TRUE,  # ORは対数尺度でプロット\n           clip = c(0.5, 2.5), xticks = c(0.5,1,2.5),\n           zero = 1, boxsize = 0.3,\n           xlab = \"オッズ比 (95%信頼区間)\")\n\nこれにより、各変数のOR点推定（四角マーカー）と95%CI（横線）、基準線(OR=1)が描画された図が得られます。{ggplot2}でも****geom_pointrange()****等を使ってフォレストプロット風の図は作成可能ですが、{forestplot}はレイアウト調整などを簡単に行える専用パッケージとして有用です 。臨床研究では、このような図を用いて多変量解析での各要因の効果量を直観的に示すことが一般的です。\n\n参考: ggplot2の基本はRStudio社のCheat Sheetや公式ドキュメントがわかりやすいですが、日本語では長尾隆行氏の『Rグラフィックスクックブック』や、データ可視化の解説サイトが参考になります。医療系の具体例として、岩手医大の小山内先生の医用統計図表ギャラリーや、BioStats関連のブログで紹介されるコードを読むのも勉強になります。また、先述の佐藤俊太朗氏の記事では{ggsurvfit}や{patchwork}パッケージ（複数図の結合）、{scales}パッケージ（軸目盛の調整）など、論文図作成に役立つツールも紹介されています 。日本語環境で詳しい解説としては、東邦大学医療統計学のTogoTV動画や永田先生の「Rによるやさしいグラフ作成」資料なども参照すると良いでしょう。\n\n\n\n最後に、臨床医がRを使った統計解析を独習・実践するのに役立つ教材やウェブサイトをまとめます。特に日本語で提供されているものを中心に選びました。\n\n自治医科大学 EZRマニュアル（上記で紹介） – RコマンダーベースのEZRの使い方を解説。臨床研究で必要な統計手法が網羅されており、GUI操作ですが背後のRコードも学べます。\n「疫学のためのRハンドブック」日本語版 – オープンアクセスの包括的R教材。データ処理から解析、可視化まで実例付きで解説されており、医学・疫学研究者に最適です。\nNothing without Poisonブログ連載（初心者のためのR医療データ解析） – 医療ビッグデータ解析の基礎をRで学ぶ初心者向け連載記事。データ読み込みから変数作成、検定実施、結果の解釈まで具体的なコード付きで書かれており、実践的な手順を追体験できます。\nHira LaboサイトのR解析記事 – データサイエンスの観点からRとPythonでの解析を解説するサイト。特に「Rで傾向スコア・マッチング」記事 はPSMの理論とコードが詳細に説明されています。他にもロジスティック回帰やステップワイズ法、ROC曲線の解説記事もあり、臨床データ解析の応用力を高められます。\n佐藤俊太朗氏 (Zennブログ) の記事 – 生物統計コンサルタントによるRパッケージの紹介記事やTipsが充実しています。「医学統計でよく使うRパッケージ」記事ではデータ処理・解析・結果まとめ・可視化に使える主要パッケージが幅広く網羅されており 、今後学習を進める上で有用なパッケージを把握できます。\n統計解析ソフトRのスクリプト集（名古屋大学） – 心理・教育分野向けながら、t検定や分散分析、回帰など基本的な統計手法のRスクリプトが公開されています。コード集として手元に置いて参照できます。\nその他のチュートリアル: 筑波大学附属病院統計資料や群馬大学大学院の公開資料 、関西大学による「Rコマンダー入門」 など、大学発の教材も多数あります。書籍では『EZRでやさしく学ぶ統計学』『今日から使える医療統計』『医学研究のためのRによる統計解析入門』等が平易な解説で人気です。英語ですがCourseraのBiostatistics系列講座やDatacampのRコースも補助的に活用できます。\n\n以上、臨床研究で必要となるRの知識と実践法を網羅的に解説しました。ぜひ本稿を足がかりに、実際の研究データにRを適用してみてください。最初は戸惑うかもしれませんが、豊富なパッケージ資源とコミュニティ情報を活用すれば、必ずや強力な武器としてRを使いこなせるようになるでしょう。分析の効率化と再現性向上にRが大いに役立つことを期待しています。"
+  },
+  {
+    "objectID": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#医学研究で頻用される統計手法と対応するr関数パッケージ",
+    "href": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#医学研究で頻用される統計手法と対応するr関数パッケージ",
+    "title": "臨床研究におけるR統計解析・データ処理・可視化ガイド",
+    "section": "",
+    "text": "臨床研究でよく使われる主要な統計解析手法と、それぞれに対応するRの関数・パッケージを以下にまとめます。基本的な解析はRの標準関数や {stats} パッケージで実行できますが、特殊な解析や高度な手法には専用パッケージの利用が便利です 。\n\nt検定 (t-test): 2群の平均値の差の検定。Rではt.test()関数（{stats}）で実行できます。例えばWelchのt検定（等分散でない場合のデフォルト）を行うには以下のようにします 。等分散を仮定する場合は引数var.equal=TRUEを指定します 。コード例:\n\n# 2群（drug_A2_c群で群分け）の平均在院日数を比較するt検定\nt.test(length_of_stay ~ drug_A2_c, data = df)\n# 等分散を仮定する場合\nt.test(length_of_stay ~ drug_A2_c, var.equal = TRUE, data = df)\n\n※t.test()はデフォルトでWelchの2標本t検定を行います 。対応のあるt検定の場合は引数paired=TRUEを指定します 。出力にはt値、p値、平均差の95%信頼区間、各群の平均値などが表示されます 。\n分散分析 (ANOVA): 3群以上の平均値の比較。1要因の分散分析はaov()関数またはlm()とanova()で実行できます。例:\n\n# 3群での収縮期血圧の差の検定 (群変数 group が3水準)\nresult &lt;- aov(SBP ~ group, data = df)\nsummary(result)    # 分散分析表の出力\n\n多重比較が必要な場合はTukeyのHSD検定をTukeyHSD(result)で実行できます。2要因以上の分散分析や繰り返し測定の分散分析には{stats}のaov()の他、線形混合モデル（後述）で対応する方法もあります。\nカイ二乗検定・Fisherの検定: カテゴリカルデータの割合比較に使用。例えば2群の割合比較にはchisq.test()（カイ二乗検定）を使います。サンプル数が少なく期待度数5未満のセルがある場合はfisher.test()（Fisherの正確検定）を用います 。例:\n\n# カイ二乗検定：死亡率(death)と介入(drug)の独立性検定\nchisq.test(df$death, df$drug)\n# Fisher検定：上と同じクロス集計に対し\nfisher.test(df$death, df$drug)\n\n出力されるp値により、有意水準で帰無仮説（独立性）を棄却できるか判断します。なお、クロス集計表を事前にtable()関数で作成し、その結果をchisq.test()に渡す方法でも実行できます。\nWilcoxon検定 (マンホイットニーU検定): 非正規分布データの場合のノンパラメトリック検定。2独立群の中央値比較にはwilcox.test()を使用できます（t.test()のノンパラ版） 。対応のある場合はpaired=TRUEを指定します。3群以上の非ノンパラ検定にはKruskal-Wallis検定（kruskal.test()）を用い、事後比較にDunn検定（{FSA}パッケージのdunnTest()など）を組み合わせます。\n線形回帰 (Linear regression): 連続値アウトカムと説明変数の関係モデル化。Rではlm()関数（{stats}）で実行します。例:\n\n# 収縮期血圧(SBP)を年齢と性別で説明する線形回帰\nmodel_lm &lt;- lm(SBP ~ age + sex, data = df)\nsummary(model_lm)\n\n回帰係数の推定値とp値、決定係数などが出力されます。多重共線性のチェックや標準化残差の確認などモデル診断には{performance}パッケージが便利です 。\nロジスティック回帰 (Logistic regression): 二値アウトカム（例:有無、生死）と複数因子との関係を解析する多変量解析手法です。Rでは一般化線形モデルglm()関数をロジスティックリンク (family=binomial)で使用します。例:\n\n# 二項ロジスティック回帰：アウトカム death を年齢と治療群で予測\nmodel_glm &lt;- glm(death ~ age + treatment, data = df, family = binomial)\nsummary(model_glm)\n\n出力の係数のエクスポネント（exp(coef)）を取るとオッズ比(OR)になります。例えばexp(coef(model_glm))で各説明変数のORを算出可能です（95%CIはconfint()で計算）。ロジスティック回帰の結果はオッズ比と信頼区間で報告されるため、{broom}パッケージで結果をtidyデータにしてからexp(estimate)を計算すると一覧表を作りやすくなります 。また、後述のようにフォレストプロットで可視化することもあります 。\n生存時間解析 (Survival analysis): Kaplan–Meier法による生存曲線作成とログランク検定、およびCox比例ハザードモデルが代表的です。\n\nKaplan–Meier曲線とログランク検定: Rの{survival}パッケージを用い、生存オブジェクト****Surv(生存時間, イベント)****を作成して****survfit()****関数で生存曲線を推定します。例えば****fit &lt;- survfit(Surv(time, status) ~ group, data=df)****とし、****plot(fit)****または後述の{survminer}パッケージで曲線を描画できます。ログランク検定はsurvdiff()関数で実施し、対立仮説「群間で生存曲線に差がある」の検定を行います。\nCox比例ハザードモデル: 共変量を調整したハザード比(HR)を推定する多変量解析です。Rではcoxph()関数（{survival}）で実行します 。例:\n\n\nlibrary(survival)\ncox_model &lt;- coxph(Surv(time, status) ~ age + treatment, data = df)\nsummary(cox_model)\n\n\n出力される回帰係数のエクスポネントがハザード比(HR)です。例えばexp(coef(cox_model))でHRを算出します。モデルの比例ハザード性の仮定チェックにはスケーリング残差を用いたcox.zph()検定などがあります。生存曲線やCox回帰の結果まとめには{survminer}や{ggsurvfit}（後述）を組み合わせると便利です 。\n\nその他の多変量解析手法: 上記以外にも、臨床研究で状況に応じ用いられる解析があります。例えば、混合効果モデル（階層構造データや縦断データの解析に使用）には{lme4}パッケージの****lmer()****/****glmer()****関数が用いられます** 。GEE(一般化推定方程式)による解析には{geepack}パッケージが利用できます 。これらは繰り返し測定やクラスター試験の解析で用いる高度な手法ですが、近年の臨床研究では頻繁に活用されています。また、メタアナリシスには{meta}パッケージや{metafor}パッケージ、必要サンプルサイズ計算には{pwr}**パッケージなどが利用可能です。日本の臨床研究向けRフロントエンドであるEZRでもメタ解析や傾向スコア解析、サンプルサイズ計算などの機能が統合されています 。\n\n参考: 初学者には、医療統計の初心者向け解説として自治医科大学が公開しているEZR (Easy R)マニュアルや、統計ソフトEZRを使った書籍が参考になります 。また、東京大学医療情報学分野のノート記事ではt.test()関数の使い方が解説されており、Rによる基本的な検定の実行例として参考になります 。臨床データ解析の包括的な学習には、長崎大学の佐藤俊太朗氏による記事で紹介された各種Rパッケージ群 や、名古屋大学の統計スクリプト集なども有用です。"
+  },
+  {
+    "objectID": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#傾向スコアマッチングの理論とrでの実装例",
+    "href": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#傾向スコアマッチングの理論とrでの実装例",
+    "title": "臨床研究におけるR統計解析・データ処理・可視化ガイド",
+    "section": "",
+    "text": "傾向スコアマッチング (Propensity Score Matching; PSM) は観察研究において交絡調整による因果効果推定を行う代表的手法です 。ランダム化比較試験 (RCT) のように背景因子が均衡した比較を実現するため、処置群と対照群で傾向スコア（介入を受ける確率）が近い症例同士をペアにすることで疑似的なRCT集団を構築します 。これにより観察データのバイアスを調整し、より妥当な因果効果推定を可能にします 。現在では医学分野をはじめ、経済学やマーケティング分野でも必須の手法として広く利用されています 。\n\n傾向スコア (PS): 年齢や性別、重症度などの共変量\\(X\\)に基づき、「その個体が処置群に割り当てられる確率」\\(e(X)\\)として定義されます 。傾向スコアには「同じ値のPSを持つ対象同士では処置割付とアウトカムが独立」となる性質があり、PSが等しい集団内では処置はランダム割付とみなせます 。実務上は、PSの推定には処置を目的変数、共変量を説明変数としたロジスティック回帰が用いられることが多いです 。\n主要なPS調整法: 傾向スコアを用いた調整には複数のアプローチがあります 。代表的なのは以下の2つです:\n(a) 傾向スコア・マッチング (PSM) – PSが近い処置群と対照群の個体をマッチさせる 。マッチングによって交絡因子の分布を整えた新しいデータセットを作成し、その中で介入効果を比較します。\n(b) 逆確率重み付け (IPW) – 推定した傾向スコアの逆数を重みとして各症例に付与し、重み付きデータで全体の共変量バランスをとる 。これにより仮想的に共変量を均質化した集団全体で効果推定を行います（重み付きコックス回帰など）。\n※他にも「傾向スコアによる層別化」「傾向スコアを共変量に含めた回帰調整」などがあります 。\n\n以下では、最もよく用いられる1対1の最近傍マッチングによるPSMの実装例を示します。\n\n\nRでは{MatchIt}パッケージを使うと、傾向スコアの推定（ロジスティック回帰）からマッチングまでを一括で行うことができます** 。さらに、マッチング後のバランス確認には{cobalt}**パッケージが有用です（標準化平均差の算出・Loveプロット作成） 。以下に基本的な手順を示します。\n# パッケージ読み込み\nlibrary(MatchIt)  # マッチング実施用\nlibrary(cobalt)   # バランス評価用（Love Plotなど）\n\n# 1. 傾向スコアのモデル設定とマッチング実行\nm.out &lt;- matchit(treatment ~ age + sex + severity + ...,\n                data = df,\n                method = \"nearest\",   # 最近傍マッチング\n                distance = \"glm\",    # ロジスティック回帰でPS推定\n                caliper = 0.2,       # キャリパー=0.2（標準偏差の0.2倍）\n                ratio = 1)           # 1対1でマッチ\n上記のコードでは、処置変数treatmentを目的変数、年齢・性別・重症度などの共変量を説明変数としたロジスティック回帰により各個体の傾向スコアが算出されます 。method=“nearest”は最近傍法によるマッチングを指定しており、PSが最も近い対照群を各処置群に対応付けます （キャリパー0.2を超えてPSが離れたペアはマッチしない設定） 。以上により、「PSが近似する処置群・対照群ペア」が作られました 。\n# 2. マッチング後データの抽出\nmatched_df &lt;- match.data(m.out)    # マッチングされたデータセット\n\n# 3. バランスの評価：マッチング前後の標準化差分を表示\nsummary(m.out)       # 数値でSMD等を確認\nlove.plot(m.out, binary = \"std\", thresholds = 0.1)  # Loveプロット描画\nsummary(m.out)の出力にはマッチング前後の各共変量の平均値 (Means) や標準化平均差 (Std. Mean Diff.) が表示されます 。理想的にはマッチング後の標準化差分が0に近づき、例えば絶対値0.1未満に収まることが目安となります 。cobalt::love.plot()関数を用いれば、マッチング前 (Unadjusted)とマッチング後 (Adjusted)の標準化差分(SMD)をプロットできます。点線の閾値0.1の内側に全変数のプロット点が収まっていれば、バランスが改善し交絡バイアスが十分軽減されたことを示します 。Loveプロットは論文中でも頻繁に用いられる視覚化法です 。\n# 4. 効果の推定：マッチ後データで平均アウトカムを比較\nmatched_df &lt;- match.data(m.out)\nt.test(outcome ~ treatment, data = matched_df)\n# （あるいは glm() や coxph() で処置群の効果を回帰モデルで推定）\nマッチング後のデータmatched_dfに対して改めて処置群と対照群のアウトカムの差を検定・推定します 。例えばアウトカムが連続値であれば上記のようにt検定で平均差を検定できますし、二値アウトカムであればロジスティック回帰でオッズ比を算出することもできます 。Hira Laboの例では、妊娠中の喫煙有無を処置としたPSM後に出生体重の差をt検定で検証し、非喫煙群平均3145gに対し喫煙群2779gと平均約366gの減少が統計的に有意であることが示されました 。このように、傾向スコアマッチングによって背景因子を調整した上でも介入の有意な効果が確認できます。\n\nℹ️ 参考: 傾向スコアマッチングの概念や実装手順について詳しく学ぶには、平田朋子氏による解説記事  や、ねこすたっと氏のブログ記事  が参考になります。特にHira Laboの記事では、マッチング方法の比較（最近傍法、フルマッチング、最適マッチング）やLoveプロットによるバランス確認、マッチ後の効果推定まで詳述されています  。また、自治医大のEZRマニュアル第3版にも傾向スコア解析やIPTWの項目が含まれており、GUI上で同等の解析を行う方法が紹介されています 。傾向スコア解析は万能ではなく未測定交絡は残る可能性がありますが、適切に用いることで観察データから高いエビデンスを引き出せる強力なツールです 。ぜひ実データ解析に活用してみてください 。"
+  },
+  {
+    "objectID": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#データハンドリングデータクリーニング欠測値処理変数変換",
+    "href": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#データハンドリングデータクリーニング欠測値処理変数変換",
+    "title": "臨床研究におけるR統計解析・データ処理・可視化ガイド",
+    "section": "",
+    "text": "観察研究や介入研究では、生データから解析に適した形へ整えるデータハンドリングが極めて重要です。ここではデータクリーニング（前処理）、欠測値処理、変数変換について、Rでの代表的な方法を紹介します。これらの操作には近年tidyverseパッケージ群（特に{dplyr}, {tidyr}）が広く使われます 。\n\nデータクリーニング（前処理）:\nデータ解析前に異常値や入力ミスのチェック・除外、フォーマット統一、必要なサブセット抽出などを行います。Rではdplyrパッケージの関数をパイプ (%&gt;%) でつなぐ手法が直感的です。例えば:\n\nlibrary(dplyr)\ndf_clean &lt;- df_raw %&gt;%\n  filter(!is.na(id)) %&gt;%                # ID欠損行を除外\n  mutate(sex = factor(sex, levels=0:1, labels=c(\"M\",\"F\")),  # 性別を因子型に\n         age = ifelse(age &lt; 0, NA, age)) %&gt;%                # 年齢の異常値をNAに\n  distinct()                              # 重複行の削除\n\n上記は一例ですが、filter()で条件に合わないレコードを除去し、mutate()で新たな変数作成や型変換、distinct()で重複データの削除をしています。カテゴリ変数を因子型に変換することでモデルに投入可能な形式に整えることも重要です 。例えば上の例では数値0/1で表されていた性別をfactorにし、ラベルを付与しています。また、アウトライアやあり得ない値（例: 年齢が負など）はNAに置換する処理も行っています。\nRにはこの他にも列名の一括変更（rename()や{janitor}パッケージの****clean_names()****）、データ型の変換（****as.Date()****で文字列を日付型にするなど）、データ結合（****left_join()****で別データの情報を付加）など多彩な前処理機能があります。例えば日付データの処理には{lubridate}、文字列処理には{stringr}、日本の住所や和暦の処理には{zipangu}など、目的別のパッケージも利用できます 。\n欠測値の処理:\n欠測データへの対処は分析結果を左右します。基本的な方法はリストワイズ除外（欠測を持つケースを除く）ですが、情報損失を防ぐため多重代入法 (multiple imputation) が推奨される場合もあります。Rでは欠測の探索にis.na()やsummary()で欠測数を把握したり、{visdat}パッケージのvis_miss()で欠測パターンを可視化できます 。簡単な単一代入ならtidyr::replace_na()で特定値を補完することも可能です （例: 欠測を一律に「Unknown」に置換するなど）。\n多重代入には代表的に{mice}パッケージや{Amelia}パッケージが用いられます 。mice()関数を使うと複数の欠測補完データセットを生成し、各々で解析を行った結果を統合できます。例えば:\n\nlibrary(mice)\nimp &lt;- mice(df, m=5, maxit=50, seed=123)   # 5つの代入データを生成\nfit &lt;- with(imp, lm(Y ~ X1 + X2))         # それぞれで回帰モデルを適合\npooled &lt;- pool(fit)                       # 統合結果（プール）を取得\nsummary(pooled)\n\nこれにより欠測の不確実性を考慮した推定が可能です。注意: 多重代入法を用いる場合、欠測の発生メカニズム（MCAR, MAR, MNAR）の検討や、解析結果の解釈に注意が必要です。また、感度分析として欠測を除外した場合との結果比較も推奨されます。簡易的な方法として「欠測かどうか」のダミー変数を作成してモデルに入れる手法もありますが、原則として欠測自体は統計的に適切に処理することが重要です。\n変数変換・派生変数の作成:\nデータ解析を進める上で、新たな指標の計算やスケール変換も頻出します。Rではmutate()内での演算や条件分岐で容易に実装できます。例えば対数変換で右に歪んだ連続変数を正規化したり、カテゴリ変換で連続変数を離散化する処理などです。例:\n\ndf &lt;- df %&gt;%\n  mutate(BMI = weight / (height/100)^2,           # BMI算出\n         CRP_log = log(CRP + 1),                  # CRP値の対数変換(0回避のため+1)\n         age_grp = cut(age, breaks=c(0, 64, 74, Inf),\n                      labels=c(\"64-以下\",\"65-74\",\"75-以上\")))  # 年齢カテゴリ化\n\n上記では身長・体重からBMIを計算、新たな列として追加しています。またCRPのような連続値は対数変換し、新たな変数を作っています。cut()関数で年齢をカテゴリに分け、高齢者区分のカテゴリー変数age_grpを作成しています。標準化（平均0標準偏差1へのスケーリング）はscale()関数で可能ですし、0/1データの因子化や因子レベルのリラベルにはfactor()/relevel()が使えます。これらの変換により、解析モデルに適した形で変数を扱うことができます。\n\n\nℹ️ 参考資料: データクリーニング全般については、オープンアクセスの「疫学のためのRハンドブック」日本語版のデータクリーニング章が具体例豊富で参考になります  。欠測値処理については同ハンドブックの「欠損データの処理」章に詳細な解説があります 。また、Rによるデータ前処理の実践解説記事（Qiita「Rによるデータクリーニング実践」など）も実例が載っており勉強になります。医学系のデータについては、Nothing without Poisonブログの連載（医療ビッグデータ解析の初心者向けシリーズ）で変数の作成 やデータ記述、検定の実行 が順を追って解説されており、実践的な入門教材として有用です。"
+  },
+  {
+    "objectID": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#ggplot2によるグラフ作成の基本と臨床研究向けの図の作成",
+    "href": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#ggplot2によるグラフ作成の基本と臨床研究向けの図の作成",
+    "title": "臨床研究におけるR統計解析・データ処理・可視化ガイド",
+    "section": "",
+    "text": "ggplot2はRにおける強力な可視化パッケージで、Grammar of Graphicsの理念に基づき柔軟かつ美しいグラフを描けます 。臨床研究でもデータ分布の把握や結果の可視化にグラフ作成は欠かせません。ここではggplot2の基本と、臨床研究でよく用いられる図表の作成ポイントを解説します。\n\nggplot2の基本構造:\nggplot(data, aes(x, y)) + geom_xxx() + …という構文で、データフレームdataと美的要素マッピングaes()を指定し、geom_関数で描画レイヤを追加していきます。例えば散布図ならgeom_point(), 箱ひげ図ならgeom_boxplot(), 折れ線ならgeom_line()といった具合です。さらにlabs()でタイトルや軸ラベル、theme()で体裁を整えることができます。基本例:\n\nlibrary(ggplot2)\nggplot(df, aes(x = age, y = SBP)) +\n  geom_point(color=\"blue\") +\n  geom_smooth(method=\"lm\", se=FALSE) +\n  labs(title=\"年齢と収縮期血圧の相関\",\n       x=\"年齢\", y=\"収縮期血圧\") +\n  theme_minimal()\n\n上記は年齢と収縮期血圧の散布図に回帰直線を重ねた例です。geom_smooth(method=“lm”)で線形回帰の当てはめ線を追加し、se=FALSEで信頼帯をオフにしています。theme_minimal()は白背景で余計な枠線を除いたシンプルなテーマを適用しています。\n箱ひげ図 (Boxplot):\n箱ひげ図は連続値の分布比較に適します。例えば2群間あるいは複数群間での分布差を示すのに用います。ggplot2ではgeom_boxplot()で描画できます。例:\n\nggplot(df, aes(x = treatment, y = BMI)) +\n  geom_boxplot(fill=\"skyblue\") +\n  labs(title=\"介入群別BMIの分布\", x=\"介入群\", y=\"BMI\") +\n  theme_classic()\n\n水平線は中央値、箱はIQR（四分位範囲）、ひげは±1.5IQRまで、外れ値は点で表示されます。fill引数で箱の塗り色を指定しています。群ごとのサンプル数が少ない場合は、箱ひげ図に加えてgeom_jitter()で各データ点を重ね描画すると分布のばらつきを直感的に示せます。\n散布図・回帰直線 (Scatter plot with regression):\n連続変数同士の関係を見る基本図です。上記基本例のようにgeom_point()で散布図を描き、相関傾向を見るためにgeom_smooth(method=“lm”)で回帰直線を併せて描くことができます。相関係数自体を表示したい場合、cor.test()で算出した結果をannotate()でグラフ上に書き込む方法もあります。複数群で色分けする場合、aes(color=group)のように美的マッピングにグループを指定すれば、群別の散布図・回帰線を色違いで描くことも可能です。\n生存曲線 (Kaplan–Meier曲線):\n生存解析ではKaplan–Meier曲線をプロットし、群間比較を可視化します。base Rでもplot(survfit(…))で描けますが、{survminer}パッケージのggsurvplot()関数が便利です 。例:\n\nlibrary(survival); library(survminer)\nfit &lt;- survfit(Surv(time, status) ~ group, data = surv_df)\nggsurvplot(fit, data = surv_df, conf.int = TRUE, pval = TRUE,\n           risk.table = TRUE, risk.table.height=0.2)\n\nこれで群別の生存曲線に加え、p値（ログランク検定）や信頼区間、リスクテーブル（生存者数表）も含めて出力できます。{ggsurvfit}パッケージを使えばggplot2の文法で生存曲線を作図可能です 。臨床論文では介入群と対照群の生存曲線を並べ、ログランク検定のp値と主要な生存指標（中央値生存期間など）を併記するのが一般的です。ggsurvplotではpval = TRUEやsurv.median.line = “hv”オプションでそれらを自動表示できます 。生存曲線のプロットは見やすさのために色覚に配慮したパレット（例えばpalette = “Dark2”など）を指定したり、凡例ラベルを論文フォーマットに合わせるカスタマイズも行います。\nオッズ比・ハザード比の可視化 (フォレストプロット):\nロジスティック回帰やCox回帰の結果、多数の変数の効果量(ORやHR)を図示するにはフォレストプロットが用いられます。Rでは{forestplot}パッケージが便利で、回帰分析結果（またはメタ解析結果）の点推定と95%CIを一覧の図として表示できます 。例えば、前処理としてbroom::tidy()で回帰結果からORとCIを計算したデータフレームを作成し、そこからforestplot()関数に渡すと美しいフォレストプロットが得られます 。シンプルな例:\n\nlibrary(forestplot)\ntable &lt;- data.frame(\n  Variable = c(\"治療群 (新薬 vs 従来)\", \"年齢 (10歳刻み)\", \"男性 (vs 女性)\"),\n  OR = c(1.45, 1.10, 0.85),\n  LL = c(1.05, 0.95, 0.70),  # 下限95%CI\n  UL = c(2.00, 1.27, 1.03)   # 上限95%CI\n)\nforestplot(labeltext = table$Variable,\n           mean  = table$OR, \n           lower = table$LL, upper = table$UL,\n           xlog = TRUE,  # ORは対数尺度でプロット\n           clip = c(0.5, 2.5), xticks = c(0.5,1,2.5),\n           zero = 1, boxsize = 0.3,\n           xlab = \"オッズ比 (95%信頼区間)\")\n\nこれにより、各変数のOR点推定（四角マーカー）と95%CI（横線）、基準線(OR=1)が描画された図が得られます。{ggplot2}でも****geom_pointrange()****等を使ってフォレストプロット風の図は作成可能ですが、{forestplot}はレイアウト調整などを簡単に行える専用パッケージとして有用です 。臨床研究では、このような図を用いて多変量解析での各要因の効果量を直観的に示すことが一般的です。\n\n参考: ggplot2の基本はRStudio社のCheat Sheetや公式ドキュメントがわかりやすいですが、日本語では長尾隆行氏の『Rグラフィックスクックブック』や、データ可視化の解説サイトが参考になります。医療系の具体例として、岩手医大の小山内先生の医用統計図表ギャラリーや、BioStats関連のブログで紹介されるコードを読むのも勉強になります。また、先述の佐藤俊太朗氏の記事では{ggsurvfit}や{patchwork}パッケージ（複数図の結合）、{scales}パッケージ（軸目盛の調整）など、論文図作成に役立つツールも紹介されています 。日本語環境で詳しい解説としては、東邦大学医療統計学のTogoTV動画や永田先生の「Rによるやさしいグラフ作成」資料なども参照すると良いでしょう。"
+  },
+  {
+    "objectID": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#推奨教材学習サイトと実践的コード例リソース",
+    "href": "臨床研究におけるR統計解析・データ処理・可視化ガイド_GPT_DR.html#推奨教材学習サイトと実践的コード例リソース",
+    "title": "臨床研究におけるR統計解析・データ処理・可視化ガイド",
+    "section": "",
+    "text": "最後に、臨床医がRを使った統計解析を独習・実践するのに役立つ教材やウェブサイトをまとめます。特に日本語で提供されているものを中心に選びました。\n\n自治医科大学 EZRマニュアル（上記で紹介） – RコマンダーベースのEZRの使い方を解説。臨床研究で必要な統計手法が網羅されており、GUI操作ですが背後のRコードも学べます。\n「疫学のためのRハンドブック」日本語版 – オープンアクセスの包括的R教材。データ処理から解析、可視化まで実例付きで解説されており、医学・疫学研究者に最適です。\nNothing without Poisonブログ連載（初心者のためのR医療データ解析） – 医療ビッグデータ解析の基礎をRで学ぶ初心者向け連載記事。データ読み込みから変数作成、検定実施、結果の解釈まで具体的なコード付きで書かれており、実践的な手順を追体験できます。\nHira LaboサイトのR解析記事 – データサイエンスの観点からRとPythonでの解析を解説するサイト。特に「Rで傾向スコア・マッチング」記事 はPSMの理論とコードが詳細に説明されています。他にもロジスティック回帰やステップワイズ法、ROC曲線の解説記事もあり、臨床データ解析の応用力を高められます。\n佐藤俊太朗氏 (Zennブログ) の記事 – 生物統計コンサルタントによるRパッケージの紹介記事やTipsが充実しています。「医学統計でよく使うRパッケージ」記事ではデータ処理・解析・結果まとめ・可視化に使える主要パッケージが幅広く網羅されており 、今後学習を進める上で有用なパッケージを把握できます。\n統計解析ソフトRのスクリプト集（名古屋大学） – 心理・教育分野向けながら、t検定や分散分析、回帰など基本的な統計手法のRスクリプトが公開されています。コード集として手元に置いて参照できます。\nその他のチュートリアル: 筑波大学附属病院統計資料や群馬大学大学院の公開資料 、関西大学による「Rコマンダー入門」 など、大学発の教材も多数あります。書籍では『EZRでやさしく学ぶ統計学』『今日から使える医療統計』『医学研究のためのRによる統計解析入門』等が平易な解説で人気です。英語ですがCourseraのBiostatistics系列講座やDatacampのRコースも補助的に活用できます。\n\n以上、臨床研究で必要となるRの知識と実践法を網羅的に解説しました。ぜひ本稿を足がかりに、実際の研究データにRを適用してみてください。最初は戸惑うかもしれませんが、豊富なパッケージ資源とコミュニティ情報を活用すれば、必ずや強力な武器としてRを使いこなせるようになるでしょう。分析の効率化と再現性向上にRが大いに役立つことを期待しています。"
+  },
+  {
+    "objectID": "meta_analysis.html",
+    "href": "meta_analysis.html",
+    "title": "メタアナリシス (Meta-analysis)",
+    "section": "",
+    "text": "複数の研究結果を統計的に統合し、より信頼性の高い結論を導く手法です。 Rの meta パッケージが標準的に使われます。\n\n\n死亡率や発症率などの統合を行います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n結果を視覚化します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n血圧や検査値の平均差 (Mean Difference) を統合します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nファンネルプロットを使って、小規模な陰性研究が出版されていない可能性を評価します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "メタアナリシス (Meta-analysis)"
+    ]
+  },
+  {
+    "objectID": "meta_analysis.html#値アウトカムの統合-binary-outcomes",
+    "href": "meta_analysis.html#値アウトカムの統合-binary-outcomes",
+    "title": "メタアナリシス (Meta-analysis)",
+    "section": "",
+    "text": "死亡率や発症率などの統合を行います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "メタアナリシス (Meta-analysis)"
+    ]
+  },
+  {
+    "objectID": "meta_analysis.html#フォレストプロット-forest-plot",
+    "href": "meta_analysis.html#フォレストプロット-forest-plot",
+    "title": "メタアナリシス (Meta-analysis)",
+    "section": "",
+    "text": "結果を視覚化します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "メタアナリシス (Meta-analysis)"
+    ]
+  },
+  {
+    "objectID": "meta_analysis.html#連続アウトカムの統合-continuous-outcomes",
+    "href": "meta_analysis.html#連続アウトカムの統合-continuous-outcomes",
+    "title": "メタアナリシス (Meta-analysis)",
+    "section": "",
+    "text": "血圧や検査値の平均差 (Mean Difference) を統合します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "メタアナリシス (Meta-analysis)"
+    ]
+  },
+  {
+    "objectID": "meta_analysis.html#出版バイアスの評価-publication-bias",
+    "href": "meta_analysis.html#出版バイアスの評価-publication-bias",
+    "title": "メタアナリシス (Meta-analysis)",
+    "section": "",
+    "text": "ファンネルプロットを使って、小規模な陰性研究が出版されていない可能性を評価します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "メタアナリシス (Meta-analysis)"
+    ]
+  },
+  {
+    "objectID": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html",
+    "href": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html",
+    "title": "Rによる臨床医学研究：データ管理から高度な解析、出版準備までの実践ガイド",
+    "section": "",
+    "text": "臨床研究の現場において、解析結果の信頼性と再現性は、エビデンスの質を左右する生命線です。本ガイドでは、臨床疫学および統計解析の専門家の視点から、Rを用いたモダンかつ堅牢な研究ワークフローを解説します。単なるコードの紹介にとどまらず、査読に耐えうる出版品質の出力をいかに効率的に生成するか、その戦略的アプローチを詳述します。\n\n\n\n臨床研究における「再現性の危機」を克服するためには、解析プロセスそのものが透明であり、第三者が同一の結果を生成できる「再現可能な研究（Reproducible Research）」の体制を構築しなければなりません。Quartoは、R Markdownの正統な後継であり、コード、結果、記述を統合する次世代の科学技術出版システムです。\n\n\nQuartoドキュメント（.qmd）は、YAMLヘッダー、コードチャンク、Markdownテキストで構成されます。R Markdownとの決定的な違いは、チャンクオプションの記述法にあります。Quartoでは、コード内に#|（パイプ記法）を用いることが推奨されます。\n---\ntitle: \"臨床試験解析報告書：プロトコル第1.0版\"\nauthor: \"シニア・メディカル・データサイエンティスト\"\nformat:\n  html:\n    theme: cosmo\n    lang: ja\n---\n\n\n\nQuartoは、RStudioだけでなくVS CodeやJupyterといった多様なIDEをサポートし、エンジンとしてknitrのみならず、PythonやJuliaで使用されるJupyterや、JavaScriptベースのObservableを統合しています。この「言語に依存しない汎用性」こそが、多職種が関わる臨床研究においてQuartoが標準とされる理由です。\n\n\n\n論文執筆には、。複雑な回帰モデルを示す際は、以下のaligned環境を用いることで、プロフェッショナルな外観を実現できます。\n\\[\\begin{aligned} Y_i & \\sim \\text{Normal}(\\mu_i, \\sigma^2) \\\\ \\mu_i & = \\beta_0 + \\beta_1 \\text{Age}_i + \\beta_2 \\text{Treatment}_i \\\\ \\end{aligned}\\]\n\n\n\n計算負荷の高い解析（ブートストラップ法や大規模なMICEなど）には、cache: trueとdependsonを組み合わせて使用します。ただし、先行するデータクリーニングのチャンクが更新された場合、キャッシュが古い結果を保持し続けるリスクがあるため、依存関係の明示は必須です。\n\n\n\n\n\n臨床研究において、発症日、投与日、死亡日といった日付データは生存時間解析の「背骨」です。ここでの処理ミスは、結果を根底から覆す致命的なバイアスに直結します。\n\n\n臨床データがExcel経由で提供される際、日付が「41369」のようなシリアル値としてインポートされることがあります。Rは1970-01-01を起点としますが、Windows版Excelは1899-12-30を起点としています。この設定を誤ると、解析結果の日付が2日以上ずれることになります。\n# Excel形式のシリアル値を正しく変換\nclean_date &lt;- as.Date(excel_serial_numeric, origin = \"1899-12-30\")\n\n\n\n記述統計では、floor_date()を用いて「疫学週」単位でデータを丸める処理が多用されます。\n# 日曜開始（week_start = 7）または月曜開始（1）の指定が臨床レポーティングでは重要\nlinelist &lt;- linelist %&gt;%\n  mutate(epiweek = floor_date(date_onset, unit = \"week\", week_start = 7))\n\n\n\n多施設共同研究でタイムゾーンを扱う際、両者の違いは決定的です。\n\nwith_tz(): 同一の瞬間を保ちつつ、表示上のタイムゾーン（時計の針）を変更する。\nforce_tz(): 時計の針は変えず、タイムゾーン情報のみを書き換える（＝異なる瞬間を指すことになる）。 データ統合時に不用意にforce_tzを使用すると、イベントの前後関係が歪むリスクがあります。\n\n\n\n\n\n\n論文の「Table 1」や回帰結果の表は、査読者がデータの質を判断する最初の関門です。gtsummaryは、ヒューマンエラーを排除しつつ、出版品質の出力を提供します。\n\n\ntbl_summary()は、臨床的なニーズに合わせて高度にカスタマイズ可能です。特に、主要医学誌のテーマ適用は投稿準備の時間を劇的に短縮します。\n\nJAMAテーマ: パーセント記号（%）を削除し、IQRの区切りにエムダッシュ（—）を使用、信頼区間を “ll to ul” と表記するなど、厳格なAMAスタイルに準拠します。\nLancetテーマ: 小数点にミッドポイント（・）を使用する特有のスタイルを再現します。\nNEJMテーマ: 同誌の投稿規定に沿ったフォーマットを自動適用します。\n\n\n\n\n臨床論文では、単変量解析と多変量解析を横並びにするのが一般的です。\n# 単変量と多変量のモデルをマージして比較\ntbl_merge(\n  tbls = list(t1, t2),\n  tab_spanner = c(\"**Univariate**\", \"**Multivariable**\")\n)\nロジスティック回帰やCoxモデルでは、exponentiate = TRUEによりオッズ比/ハザード比を算出することを忘れてはなりません。\n\n\n\n\n\n臨床現場で欠損値は避けられませんが、安易な対処は「統計的誠実さ」を損ないます。\n\n\n\nリスト除外（Listwise Deletion）: 欠損がMCAR（完全にランダム）でない限り、推定値に強いバイアスをもたらし、サンプルサイズを削ることでパワーを著しく損なうため、原則として推奨されません。\n中央値・平均値代入: 分布を尖らせ、不確実性を過小評価（標準誤差を歪める）するため、現代の臨床統計では「不適切」と見なされます。\n\n\n\n\n「Quick NHANES checks」の手法を用い、年齢や性別などのサブグループ間で欠損率が異なるかを検証します。もし特定グループで欠損率が高いなら、それはMAR（観測値に依存する欠損）を示唆し、多重代入法（MI）の正当な適用理由となります。\n\n\n\nmiceパッケージを用いた多重代入法では、予測平均マッチング（PMM）の使用を推奨します。PMMは、実在する観測値から値を借用するため、非線形な関係を保ちつつ、変数の本来の分布を崩さずに補完が可能です。複数の補完データセットを統合（Pool）することで、欠損による不確実性を正しく評価した「誠実な推論」が可能になります。\n\n\n\n\n\n\n\ncoxph()を用いた多変量解析では、ハザード比の算出に加え、モデルの予測精度評価が必須です。Concordance統計量（C-index / Harrell’s c-index）は、生存時間解析における「ROC曲線の曲線下面積（AUC）」に相当する指標であり、モデルの識別能を定量化します。また、高次元データや複雑な交互作用が想定される場合は、rangerパッケージを用いた機械学習アプローチと比較し、その妥当性を検証すべきです。\n\n\n\n既存知見を統合するメタ解析では、metaパッケージが標準です。\n\nDrapery Plot: 従来のフォレストプロットが p &lt; 0.05 という固定された閾値に依存するのに対し、p値関数を用いて連続的な信頼区間を描写します。これは「再現性の危機」の一因であるp値への過度な依存を防ぐ強力な視覚化手法です。\n予測区間（Prediction Interval）: 統合効果の信頼区間（現在のエビデンスの精度）だけでなく、prediction = TRUEを指定して予測区間を提示してください。これは、将来行われる個別の研究で期待される効果の範囲を示すものであり、臨床現場での意思決定において、統合効果の信頼区間以上に重要な情報となります。\n\n\n\n\nQuartoによる再現性の確保、厳密な時間軸管理、透明性の高い統計表、そして不確実性を認める統計的な誠実さ。これらを統合したワークフローを完遂することこそが、シニア・データサイエンティストとして、そして臨床研究者としての責務です。本ガイドが、皆さんの研究が高い医学的妥当性と統計学的厳密さを兼ね備え、世界的なジャーナルに受理される一助となることを願っています。"
+  },
+  {
+    "objectID": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#再現可能な臨床研究の基盤quartoによる文書作成",
+    "href": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#再現可能な臨床研究の基盤quartoによる文書作成",
+    "title": "Rによる臨床医学研究：データ管理から高度な解析、出版準備までの実践ガイド",
+    "section": "",
+    "text": "臨床研究における「再現性の危機」を克服するためには、解析プロセスそのものが透明であり、第三者が同一の結果を生成できる「再現可能な研究（Reproducible Research）」の体制を構築しなければなりません。Quartoは、R Markdownの正統な後継であり、コード、結果、記述を統合する次世代の科学技術出版システムです。\n\n\nQuartoドキュメント（.qmd）は、YAMLヘッダー、コードチャンク、Markdownテキストで構成されます。R Markdownとの決定的な違いは、チャンクオプションの記述法にあります。Quartoでは、コード内に#|（パイプ記法）を用いることが推奨されます。\n---\ntitle: \"臨床試験解析報告書：プロトコル第1.0版\"\nauthor: \"シニア・メディカル・データサイエンティスト\"\nformat:\n  html:\n    theme: cosmo\n    lang: ja\n---\n\n\n\nQuartoは、RStudioだけでなくVS CodeやJupyterといった多様なIDEをサポートし、エンジンとしてknitrのみならず、PythonやJuliaで使用されるJupyterや、JavaScriptベースのObservableを統合しています。この「言語に依存しない汎用性」こそが、多職種が関わる臨床研究においてQuartoが標準とされる理由です。\n\n\n\n論文執筆には、。複雑な回帰モデルを示す際は、以下のaligned環境を用いることで、プロフェッショナルな外観を実現できます。\n\\[\\begin{aligned} Y_i & \\sim \\text{Normal}(\\mu_i, \\sigma^2) \\\\ \\mu_i & = \\beta_0 + \\beta_1 \\text{Age}_i + \\beta_2 \\text{Treatment}_i \\\\ \\end{aligned}\\]\n\n\n\n計算負荷の高い解析（ブートストラップ法や大規模なMICEなど）には、cache: trueとdependsonを組み合わせて使用します。ただし、先行するデータクリーニングのチャンクが更新された場合、キャッシュが古い結果を保持し続けるリスクがあるため、依存関係の明示は必須です。"
+  },
+  {
+    "objectID": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#臨床データの時間軸管理lubridateによる日付時刻処理",
+    "href": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#臨床データの時間軸管理lubridateによる日付時刻処理",
+    "title": "Rによる臨床医学研究：データ管理から高度な解析、出版準備までの実践ガイド",
+    "section": "",
+    "text": "臨床研究において、発症日、投与日、死亡日といった日付データは生存時間解析の「背骨」です。ここでの処理ミスは、結果を根底から覆す致命的なバイアスに直結します。\n\n\n臨床データがExcel経由で提供される際、日付が「41369」のようなシリアル値としてインポートされることがあります。Rは1970-01-01を起点としますが、Windows版Excelは1899-12-30を起点としています。この設定を誤ると、解析結果の日付が2日以上ずれることになります。\n# Excel形式のシリアル値を正しく変換\nclean_date &lt;- as.Date(excel_serial_numeric, origin = \"1899-12-30\")\n\n\n\n記述統計では、floor_date()を用いて「疫学週」単位でデータを丸める処理が多用されます。\n# 日曜開始（week_start = 7）または月曜開始（1）の指定が臨床レポーティングでは重要\nlinelist &lt;- linelist %&gt;%\n  mutate(epiweek = floor_date(date_onset, unit = \"week\", week_start = 7))\n\n\n\n多施設共同研究でタイムゾーンを扱う際、両者の違いは決定的です。\n\nwith_tz(): 同一の瞬間を保ちつつ、表示上のタイムゾーン（時計の針）を変更する。\nforce_tz(): 時計の針は変えず、タイムゾーン情報のみを書き換える（＝異なる瞬間を指すことになる）。 データ統合時に不用意にforce_tzを使用すると、イベントの前後関係が歪むリスクがあります。"
+  },
+  {
+    "objectID": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#出版品質の統計表作成gtsummaryによる結果の要約",
+    "href": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#出版品質の統計表作成gtsummaryによる結果の要約",
+    "title": "Rによる臨床医学研究：データ管理から高度な解析、出版準備までの実践ガイド",
+    "section": "",
+    "text": "論文の「Table 1」や回帰結果の表は、査読者がデータの質を判断する最初の関門です。gtsummaryは、ヒューマンエラーを排除しつつ、出版品質の出力を提供します。\n\n\ntbl_summary()は、臨床的なニーズに合わせて高度にカスタマイズ可能です。特に、主要医学誌のテーマ適用は投稿準備の時間を劇的に短縮します。\n\nJAMAテーマ: パーセント記号（%）を削除し、IQRの区切りにエムダッシュ（—）を使用、信頼区間を “ll to ul” と表記するなど、厳格なAMAスタイルに準拠します。\nLancetテーマ: 小数点にミッドポイント（・）を使用する特有のスタイルを再現します。\nNEJMテーマ: 同誌の投稿規定に沿ったフォーマットを自動適用します。\n\n\n\n\n臨床論文では、単変量解析と多変量解析を横並びにするのが一般的です。\n# 単変量と多変量のモデルをマージして比較\ntbl_merge(\n  tbls = list(t1, t2),\n  tab_spanner = c(\"**Univariate**\", \"**Multivariable**\")\n)\nロジスティック回帰やCoxモデルでは、exponentiate = TRUEによりオッズ比/ハザード比を算出することを忘れてはなりません。"
+  },
+  {
+    "objectID": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#臨床データの欠損値管理メカニズムの特定と高度な補完",
+    "href": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#臨床データの欠損値管理メカニズムの特定と高度な補完",
+    "title": "Rによる臨床医学研究：データ管理から高度な解析、出版準備までの実践ガイド",
+    "section": "",
+    "text": "臨床現場で欠損値は避けられませんが、安易な対処は「統計的誠実さ」を損ないます。\n\n\n\nリスト除外（Listwise Deletion）: 欠損がMCAR（完全にランダム）でない限り、推定値に強いバイアスをもたらし、サンプルサイズを削ることでパワーを著しく損なうため、原則として推奨されません。\n中央値・平均値代入: 分布を尖らせ、不確実性を過小評価（標準誤差を歪める）するため、現代の臨床統計では「不適切」と見なされます。\n\n\n\n\n「Quick NHANES checks」の手法を用い、年齢や性別などのサブグループ間で欠損率が異なるかを検証します。もし特定グループで欠損率が高いなら、それはMAR（観測値に依存する欠損）を示唆し、多重代入法（MI）の正当な適用理由となります。\n\n\n\nmiceパッケージを用いた多重代入法では、予測平均マッチング（PMM）の使用を推奨します。PMMは、実在する観測値から値を借用するため、非線形な関係を保ちつつ、変数の本来の分布を崩さずに補完が可能です。複数の補完データセットを統合（Pool）することで、欠損による不確実性を正しく評価した「誠実な推論」が可能になります。"
+  },
+  {
+    "objectID": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#臨床研究の核心生存時間解析とメタ解析",
+    "href": "Rによる臨床医学研究 データ管理から高度な解析、出版準備までの実践ガイド_NotebookLM.html#臨床研究の核心生存時間解析とメタ解析",
+    "title": "Rによる臨床医学研究：データ管理から高度な解析、出版準備までの実践ガイド",
+    "section": "",
+    "text": "coxph()を用いた多変量解析では、ハザード比の算出に加え、モデルの予測精度評価が必須です。Concordance統計量（C-index / Harrell’s c-index）は、生存時間解析における「ROC曲線の曲線下面積（AUC）」に相当する指標であり、モデルの識別能を定量化します。また、高次元データや複雑な交互作用が想定される場合は、rangerパッケージを用いた機械学習アプローチと比較し、その妥当性を検証すべきです。\n\n\n\n既存知見を統合するメタ解析では、metaパッケージが標準です。\n\nDrapery Plot: 従来のフォレストプロットが p &lt; 0.05 という固定された閾値に依存するのに対し、p値関数を用いて連続的な信頼区間を描写します。これは「再現性の危機」の一因であるp値への過度な依存を防ぐ強力な視覚化手法です。\n予測区間（Prediction Interval）: 統合効果の信頼区間（現在のエビデンスの精度）だけでなく、prediction = TRUEを指定して予測区間を提示してください。これは、将来行われる個別の研究で期待される効果の範囲を示すものであり、臨床現場での意思決定において、統合効果の信頼区間以上に重要な情報となります。\n\n\n\n\nQuartoによる再現性の確保、厳密な時間軸管理、透明性の高い統計表、そして不確実性を認める統計的な誠実さ。これらを統合したワークフローを完遂することこそが、シニア・データサイエンティストとして、そして臨床研究者としての責務です。本ガイドが、皆さんの研究が高い医学的妥当性と統計学的厳密さを兼ね備え、世界的なジャーナルに受理される一助となることを願っています。"
+  },
+  {
+    "objectID": "regression.html",
+    "href": "regression.html",
+    "title": "多変量解析 (Multivariable Analysis)",
+    "section": "",
+    "text": "2値のアウトカム（例：死亡あり/なし、反応あり/なし）に対する因子の影響を調べます。 交絡因子を調整するために多変量解析を行います。\n※ 連続値（血圧や検査値）の解析は 線形回帰 (Linear Regression) を参照してください。\n\n\n腫瘍の反応 (response) を、年齢 (age) と治療法 (trt) で予測するモデルを作ります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n係数 (Log-odds) のままでは解釈しにくいため、オッズ比 (Odds Ratio) に変換して表にします。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n論文では、単変量解析（Univariate）と多変量解析（Multivariable）の結果を並べて表示することがよくあります。 tbl_merge を使うと簡単に実現できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "多変量解析 (Multivariable Analysis)"
+    ]
+  },
+  {
+    "objectID": "regression.html#モデルの作成",
+    "href": "regression.html#モデルの作成",
+    "title": "多変量解析 (Multivariable Analysis)",
+    "section": "",
+    "text": "腫瘍の反応 (response) を、年齢 (age) と治療法 (trt) で予測するモデルを作ります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "多変量解析 (Multivariable Analysis)"
+    ]
+  },
+  {
+    "objectID": "regression.html#結果の可視化-odds-ratio",
+    "href": "regression.html#結果の可視化-odds-ratio",
+    "title": "多変量解析 (Multivariable Analysis)",
+    "section": "",
+    "text": "係数 (Log-odds) のままでは解釈しにくいため、オッズ比 (Odds Ratio) に変換して表にします。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "多変量解析 (Multivariable Analysis)"
+    ]
+  },
+  {
+    "objectID": "regression.html#モデルの比較-univariate-vs-multivariable",
+    "href": "regression.html#モデルの比較-univariate-vs-multivariable",
+    "title": "多変量解析 (Multivariable Analysis)",
+    "section": "",
+    "text": "論文では、単変量解析（Univariate）と多変量解析（Multivariable）の結果を並べて表示することがよくあります。 tbl_merge を使うと簡単に実現できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "多変量解析 (Multivariable Analysis)"
+    ]
+  },
+  {
+    "objectID": "DEPLOY.html",
+    "href": "DEPLOY.html",
+    "title": "GitHub Pages へのデプロイ手順",
+    "section": "",
+    "text": "このプロジェクトは docs/ フォルダを公開ディレクトリとして設定しています。 以下の手順で GitHub Pages にデプロイできます。\n\n\nターミナルで以下のコマンドを実行し、ファイルをコミットします。\n# 全ファイルをステージング\ngit add .\n\n# コミット\ngit commit -m \"Initial commit: Clinical R Companion\"\n\n\n\n\nGitHub にログインし、右上の「+」アイコンから New repository を選択します。\nRepository name に名前を入力します（例: clinical-r-companion）。\nPublic を選択します（無料版GitHubでPagesを使う場合）。\n“Initialize this repository with…” は何もチェックせず、空のリポジトリを作成します。\n“Create repository” をクリックします。\n\n\n\n\nリポジトリ作成後の画面に表示されるコマンド（“…or push an existing repository from the command line”）を参考に、以下を実行します。 （USERNAME はあなたのGitHubユーザー名に置き換えてください）\n# リモートリポジトリの登録\ngit remote add origin https://github.com/USERNAME/clinical-r-companion.git\n\n# メインブランチ名を main に変更（念のため）\ngit branch -M main\n\n# プッシュ（GitHubにアップロード）\ngit push -u origin main\n\n\n\n\nGitHubのリポジトリページで、上部のタブから [Settings] をクリックします。\n左側のメニューから [Pages] をクリックします。\nBuild and deployment セクションで以下を設定します：\n\nSource: Deploy from a branch\nBranch: main / docs (フォルダを / (root) ではなく /docs に変更して Save)\n\n数分待つと、上部に “Your site is live at…” と表示され、URLが生成されます。\n\n\n\n\nサイトの内容を更新した場合は、以下のコマンドで反映できます。\n# 変更を追加\ngit add .\n\n# コミット\ngit commit -m \"Update content\"\n\n# プッシュ\ngit push"
+  },
+  {
+    "objectID": "DEPLOY.html#gitの準備初回のみ",
+    "href": "DEPLOY.html#gitの準備初回のみ",
+    "title": "GitHub Pages へのデプロイ手順",
+    "section": "",
+    "text": "ターミナルで以下のコマンドを実行し、ファイルをコミットします。\n# 全ファイルをステージング\ngit add .\n\n# コミット\ngit commit -m \"Initial commit: Clinical R Companion\""
+  },
+  {
+    "objectID": "DEPLOY.html#github-リポジトリの作成",
+    "href": "DEPLOY.html#github-リポジトリの作成",
+    "title": "GitHub Pages へのデプロイ手順",
+    "section": "",
+    "text": "GitHub にログインし、右上の「+」アイコンから New repository を選択します。\nRepository name に名前を入力します（例: clinical-r-companion）。\nPublic を選択します（無料版GitHubでPagesを使う場合）。\n“Initialize this repository with…” は何もチェックせず、空のリポジトリを作成します。\n“Create repository” をクリックします。"
+  },
+  {
+    "objectID": "DEPLOY.html#github-へのプッシュ",
+    "href": "DEPLOY.html#github-へのプッシュ",
+    "title": "GitHub Pages へのデプロイ手順",
+    "section": "",
+    "text": "リポジトリ作成後の画面に表示されるコマンド（“…or push an existing repository from the command line”）を参考に、以下を実行します。 （USERNAME はあなたのGitHubユーザー名に置き換えてください）\n# リモートリポジトリの登録\ngit remote add origin https://github.com/USERNAME/clinical-r-companion.git\n\n# メインブランチ名を main に変更（念のため）\ngit branch -M main\n\n# プッシュ（GitHubにアップロード）\ngit push -u origin main"
+  },
+  {
+    "objectID": "DEPLOY.html#github-pages-の設定",
+    "href": "DEPLOY.html#github-pages-の設定",
+    "title": "GitHub Pages へのデプロイ手順",
+    "section": "",
+    "text": "GitHubのリポジトリページで、上部のタブから [Settings] をクリックします。\n左側のメニューから [Pages] をクリックします。\nBuild and deployment セクションで以下を設定します：\n\nSource: Deploy from a branch\nBranch: main / docs (フォルダを / (root) ではなく /docs に変更して Save)\n\n数分待つと、上部に “Your site is live at…” と表示され、URLが生成されます。"
+  },
+  {
+    "objectID": "DEPLOY.html#更新手順",
+    "href": "DEPLOY.html#更新手順",
+    "title": "GitHub Pages へのデプロイ手順",
+    "section": "",
+    "text": "サイトの内容を更新した場合は、以下のコマンドで反映できます。\n# 変更を追加\ngit add .\n\n# コミット\ngit commit -m \"Update content\"\n\n# プッシュ\ngit push"
+  },
+  {
+    "objectID": "ggplot_customization.html",
+    "href": "ggplot_customization.html",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "「文字の大きさを変えたい」「X軸の範囲を変えたい」「凡例を消したい」… 論文作成中に出会う「ちょっとした調整」のテクニックをまとめました。\nこれらを組み合わせれば、どんなグラフも思い通りに描けるようになります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\nscale_x_continuous (連続値) や scale_y_continuous を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n箱ひげ図などで、横向きにしたい場合に便利です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n「A群は赤、B群は青」のように自分で決めたい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nセンスの良い配色を簡単に適用したい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\ntheme() 関数の中で制御します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nlabs() 関数でまとめて設定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n「p &lt; 0.05」や矢印などを書き込みたい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n文字の大きさ、角度、背景色など、グラフの「見た目」の全てを調整できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nデータをグループごとに分割して表示します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "ggplot_customization.html#軸の調整-axes",
+    "href": "ggplot_customization.html#軸の調整-axes",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "scale_x_continuous (連続値) や scale_y_continuous を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n箱ひげ図などで、横向きにしたい場合に便利です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "ggplot_customization.html#色と塗りつぶしの変更-colors-fills",
+    "href": "ggplot_customization.html#色と塗りつぶしの変更-colors-fills",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "「A群は赤、B群は青」のように自分で決めたい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nセンスの良い配色を簡単に適用したい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "ggplot_customization.html#凡例の調整-legends",
+    "href": "ggplot_customization.html#凡例の調整-legends",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "theme() 関数の中で制御します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "ggplot_customization.html#テキストとアノテーション-text-annotation",
+    "href": "ggplot_customization.html#テキストとアノテーション-text-annotation",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "labs() 関数でまとめて設定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n「p &lt; 0.05」や矢印などを書き込みたい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "ggplot_customization.html#テーマの詳細設定-theme-customization",
+    "href": "ggplot_customization.html#テーマの詳細設定-theme-customization",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "文字の大きさ、角度、背景色など、グラフの「見た目」の全てを調整できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "ggplot_customization.html#ファセット-faceting",
+    "href": "ggplot_customization.html#ファセット-faceting",
+    "title": "グラフのカスタマイズ (ggplot2 Customization)",
+    "section": "",
+    "text": "データをグループごとに分割して表示します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "グラフのカスタマイズ (ggplot2 Customization)"
+    ]
+  },
+  {
+    "objectID": "gallery.html",
+    "href": "gallery.html",
+    "title": "ギャラリー (Gallery)",
+    "section": "",
+    "text": "グラフ・解析手法から探す\nやりたいことからコードを探せる逆引きインデックスです。\n\n\n\n記述統計 (Table 1)\n患者背景表の作成、検定の自動化。\n\n\n仮説検定 (Hypothesis Testing)\nt検定、Mann-Whitney、カイ二乗、ANOVAなど。\n\n\n\n\n高度な可視化 (Advanced Plots)\nForest Plot、回帰直線付き散布図。\n\n\n傾向スコアマッチング (PSM)\nMatchItによるマッチング、Love Plotによるバランス確認。\n\n\n\n\n診断検査 (ROC/AUC)\nROC曲線、AUC、最適カットオフ、感度・特異度。\n\n\nサンプルサイズ計算\n研究計画時の必要N数計算（t検定、カイ二乗検定）。\n\n\n\n\n回帰診断 (Diagnostics)\n線形回帰の残差プロット、Q-Qプロット。\n\n\n箱ひげ図 (Boxplot)\n群間の分布比較、t検定の可視化。\n\n\n\n\nカプランマイヤー (KM Plot)\n生存率曲線、Log-rank検定。\n\n\nロジスティック回帰\n多変量解析、オッズ比の算出。\n\n\n\n\nメタアナリシス\n統合解析、フォレストプロット。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "ギャラリー (Gallery)"
+    ]
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "臨床研究者がRを使って論文レベルの統計解析・グラフ作成を行うために必要な知識を、初学者から上級者まで網羅的にまとめた実践ガイドである。 観察研究（コホート研究・症例対照研究・横断研究）とシステマティックレビュー・メタアナリシスを中心に、記述統計から傾向スコア、生存時間解析、混合効果モデルまで、医学論文で頻用される手法をすべてカバーする。各トピックには実際に動作するRコード、推奨パッケージ、論文での報告方法、よくある間違いを記載した。\n\n\n\n\n\nRは CRAN から、RStudioは Posit社公式サイト からダウンロードする。必ずR本体を先にインストールし、その後RStudioをインストールする。 RStudioはRの統合開発環境（IDE）であり、コードの記述・実行・可視化を一画面で行える。\n# Rバージョンの確認\nR.version.string\n# \"R version 4.4.x (2024-xx-xx)\" 等が表示される\n\n\n\nRにおける臨床データの基本的なデータ構造は以下の通りである。\n# ベクトル（同一型の要素の集合）\nage &lt;- c(65, 72, 58, 81, 69)\nsex &lt;- factor(c(\"Male\", \"Female\", \"Male\", \"Female\", \"Male\"))\n\n# データフレーム（臨床データの基本形）\npatients &lt;- data.frame(\n  patient_id = 1:5,\n  age        = c(65, 72, 58, 81, 69),\n  sex        = factor(c(\"M\", \"F\", \"M\", \"F\", \"M\")),\n  sbp        = c(142, 158, 135, 167, 148),\n  diabetes   = factor(c(\"Yes\", \"No\", \"No\", \"Yes\", \"No\")),\n  egfr       = c(68.2, 45.1, 82.5, 33.8, 71.0)\n)\n\n# データの確認\nstr(patients)      # 構造の確認\nhead(patients)     # 先頭行の表示\nsummary(patients)  # 要約統計量\ndim(patients)      # 行数・列数\n重要： factor型は臨床データのカテゴリ変数（性別、疾患有無、重症度など）に必須の型である。回帰分析で適切にダミー変数化されるには、factor型への変換が不可欠。\n\n\n\ntidyverse はデータ操作の標準パッケージ群であり、臨床データの前処理に不可欠である。\ninstall.packages(\"tidyverse\")\nlibrary(tidyverse)\n\n# CSVファイルの読み込み\nclinical_data &lt;- read_csv(\"clinical_data.csv\")\n\n# Excelファイル\nlibrary(readxl)\nclinical_data &lt;- read_excel(\"clinical_data.xlsx\", sheet = 1)\n\n# SPSSファイル（.sav）/ SASファイル（.sas7bdat）\nlibrary(haven)\ndata_spss &lt;- read_sav(\"data.sav\")\ndata_sas  &lt;- read_sas(\"data.sas7bdat\")\ndplyrの主要関数（臨床データ操作の基本）：\n# パイプ演算子を使ったデータ操作\nclinical_data %&gt;%\n  filter(age &gt;= 65, diabetes == \"Yes\") %&gt;%         # 行の抽出\n  select(patient_id, age, sex, sbp, egfr) %&gt;%      # 列の選択\n  mutate(\n    egfr_category = case_when(                      # 新変数の作成\n      egfr &gt;= 90 ~ \"正常\",\n      egfr &gt;= 60 ~ \"軽度低下\",\n      egfr &gt;= 30 ~ \"中等度低下\",\n      TRUE       ~ \"高度低下\"\n    ),\n    sbp_centered = sbp - mean(sbp, na.rm = TRUE)   # 中心化\n  ) %&gt;%\n  group_by(sex) %&gt;%                                 # グループ化\n  summarise(\n    n = n(),\n    age_mean = mean(age, na.rm = TRUE),\n    age_sd   = sd(age, na.rm = TRUE),\n    sbp_median = median(sbp, na.rm = TRUE),\n    sbp_iqr    = IQR(sbp, na.rm = TRUE)\n  )\n\n# tidyrによるデータ形状の変換（縦横変換）\n# Wide → Long（反復測定データ等で必要）\nlong_data &lt;- clinical_data %&gt;%\n  pivot_longer(\n    cols = starts_with(\"visit_\"),\n    names_to = \"visit\",\n    values_to = \"measurement\"\n  )\n\n# Long → Wide\nwide_data &lt;- long_data %&gt;%\n  pivot_wider(\n    names_from = visit,\n    values_from = measurement\n  )\n\n\n\n# 基本的なインストールと読み込み\ninstall.packages(\"survival\")\nlibrary(survival)\n\n# 複数パッケージの一括管理（pacman）\ninstall.packages(\"pacman\")\npacman::p_load(tidyverse, survival, survminer, tableone, gtsummary, mice)\n\n# プロジェクト単位の依存関係管理（renv）\n# install.packages(\"renv\")\nrenv::init()       # プロジェクト初期化\nrenv::snapshot()   # 現在のパッケージ状態を記録\nrenv::restore()    # 記録した状態に復元\nよくある間違い： library()とrequire()の混同。スクリプトではlibrary()を使用する（パッケージが存在しない場合エラーで停止するため安全）。setwd()でのパス指定はhereパッケージに置き換えること（here::here(\"data\", \"clinical_data.csv\")）。\n\n\n\n\n\n\n\n臨床論文で最も重要な表である Table 1（ベースライン特性表） の作成方法を示す。\n# サンプルデータの作成\nset.seed(2024)\nn &lt;- 300\nclinical_data &lt;- data.frame(\n  patient_id = 1:n,\n  group = factor(rep(c(\"治療群\", \"対照群\"), each = 150)),\n  age = c(rnorm(150, 65, 10), rnorm(150, 64, 10)),\n  sex = factor(sample(c(\"男性\", \"女性\"), n, replace = TRUE, prob = c(0.55, 0.45))),\n  bmi = c(rnorm(150, 28, 4), rnorm(150, 28.2, 4)),\n  sbp = c(rnorm(150, 155, 15), rnorm(150, 154, 15)),\n  diabetes = factor(sample(c(\"あり\", \"なし\"), n, replace = TRUE, prob = c(0.3, 0.7))),\n  smoking = factor(sample(c(\"非喫煙\", \"過去喫煙\", \"現在喫煙\"), n, replace = TRUE)),\n  outcome = c(\n    sample(0:1, 150, replace = TRUE, prob = c(0.75, 0.25)),\n    sample(0:1, 150, replace = TRUE, prob = c(0.65, 0.35)))\n)\n\n# --- tableoneパッケージ ---\nlibrary(tableone)\nvars &lt;- c(\"age\", \"sex\", \"bmi\", \"sbp\", \"diabetes\", \"smoking\")\ncatVars &lt;- c(\"sex\", \"diabetes\", \"smoking\")\ntab1 &lt;- CreateTableOne(\n  vars = vars, strata = \"group\",\n  data = clinical_data, factorVars = catVars\n)\nprint(tab1, smd = TRUE, nonnormal = \"bmi\",\n      exact = \"diabetes\", quote = FALSE, noSpaces = TRUE)\n# CSV出力\nwrite.csv(print(tab1, smd = TRUE, printToggle = FALSE), \"Table1.csv\")\n\n# --- gtsummaryパッケージ（より洗練された出力）---\nlibrary(gtsummary)\ntbl1 &lt;- clinical_data %&gt;%\n  select(group, age, sex, bmi, sbp, diabetes, smoking) %&gt;%\n  tbl_summary(\n    by = group,\n    statistic = list(\n      all_continuous() ~ \"{mean} ({sd})\",\n      all_categorical() ~ \"{n} ({p}%)\"\n    ),\n    digits = all_continuous() ~ 1,\n    label = list(age ~ \"年齢（歳）\", sex ~ \"性別\", bmi ~ \"BMI (kg/m²)\",\n                 sbp ~ \"収縮期血圧 (mmHg)\", diabetes ~ \"糖尿病\",\n                 smoking ~ \"喫煙歴\"),\n    missing_text = \"欠測\"\n  ) %&gt;%\n  add_overall() %&gt;%\n  add_p(test = list(\n    all_continuous() ~ \"t.test\",\n    all_categorical() ~ \"chisq.test\"\n  )) %&gt;%\n  bold_labels() %&gt;%\n  italicize_levels()\n\n# Word出力\ntbl1 %&gt;% as_gt() %&gt;% gt::gtsave(\"Table1.docx\")\n\n\n\n検定選択の指針：\n\n\n\n状況\n正規分布の場合\n非正規分布の場合\n\n\n\n\n2群比較（対応なし）連続変数\nWelch’s t検定\nMann-Whitney U検定\n\n\n2群比較（対応あり）連続変数\n対応のあるt検定\nWilcoxon符号順位検定\n\n\n3群以上の比較 連続変数\n一元配置ANOVA\nKruskal-Wallis検定\n\n\n2×2カテゴリ変数\nカイ二乗検定\nFisherの正確検定\n\n\nr×cカテゴリ変数\nカイ二乗検定\nFisherの正確検定\n\n\n\n# 正規性の検定\nshapiro.test(clinical_data$age[clinical_data$group == \"治療群\"])\n\n# --- 独立2群の比較 ---\n# Welch's t検定（デフォルト、等分散を仮定しない）\nt.test(sbp ~ group, data = clinical_data)\n\n# Mann-Whitney U検定（Wilcoxon順位和検定）\nwilcox.test(sbp ~ group, data = clinical_data, conf.int = TRUE)\n\n# --- 対応のある比較 ---\n# 対応のあるt検定\n# t.test(pre, post, paired = TRUE)\n\n# --- 3群以上の比較 ---\n# 一元配置ANOVA + Tukey HSD\nanova_result &lt;- aov(sbp ~ smoking, data = clinical_data)\nsummary(anova_result)\nTukeyHSD(anova_result)\n\n# Kruskal-Wallis検定 + Dunn検定（事後比較）\nkruskal.test(sbp ~ smoking, data = clinical_data)\nlibrary(dunn.test)\ndunn.test(clinical_data$sbp, clinical_data$smoking, method = \"bonferroni\")\n\n# --- カテゴリ変数の検定 ---\ntab &lt;- table(clinical_data$group, clinical_data$diabetes)\nchisq.test(tab)     # 期待度数が全て5以上の場合\nfisher.test(tab)    # 期待度数が5未満のセルがある場合\n\n\n\np値だけでなく効果量と信頼区間を必ず報告する。 これはSTROBE声明でも推奨されている。\nlibrary(effectsize)\n\n# Cohen's d（連続変数の2群差）\ncohens_d(sbp ~ group, data = clinical_data)\n# |d| &lt; 0.2: 小, 0.2-0.8: 中, &gt; 0.8: 大\n\n# Hedges' g（小標本補正版）\nhedges_g(sbp ~ group, data = clinical_data)\n\n# Cramér's V（カテゴリ変数の関連の強さ）\ncramers_v(tab)\n\n# η²（ANOVA の効果量）\neta_squared(anova_result, partial = FALSE)\n\n\n\n# p値の補正\np_vals &lt;- c(0.003, 0.012, 0.041, 0.067, 0.15)\n\ndata.frame(\n  raw_p       = p_vals,\n  bonferroni  = p.adjust(p_vals, method = \"bonferroni\"),  # 最も保守的\n  holm        = p.adjust(p_vals, method = \"holm\"),         # Bonferroniより検出力が高い\n  BH_FDR      = p.adjust(p_vals, method = \"BH\")           # False Discovery Rate制御\n)\n論文での報告例： 「治療群の収縮期血圧は対照群と比較して有意に低かった（平均差 -12.3 mmHg; 95% CI: -16.1 to -8.5; p &lt; 0.001; Cohen’s d = 0.85）。」\nよくある間違い：\n\n小標本（n &lt; 30/群）で正規性を確認せずパラメトリック検定を使用\np値のみ報告し効果量と信頼区間を記載しない\n多重比較を行いながら補正しない\nカイ二乗検定の期待度数が5未満のセルがあるのにFisher検定を使わない\n\n\n\n\n\n\n\n\n# 単回帰分析\nslr &lt;- lm(sbp ~ age, data = clinical_data)\nsummary(slr)\nconfint(slr)  # 95%信頼区間\n\n# 重回帰分析\nmlr &lt;- lm(sbp ~ age + sex + bmi + diabetes + smoking, data = clinical_data)\nsummary(mlr)\nconfint(mlr)\n\n# 多重共線性の確認（VIF）\nlibrary(car)\nvif(mlr)  # VIF &gt; 5は要注意、&gt; 10は深刻\n\n# 包括的なモデル診断\nlibrary(performance)\ncheck_model(mlr)       # 残差プロット、正規性、等分散性等\ncheck_collinearity(mlr)\nmodel_performance(mlr)\n\n\n\n臨床研究で最も頻用される回帰モデルの一つ。オッズ比（OR）とその95%信頼区間 を算出する。\n# ロジスティック回帰\nlogit &lt;- glm(outcome ~ age + sex + bmi + sbp + diabetes + smoking,\n             data = clinical_data, family = binomial)\nsummary(logit)\n\n# オッズ比と95%信頼区間\nexp(cbind(OR = coef(logit), confint(logit)))\n\n# broom パッケージで整形出力\nlibrary(broom)\ntidy(logit, conf.int = TRUE, exponentiate = TRUE)\n\n# gtsummary で論文用テーブル作成\nlibrary(gtsummary)\nlogit %&gt;%\n  tbl_regression(exponentiate = TRUE) %&gt;%\n  bold_p() %&gt;%\n  add_global_p()\n\n# モデルの判別能（AUC/ROC曲線）\nlibrary(pROC)\nroc_obj &lt;- roc(clinical_data$outcome, predict(logit, type = \"response\"))\nauc(roc_obj)\nci.auc(roc_obj)\nggroc(roc_obj) +\n  annotate(\"text\", x = 0.3, y = 0.3,\n           label = paste0(\"AUC = \", round(auc(roc_obj), 3))) +\n  theme_bw()\n\n# Hosmer-Lemeshow適合度検定\nlibrary(ResourceSelection)\nhoslem.test(logit$y, fitted(logit), g = 10)\n# p &gt; 0.05 はモデルの適合が良好であることを示唆\n\n\n\n# イベント発生回数のデータ（人時間をオフセットに）\npois &lt;- glm(event_count ~ age + diabetes + bmi + offset(log(follow_up_years)),\n            data = clinical_data, family = poisson)\nsummary(pois)\n\n# 発生率比（IRR）\nexp(cbind(IRR = coef(pois), confint(pois)))\n\n# 過分散の確認\ndeviance(pois) / pois$df.residual  # ≈1 であるべき\nperformance::check_overdispersion(pois)\n\n# 過分散がある場合 → 負の二項回帰\nlibrary(MASS)\nnb &lt;- glm.nb(event_count ~ age + diabetes + bmi + offset(log(follow_up_years)),\n             data = clinical_data)\nAIC(pois, nb)  # AICが小さいほうが良い\n\n\n\n回帰モデルに含める変数は、データドリブンなステップワイズ法ではなく、DAG（有向非巡回グラフ）と臨床知識に基づいて選択すべきである。\nlibrary(dagitty)\n\n# DAGの定義\ncv_dag &lt;- dagitty('dag {\n  Age -&gt; SBP; Age -&gt; BMI; Age -&gt; Diabetes; Age -&gt; CV_Event\n  Sex -&gt; BMI; Sex -&gt; CV_Event\n  BMI -&gt; SBP; BMI -&gt; Diabetes; BMI -&gt; CV_Event\n  SBP -&gt; CV_Event\n  Diabetes -&gt; CV_Event\n  Smoking -&gt; CV_Event; Smoking -&gt; SBP\n  Statin -&gt; SBP; Statin -&gt; CV_Event\n}')\n\nexposures(cv_dag) &lt;- \"Statin\"\noutcomes(cv_dag)  &lt;- \"CV_Event\"\n\n# 最小十分調整セットの取得\nadjustmentSets(cv_dag, type = \"minimal\")\n\n# ggdagで可視化\nlibrary(ggdag)\nggdag_adjustment_set(cv_dag) + theme_dag()\nEPV（Events Per Variable）ルール： ロジスティック回帰・Cox回帰では、予測変数1つあたり最低10〜20のイベント が必要（Peduzzi et al. 1996; van Smeden et al. 2019）。イベント50件なら変数は最大5個まで。\n論文での報告例： 「多変量ロジスティック回帰分析の結果、糖尿病はCV eventの独立した危険因子であった（調整OR = 2.15; 95% CI: 1.38–3.41; p = 0.001）。モデルの判別能はAUC = 0.78（95% CI: 0.73–0.83）であった。」\n\n\n\n\n\n観察研究における 治療効果の推定 には、交絡の制御が不可欠である。傾向スコア法は、交絡因子の調整において最も広く用いられる手法の一つである。\n\n\nlibrary(MatchIt)\n\n# 傾向スコアマッチング（最近傍法・キャリパー付き）\nm.out &lt;- matchit(\n  treatment ~ age + sex + bmi + sbp + diabetes + smoking + egfr,\n  data = clinical_data,\n  method = \"nearest\",          # 最近傍法\n  distance = \"glm\",            # ロジスティック回帰でPS推定\n  caliper = 0.2,               # PS の SD の0.2倍\n  ratio = 1                    # 1:1マッチング\n)\nsummary(m.out)\n\n# マッチング後のデータ取得\nmatched_data &lt;- match.data(m.out)\n\n# バランスの確認（cobaltパッケージ）\nlibrary(cobalt)\nlove.plot(m.out, binary = \"std\", thresholds = 0.1,\n          title = \"Covariate Balance\")\n# SMD（標準化平均差）が全変数で |0.1| 以下であることを確認\n\nbal.tab(m.out, un = TRUE, thresholds = c(m = 0.1))\n\n# マッチング後の解析\n# 注意：マッチドデータではペアの構造を考慮する\nlibrary(survival)\nfit_matched &lt;- clogit(outcome ~ treatment + strata(subclass),\n                      data = matched_data)\nsummary(fit_matched)\n\n\n\nlibrary(WeightIt)\n\n# IPTW の重み推定\nw.out &lt;- weightit(\n  treatment ~ age + sex + bmi + sbp + diabetes + smoking + egfr,\n  data = clinical_data,\n  method = \"ps\",              # 傾向スコアベース\n  estimand = \"ATE\"            # 平均処置効果\n)\nsummary(w.out)\n\n# バランスの確認\nlove.plot(w.out, binary = \"std\", thresholds = 0.1)\n\n# 重み付き解析（robust SE）\nlibrary(survey)\ndesign_iptw &lt;- svydesign(ids = ~1, weights = ~w.out$weights,\n                          data = clinical_data)\nsvyglm(outcome ~ treatment, design = design_iptw, family = binomial) %&gt;%\n  tidy(conf.int = TRUE, exponentiate = TRUE)\n\n# 極端な重みのトリミング\nw.out_trimmed &lt;- weightit(\n  treatment ~ age + sex + bmi + sbp + diabetes + smoking,\n  data = clinical_data, method = \"ps\", estimand = \"ATE\"\n)\ntrim(w.out_trimmed, at = 0.99)  # 99パーセンタイルでトリム\n\n\n\nlibrary(EValue)\n\n# OR = 2.5, 95% CI下限 = 1.4 の場合のE-value\nevalue(OR(2.5, rare = FALSE), lo = 1.4)\n# E-value：結果を帰無にするために必要な\n# 未測定交絡因子の最小の関連の強さを示す\nよくある間違い：\n\nマッチング/重み付け後のバランスを確認しない（SMDを必ずチェック）\nマッチドデータで通常の回帰を実行（ペアの構造を無視）\nPositivity違反の無視（一部の共変量パターンで処置確率が0や1に近い）\n傾向スコアモデルに操作変数を含めてしまう\n\n\n\n\n\n\n\n\nlibrary(survival)\nlibrary(survminer)\n\n# Surv オブジェクトの作成\nsurv_obj &lt;- Surv(time = clinical_data$follow_up_months,\n                 event = clinical_data$event)\n\n# Kaplan-Meier推定\nkm_fit &lt;- survfit(surv_obj ~ group, data = clinical_data)\nsummary(km_fit, times = c(12, 24, 36, 60))  # 特定時点の生存率\n\n# 論文用 KM 曲線\nggsurvplot(\n  km_fit,\n  data = clinical_data,\n  risk.table = TRUE,              # リスクテーブル付き\n  risk.table.col = \"strata\",\n  pval = TRUE,                    # Log-rank p値\n  conf.int = TRUE,                # 信頼区間\n  xlab = \"Time (months)\",\n  ylab = \"Survival probability\",\n  palette = c(\"#E7B800\", \"#2E9FDF\"),  # 色覚配慮カラー\n  legend.title = \"Group\",\n  legend.labs = c(\"Treatment\", \"Control\"),\n  ggtheme = theme_bw(),\n  font.main = 14, font.x = 12, font.y = 12,\n  risk.table.height = 0.25,\n  surv.median.line = \"hv\",        # 中央値の補助線\n  break.time.by = 12              # X軸の刻み\n)\n\n# Log-rank検定\nsurvdiff(surv_obj ~ group, data = clinical_data)\n\n\n\n# 単変量Cox回帰\ncox_uni &lt;- coxph(Surv(follow_up_months, event) ~ group, data = clinical_data)\nsummary(cox_uni)\n\n# 多変量Cox回帰\ncox_multi &lt;- coxph(\n  Surv(follow_up_months, event) ~ group + age + sex + bmi + diabetes + smoking,\n  data = clinical_data\n)\nsummary(cox_multi)\n\n# ハザード比と95% CI\nexp(cbind(HR = coef(cox_multi), confint(cox_multi)))\n\n# gtsummaryで論文用テーブル\ncox_multi %&gt;%\n  tbl_regression(exponentiate = TRUE) %&gt;%\n  bold_p()\n\n# 比例ハザード性の検定（極めて重要！）\nph_test &lt;- cox.zph(cox_multi)\nprint(ph_test)      # p &lt; 0.05 なら PH仮定に違反\nplot(ph_test)        # Schoenfeld残差プロット\n\n# PH仮定違反時の対処\n# 1. 層別Cox モデル\ncox_strat &lt;- coxph(Surv(follow_up_months, event) ~ group + age +\n                     strata(diabetes), data = clinical_data)\n\n# 2. 時間依存共変量\n# cox_td &lt;- coxph(Surv(follow_up_months, event) ~ group + tt(age),\n#                  data = clinical_data,\n#                  tt = function(x, t, ...) x * log(t))\n\n\n\n心血管疾患の研究では、非心血管死亡 が「競合リスク」となる。通常のKaplan-Meier法は競合リスクを無視するためバイアスが生じる。\nlibrary(tidycmprsk)\n\n# 競合リスクの累積発生率\ncuminc_fit &lt;- cuminc(Surv(follow_up_months, factor(event_type)) ~ group,\n                     data = clinical_data)\n# event_type: 0=打ち切り, 1=関心イベント, 2=競合イベント\n\n# 累積発生率曲線のプロット\nggcuminc(cuminc_fit, outcome = \"1\") +\n  labs(x = \"Time (months)\", y = \"Cumulative Incidence\") +\n  theme_bw()\n\n# Fine-Gray サブ分布ハザードモデル\nlibrary(cmprsk)\nfg_fit &lt;- crr(\n  ftime = clinical_data$follow_up_months,\n  fstatus = clinical_data$event_type,\n  cov1 = model.matrix(~ group + age + sex, data = clinical_data)[, -1]\n)\nsummary(fg_fit)\n\n\n\n比例ハザード性の仮定が成り立たない場合の代替指標。\nlibrary(survRM2)\nrmst2(\n  time = clinical_data$follow_up_months,\n  status = clinical_data$event,\n  arm = as.numeric(clinical_data$group) - 1,\n  tau = 60   # 打ち切り時点（60ヶ月）\n)\n論文での報告例： 「多変量Cox回帰分析の結果、治療群は対照群と比較して有意にイベントリスクが低かった（調整HR = 0.62; 95% CI: 0.45–0.85; p = 0.003）。比例ハザード性の仮定はSchoenfeld残差検定にて確認された（全変数でp &gt; 0.05）。」\n\n\n\n\n\n\n\nlibrary(ggplot2)\n\n# 論文用カスタムテーマ\ntheme_publication &lt;- theme_bw() +\n  theme(\n    text = element_text(size = 12, family = \"Arial\"),\n    plot.title = element_text(size = 14, face = \"bold\"),\n    axis.title = element_text(size = 12),\n    axis.text = element_text(size = 10),\n    legend.position = \"bottom\",\n    legend.title = element_text(size = 11),\n    legend.text = element_text(size = 10),\n    panel.grid.minor = element_blank(),\n    strip.background = element_rect(fill = \"grey90\")\n  )\n\n\n\n# --- 散布図（回帰直線付き）---\nggplot(clinical_data, aes(x = age, y = sbp)) +\n  geom_point(alpha = 0.5, size = 2) +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"steelblue\") +\n  labs(x = \"Age (years)\", y = \"Systolic BP (mmHg)\") +\n  annotate(\"text\", x = 45, y = 180,\n           label = paste0(\"r = \", round(cor(clinical_data$age,\n                          clinical_data$sbp), 2))) +\n  theme_publication\n\n# --- 箱ひげ図 + 個別データ点 ---\nggplot(clinical_data, aes(x = group, y = sbp, fill = group)) +\n  geom_boxplot(outlier.shape = NA, alpha = 0.7, width = 0.5) +\n  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +\n  scale_fill_manual(values = c(\"#E69F00\", \"#56B4E9\")) +\n  labs(x = \"Group\", y = \"Systolic BP (mmHg)\") +\n  theme_publication +\n  theme(legend.position = \"none\")\n\n# --- バイオリンプロット（箱ひげ図埋め込み）---\nggplot(clinical_data, aes(x = group, y = sbp, fill = group)) +\n  geom_violin(alpha = 0.6, trim = FALSE) +\n  geom_boxplot(width = 0.15, fill = \"white\", outlier.shape = NA) +\n  scale_fill_manual(values = c(\"#E69F00\", \"#56B4E9\")) +\n  labs(x = \"Group\", y = \"Systolic BP (mmHg)\") +\n  theme_publication +\n  theme(legend.position = \"none\")\n\n# --- ROC曲線 ---\nlibrary(pROC)\nroc_obj &lt;- roc(clinical_data$outcome, predict(logit, type = \"response\"))\nggroc(roc_obj, color = \"steelblue\", size = 1.2) +\n  geom_abline(slope = 1, intercept = 1, linetype = \"dashed\", color = \"grey50\") +\n  annotate(\"text\", x = 0.3, y = 0.3,\n           label = sprintf(\"AUC = %.3f\\n(95%% CI: %.3f–%.3f)\",\n                           auc(roc_obj), ci.auc(roc_obj)[1], ci.auc(roc_obj)[3])) +\n  theme_publication\n\n\n\n# メタアナリシス結果からのForest plot\nlibrary(forestploter)\n\n# データの準備（メタアナリシス結果のサンプル）\nforest_data &lt;- data.frame(\n  Study = c(\"Tanaka 2020\", \"Suzuki 2021\", \"Yamada 2022\",\n            \"Sato 2023\", \"Overall\"),\n  OR = c(1.52, 0.85, 1.23, 1.45, 1.20),\n  Lower = c(1.01, 0.62, 0.88, 1.02, 0.95),\n  Upper = c(2.28, 1.17, 1.72, 2.06, 1.52),\n  Weight = c(\"22.5%\", \"28.1%\", \"24.3%\", \"25.1%\", \"100%\")\n)\nforest_data$`OR (95% CI)` &lt;- sprintf(\"%.2f (%.2f–%.2f)\",\n                                      forest_data$OR,\n                                      forest_data$Lower,\n                                      forest_data$Upper)\n\n# forestploter でプロット\nforest(\n  forest_data[, c(\"Study\", \"OR (95% CI)\", \"Weight\")],\n  est = forest_data$OR,\n  lower = forest_data$Lower,\n  upper = forest_data$Upper,\n  ci_column = 2,\n  ref_line = 1,\n  xlim = c(0.4, 3.0),\n  ticks_at = c(0.5, 1, 1.5, 2, 2.5)\n)\n\n\n\n# 色覚に配慮したカラーパレット\n# Wong (2011) Nature Methods推奨パレット\nwong_palette &lt;- c(\"#E69F00\", \"#56B4E9\", \"#009E73\",\n                  \"#F0E442\", \"#0072B2\", \"#D55E00\", \"#CC79A7\")\n\n# ggsci パッケージ（ジャーナル指定パレット）\nlibrary(ggsci)\n# + scale_color_lancet()   # Lancet\n# + scale_color_nejm()     # NEJM\n# + scale_color_jama()     # JAMA\n\n# viridis（連続値に最適、色覚に完全対応）\n# + scale_fill_viridis_d()   # 離散\n# + scale_fill_viridis_c()   # 連続\n\n# 高解像度出力（論文投稿用）\nggsave(\"Figure1.tiff\", plot = last_plot(),\n       width = 180, height = 120, units = \"mm\",  # 単カラム幅\n       dpi = 300, compression = \"lzw\")\n\nggsave(\"Figure1.pdf\", plot = last_plot(),\n       width = 7, height = 5)  # インチ指定\n\n# 複数パネルの結合\nlibrary(patchwork)\np1 &lt;- ggplot(...) + ...\np2 &lt;- ggplot(...) + ...\np3 &lt;- ggplot(...) + ...\n\ncombined &lt;- (p1 | p2) / p3 +\n  plot_annotation(tag_levels = 'A')  # A, B, C のラベル\n\nggsave(\"Figure_combined.tiff\", combined,\n       width = 180, height = 240, units = \"mm\", dpi = 300)\n主要ジャーナルの図の仕様：\n\n\n\nジャーナル\n単カラム幅\nダブルカラム幅\n解像度\n推奨フォーマット\n\n\n\n\nNEJM\n86 mm\n178 mm\n300 DPI\nTIFF/EPS\n\n\nLancet\n89 mm\n180 mm\n300 DPI\nTIFF/EPS\n\n\nBMJ\n84 mm\n174 mm\n300 DPI\nEPS/PDF\n\n\nJAMA\n86 mm\n178 mm\n300 DPI\nTIFF/EPS\n\n\n\n\n\n\n\n\n\n\nlibrary(meta)\n\n# --- 二値アウトカム（例：死亡率）---\nma_bin &lt;- metabin(\n  event.e = events_treatment,    # 治療群のイベント数\n  n.e     = n_treatment,         # 治療群のn\n  event.c = events_control,      # 対照群のイベント数\n  n.c     = n_control,           # 対照群のn\n  studlab = study_name,          # 研究名\n  data    = meta_data,\n  sm      = \"OR\",                # \"OR\", \"RR\", \"RD\"\n  method  = \"MH\",                # Mantel-Haenszel法\n  random  = TRUE,                # 変量効果モデル\n  fixed   = TRUE,                # 固定効果モデル\n  method.tau = \"REML\",           # tau²の推定法\n  hakn = TRUE                    # Hartung-Knapp補正（推奨）\n)\nsummary(ma_bin)\n\n# Forest plot\nforest(ma_bin, sortvar = TE, prediction = TRUE,\n       leftcols = c(\"studlab\", \"event.e\", \"n.e\", \"event.c\", \"n.c\"),\n       leftlabs = c(\"Study\", \"Events\", \"Total\", \"Events\", \"Total\"),\n       label.e = \"Treatment\", label.c = \"Control\")\n\n# --- 連続アウトカム（例：血圧差）---\nma_cont &lt;- metacont(\n  n.e    = n_treatment,\n  mean.e = mean_treatment,\n  sd.e   = sd_treatment,\n  n.c    = n_control,\n  mean.c = mean_control,\n  sd.c   = sd_control,\n  studlab = study_name,\n  data    = meta_data,\n  sm      = \"MD\",              # \"MD\"=平均差, \"SMD\"=標準化平均差\n  random  = TRUE,\n  method.tau = \"REML\"\n)\nforest(ma_cont)\n\n\n\nI²統計量 はメタアナリシスにおいて最も重要な指標の一つである。\n# I², Q, tau² は summary() で自動算出\nsummary(ma_bin)\n# I² &lt; 25%: 低い, 25-75%: 中等度, &gt; 75%: 高い（Cochrane Handbook基準）\n\n# 予測区間（将来の研究の効果量の範囲を示す）\n# forest plot で prediction = TRUE を指定すると表示される\n\n\n\n# Funnel plot\nfunnel(ma_bin, studlab = TRUE)\n\n# Egger検定（非対称性の統計的検定）\nmetabias(ma_bin, method.bias = \"Egger\")\n# p &lt; 0.05 で出版バイアスの存在を示唆\n# 注意：研究数が少ない場合（&lt; 10）は検出力が不十分\n\n# Trim and Fill法（欠測研究の補完推定）\ntf &lt;- trimfill(ma_bin)\nsummary(tf)\nfunnel(tf)\n\n\n\n# サブグループ解析\nma_sub &lt;- update(ma_bin, subgroup = region, print.subgroup.name = TRUE)\nforest(ma_sub)\n\n# メタ回帰（異質性の原因を探る）\nmeta_reg &lt;- metareg(ma_bin, ~ year + sample_size)\nsummary(meta_reg)\n# バブルプロット\nbubble(meta_reg, studlab = TRUE)\n\n\n\nlibrary(PRISMA2020)\nprisma_data &lt;- PRISMA_data(found = 1250, found_other = 45,\n                            no_dupes = 980, screened = 980,\n                            screen_exclusions = 820,\n                            full_text = 160,\n                            full_text_exclusions = 118,\n                            qualitative = 42, quantitative = 38)\nPRISMA_flowdiagram(prisma_data, interactive = FALSE)\nよくある間違い：\n\n調整済みORと未調整ORを同じメタアナリシスで混合する\n異質性が高い（I² &gt; 75%）のに固定効果モデルのみ報告する\n研究数が10未満でEgger検定を実施する（検出力不足）\nサブグループ解析を事前に登録しない\n\n\n\n\n\n\n\n\n# 欠測の割合を確認\ncolSums(is.na(clinical_data)) / nrow(clinical_data) * 100\n\n# miceパッケージで欠測パターンの可視化\nlibrary(mice)\nmd.pattern(clinical_data, rotate.names = TRUE)\n\n# naniarパッケージ（tidyverse互換の可視化）\nlibrary(naniar)\nvis_miss(clinical_data)                  # 欠測のヒートマップ\ngg_miss_var(clinical_data)               # 変数ごとの欠測割合\ngg_miss_upset(clinical_data)             # 欠測パターンの組み合わせ\n\n# VIMパッケージ\nlibrary(VIM)\naggr(clinical_data, col = c(\"navyblue\", \"red\"),\n     numbers = TRUE, sortVars = TRUE)\n\n\n\n多重代入法は、臨床研究における欠測データ処理の標準的手法 である。\nlibrary(mice)\n\n# Step 1: 代入モデルの設定と実行\nimp &lt;- mice(\n  clinical_data,\n  m = 20,           # 代入データセット数（最低20推奨）\n  method = \"pmm\",   # 予測平均マッチング（連続変数のデフォルト）\n  maxit = 20,       # 反復回数\n  seed = 2024       # 再現性のためのシード\n)\n\n# 収束の確認（必須！）\nplot(imp)  # 各変数の反復による収束を確認\n\n# 代入値の分布確認\ndensityplot(imp, ~ bmi + sbp + egfr)\n# 代入値（赤）が観測値（青）と類似した分布であることを確認\n\n# Step 2: 各代入データセットで解析を実行\nfit_imp &lt;- with(imp, glm(outcome ~ age + sex + bmi + sbp + diabetes,\n                          family = binomial))\n\n# Step 3: 結果の統合（Rubin's rules）\npooled &lt;- pool(fit_imp)\nsummary(pooled, conf.int = TRUE, exponentiate = TRUE)\n\n# gtsummaryでの出力\ntbl_regression(pooled, exponentiate = TRUE) %&gt;% bold_p()\n\n\n\n構造方程式モデル等で利用される。\nlibrary(lavaan)\nmodel &lt;- 'sbp ~ age + bmi + diabetes'\nfit_fiml &lt;- sem(model, data = clinical_data, missing = \"fiml\")\nsummary(fit_fiml, standardized = TRUE, fit.measures = TRUE)\nよくある間違い：\n\nリストワイズ削除（complete case analysis）をデフォルトで使用する → バイアスと検出力低下の原因\n単一代入（平均値代入等）を使用する → 不確実性を過小評価\nMICEの収束を確認しない\n欠測メカニズム（MCAR/MAR/MNAR）を考慮しない\n\n論文での報告例： 「欠測データ（BMI: 8.2%、eGFR: 5.1%）は、MARの仮定のもと、miceパッケージを用いた多重代入法（代入データセット数m = 20、予測平均マッチング法）で処理した。代入モデルには解析モデルの全変数とアウトカムを含めた。結果はRubinの規則に従い統合した。感度分析として完全ケース分析も実施した。」\n\n\n\n\n\n\n\n反復測定データ（同一患者の経時的測定）の解析では、観測値間の相関を考慮する必要がある。\nlibrary(lme4)\nlibrary(lmerTest)  # p値を算出\n\n# ランダム切片 + ランダム傾きモデル\nlmm &lt;- lmer(\n  lab_value ~ time * treatment + age + sex + (1 + time | patient_id),\n  data = longitudinal_data\n)\nsummary(lmm)\n\n# 固定効果の信頼区間\nconfint(lmm, method = \"Wald\")\n\n# モデル比較（尤度比検定）\nlmm_null &lt;- lmer(lab_value ~ time + age + sex + (1 + time | patient_id),\n                  data = longitudinal_data)\nanova(lmm, lmm_null)  # treatment × time交互作用の検定\n\n# 固定効果の表\nlibrary(gtsummary)\ntbl_regression(lmm)\n\n# ICCの算出\nperformance::icc(lmm)\n\n# 予測値のプロット\nlibrary(ggeffects)\npred &lt;- ggpredict(lmm, terms = c(\"time\", \"treatment\"))\nplot(pred) + theme_bw()\n\n\n\nGEEは 集団平均（population-averaged） の効果を推定する。個人レベルの変動ではなく、集団全体の平均的な関連に関心がある場合に適する。\nlibrary(geepack)\n\n# GEE（交換可能相関構造）\ngee_fit &lt;- geeglm(\n  outcome ~ time * treatment + age + sex,\n  data = longitudinal_data,\n  id = patient_id,\n  family = binomial,\n  corstr = \"exchangeable\"   # \"independence\", \"ar1\", \"unstructured\"も可\n)\nsummary(gee_fit)\n\n# ORと信頼区間\nexp(cbind(OR = coef(gee_fit), confint(gee_fit)))\n\n# QIC（GEEのモデル選択基準、AICに相当）\nlibrary(MuMIn)\nQIC(gee_fit)\n混合効果モデル vs GEEの使い分け：\n\n\n\n特徴\n混合効果モデル\nGEE\n\n\n\n\n推定する効果\n被験者特異的（conditional）\n集団平均（marginal）\n\n\n欠測への頑健性\nMAR仮定で有効\nMCARのみで有効\n\n\n相関構造\nランダム効果で暗黙的に指定\n明示的に作業相関構造を指定\n\n\n主な用途\n個人レベルの予測、軌跡の推定\n集団レベルの介入効果\n\n\n小標本性能\n比較的良好\n標本サイズが大きい場合に良好\n\n\n\n\n\n\n\n\n\n\n# R Markdownファイル（.Rmd）の基本構造\n# ---\n# title: \"心血管イベントの予測因子に関するコホート研究\"\n# author: \"著者名\"\n# date: \"`r Sys.Date()`\"\n# output:\n#   html_document:\n#     toc: true\n#     toc_float: true\n#     code_folding: hide\n#   word_document: default\n# ---\n\n# コードチャンクの記述例\n# ```{r setup, include=FALSE}\n# knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)\n# library(tidyverse)\n# library(gtsummary)\n# ```\n\n# インラインコード例：\n# 対象者は `r nrow(clinical_data)` 名であった。\nQuarto（R Markdownの後継）では、Python・Juliaとの互換性も確保されている。.qmdファイルとして同様の構文で記述可能。\n\n\n\nproject/\n├── project.Rproj           # RStudioプロジェクトファイル\n├── renv.lock               # パッケージバージョン管理\n├── R/\n│   ├── 01_data_cleaning.R\n│   ├── 02_descriptive.R\n│   ├── 03_main_analysis.R\n│   └── 04_sensitivity.R\n├── data/\n│   ├── raw/                # 元データ（絶対に編集しない）\n│   └── processed/          # 前処理済みデータ\n├── output/\n│   ├── figures/\n│   └── tables/\n├── reports/\n│   └── manuscript.Rmd\n└── README.md\n# hereパッケージでパス管理（setwd() は使わない）\nlibrary(here)\ndata &lt;- read_csv(here(\"data\", \"raw\", \"clinical_data.csv\"))\nggsave(here(\"output\", \"figures\", \"Figure1.tiff\"), ...)\n\n# 乱数シードの設定（再現性の確保）\nset.seed(12345)\n\n# セッション情報の記録\nsessionInfo()\n# R version, OS, ロードされたパッケージのバージョンを記録\nGit/GitHubの基本： RStudioにはGit統合機能が内蔵されている。Tools → Version Control → Project Setup からGitリポジトリを初期化可能。コミットメッセージは「Add Cox regression analysis for primary outcome」のように具体的に記載する。\n\n\n\n\n\n\n\n\nカテゴリ\nパッケージ\n主な用途\n\n\n\n\nデータ操作\ntidyverse, data.table\nデータ前処理・変換\n\n\nTable 1\ntableone, gtsummary\nベースライン特性表\n\n\n回帰分析\nbroom, performance, car\nモデル整形・診断\n\n\nロジスティック\npROC, ResourceSelection\nROC/AUC、適合度\n\n\n傾向スコア\nMatchIt, WeightIt, cobalt\nPSM、IPTW、バランス評価\n\n\n生存時間\nsurvival, survminer\nKM曲線、Cox回帰\n\n\n競合リスク\ncmprsk, tidycmprsk\n累積発生率、Fine-Gray\n\n\nメタアナリシス\nmeta, metafor\n統合効果量、Forest plot\n\n\n欠測データ\nmice, naniar, VIM\n多重代入、可視化\n\n\n混合効果\nlme4, lmerTest, geepack\n縦断データ、GEE\n\n\nグラフ\nggplot2, patchwork, ggsci\n論文用図表\n\n\n因果推論\ndagitty, ggdag, EValue\nDAG、感度分析\n\n\n再現性\nrmarkdown, renv, here\nレポート、環境管理\n\n\n\n\n\n\n\n\n\n書籍：\n\n新谷歩『今日から使える医療統計』（医学書院）— 臨床研究の統計基礎を平易に解説\n新谷歩『みんなの医療統計 多変量解析編』— 回帰分析を中心に臨床応用を解説\n高橋康介『再現可能性のすゝめ：RStudioによるデータ解析とレポート作成』— R Markdownの実践\n松村優哉ほか『改訂2版 RユーザのためのRStudio[実践]入門』（技術評論社）— tidyverseの基礎から応用\n舟尾暢男『Rで学ぶ統計学入門』— R初学者向けの統計入門\n浜田知久馬『学会・論文発表のための統計学』— 医学論文の統計報告に特化\n\nオンラインリソース：\n\n統計のための R 環境 — CRAN公式の日本語マニュアル\nRjpwiki — 日本語Rコミュニティのウィキ\nbiostatistics — 医療統計オンラインリソース\n\n\n\n\n書籍：\n\nWickham & Grolemund『R for Data Science (2e)』— tidyverseの公式テキスト（r4ds.hadley.nz で無料公開）\nHarrell『Regression Modeling Strategies』— 臨床予測モデルのバイブル\nTherneau & Grambsch『Modeling Survival Data』— 生存時間解析の定番\nLittle & Rubin『Statistical Analysis with Missing Data』— 欠測データ処理の理論的基盤\nBorenstein et al.『Introduction to Meta-Analysis』— メタアナリシスの標準テキスト\nHernán & Robins『Causal Inference: What If』— 因果推論の教科書（無料PDF公開）\n\nオンラインコース：\n\nCoursera「Biostatistics in Public Health」（Johns Hopkins） — 生物統計の基礎\nedX「Statistics and R」（Harvard） — Rによる統計入門\nDataCamp「Survival Analysis in R」— 生存時間解析の実践\n\nCRAN Task Views（分野別パッケージガイド）：\n\nClinicalTrials — 臨床試験関連\nSurvival — 生存時間解析\nMetaAnalysis — メタアナリシス\nMissingData — 欠測データ\n\n\n\n\n\n\n本ガイド全体を通じて、臨床研究者が特に留意すべき点を最後にまとめる。\n統計的な落とし穴 として最も多いのは、p値のみに依存した結果解釈である。効果量と95%信頼区間を常に報告すること。これはSTROBE声明、PRISMA 2020ガイドラインのいずれでも推奨されている。「統計的に有意」と「臨床的に意味がある」は異なる概念であり、大規模データでは臨床的に無意味な差でもp &lt; 0.05となることを理解しておくべきである。\n解析の透明性 も重要な課題である。事前に解析計画を策定し（SAP: Statistical Analysis Plan）、主解析・副次解析・感度分析を明確に区別する。事後的（post-hoc）な解析はその旨を明記する。R Markdownで解析コードとレポートを一体化することで、解析の再現性と透明性を担保できる。\n報告ガイドラインの遵守 は論文採択率を高める基本戦略である。観察研究にはSTROBE、メタアナリシスにはPRISMA 2020、予測モデルにはTRIPOD、欠測データにはSTROBE拡張版をそれぞれ参照する。これらのチェックリストは EQUATOR Network で入手可能である。\n本ガイドのコードは全てコピー＆ペーストで実行可能な形式を心がけた。まずは自身のデータに近いサンプルデータで練習し、段階的に実データでの応用へ進むことを推奨する。Rの学習曲線は決して緩やかではないが、一度習得すれば、統計解析からグラフ作成、論文執筆までを一貫して高い再現性で実行できるようになる。"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#r入門インストールからデータハンドリングまで",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#r入門インストールからデータハンドリングまで",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "Rは CRAN から、RStudioは Posit社公式サイト からダウンロードする。必ずR本体を先にインストールし、その後RStudioをインストールする。 RStudioはRの統合開発環境（IDE）であり、コードの記述・実行・可視化を一画面で行える。\n# Rバージョンの確認\nR.version.string\n# \"R version 4.4.x (2024-xx-xx)\" 等が表示される\n\n\n\nRにおける臨床データの基本的なデータ構造は以下の通りである。\n# ベクトル（同一型の要素の集合）\nage &lt;- c(65, 72, 58, 81, 69)\nsex &lt;- factor(c(\"Male\", \"Female\", \"Male\", \"Female\", \"Male\"))\n\n# データフレーム（臨床データの基本形）\npatients &lt;- data.frame(\n  patient_id = 1:5,\n  age        = c(65, 72, 58, 81, 69),\n  sex        = factor(c(\"M\", \"F\", \"M\", \"F\", \"M\")),\n  sbp        = c(142, 158, 135, 167, 148),\n  diabetes   = factor(c(\"Yes\", \"No\", \"No\", \"Yes\", \"No\")),\n  egfr       = c(68.2, 45.1, 82.5, 33.8, 71.0)\n)\n\n# データの確認\nstr(patients)      # 構造の確認\nhead(patients)     # 先頭行の表示\nsummary(patients)  # 要約統計量\ndim(patients)      # 行数・列数\n重要： factor型は臨床データのカテゴリ変数（性別、疾患有無、重症度など）に必須の型である。回帰分析で適切にダミー変数化されるには、factor型への変換が不可欠。\n\n\n\ntidyverse はデータ操作の標準パッケージ群であり、臨床データの前処理に不可欠である。\ninstall.packages(\"tidyverse\")\nlibrary(tidyverse)\n\n# CSVファイルの読み込み\nclinical_data &lt;- read_csv(\"clinical_data.csv\")\n\n# Excelファイル\nlibrary(readxl)\nclinical_data &lt;- read_excel(\"clinical_data.xlsx\", sheet = 1)\n\n# SPSSファイル（.sav）/ SASファイル（.sas7bdat）\nlibrary(haven)\ndata_spss &lt;- read_sav(\"data.sav\")\ndata_sas  &lt;- read_sas(\"data.sas7bdat\")\ndplyrの主要関数（臨床データ操作の基本）：\n# パイプ演算子を使ったデータ操作\nclinical_data %&gt;%\n  filter(age &gt;= 65, diabetes == \"Yes\") %&gt;%         # 行の抽出\n  select(patient_id, age, sex, sbp, egfr) %&gt;%      # 列の選択\n  mutate(\n    egfr_category = case_when(                      # 新変数の作成\n      egfr &gt;= 90 ~ \"正常\",\n      egfr &gt;= 60 ~ \"軽度低下\",\n      egfr &gt;= 30 ~ \"中等度低下\",\n      TRUE       ~ \"高度低下\"\n    ),\n    sbp_centered = sbp - mean(sbp, na.rm = TRUE)   # 中心化\n  ) %&gt;%\n  group_by(sex) %&gt;%                                 # グループ化\n  summarise(\n    n = n(),\n    age_mean = mean(age, na.rm = TRUE),\n    age_sd   = sd(age, na.rm = TRUE),\n    sbp_median = median(sbp, na.rm = TRUE),\n    sbp_iqr    = IQR(sbp, na.rm = TRUE)\n  )\n\n# tidyrによるデータ形状の変換（縦横変換）\n# Wide → Long（反復測定データ等で必要）\nlong_data &lt;- clinical_data %&gt;%\n  pivot_longer(\n    cols = starts_with(\"visit_\"),\n    names_to = \"visit\",\n    values_to = \"measurement\"\n  )\n\n# Long → Wide\nwide_data &lt;- long_data %&gt;%\n  pivot_wider(\n    names_from = visit,\n    values_from = measurement\n  )\n\n\n\n# 基本的なインストールと読み込み\ninstall.packages(\"survival\")\nlibrary(survival)\n\n# 複数パッケージの一括管理（pacman）\ninstall.packages(\"pacman\")\npacman::p_load(tidyverse, survival, survminer, tableone, gtsummary, mice)\n\n# プロジェクト単位の依存関係管理（renv）\n# install.packages(\"renv\")\nrenv::init()       # プロジェクト初期化\nrenv::snapshot()   # 現在のパッケージ状態を記録\nrenv::restore()    # 記録した状態に復元\nよくある間違い： library()とrequire()の混同。スクリプトではlibrary()を使用する（パッケージが存在しない場合エラーで停止するため安全）。setwd()でのパス指定はhereパッケージに置き換えること（here::here(\"data\", \"clinical_data.csv\")）。"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#観察研究の基本統計",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#観察研究の基本統計",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "臨床論文で最も重要な表である Table 1（ベースライン特性表） の作成方法を示す。\n# サンプルデータの作成\nset.seed(2024)\nn &lt;- 300\nclinical_data &lt;- data.frame(\n  patient_id = 1:n,\n  group = factor(rep(c(\"治療群\", \"対照群\"), each = 150)),\n  age = c(rnorm(150, 65, 10), rnorm(150, 64, 10)),\n  sex = factor(sample(c(\"男性\", \"女性\"), n, replace = TRUE, prob = c(0.55, 0.45))),\n  bmi = c(rnorm(150, 28, 4), rnorm(150, 28.2, 4)),\n  sbp = c(rnorm(150, 155, 15), rnorm(150, 154, 15)),\n  diabetes = factor(sample(c(\"あり\", \"なし\"), n, replace = TRUE, prob = c(0.3, 0.7))),\n  smoking = factor(sample(c(\"非喫煙\", \"過去喫煙\", \"現在喫煙\"), n, replace = TRUE)),\n  outcome = c(\n    sample(0:1, 150, replace = TRUE, prob = c(0.75, 0.25)),\n    sample(0:1, 150, replace = TRUE, prob = c(0.65, 0.35)))\n)\n\n# --- tableoneパッケージ ---\nlibrary(tableone)\nvars &lt;- c(\"age\", \"sex\", \"bmi\", \"sbp\", \"diabetes\", \"smoking\")\ncatVars &lt;- c(\"sex\", \"diabetes\", \"smoking\")\ntab1 &lt;- CreateTableOne(\n  vars = vars, strata = \"group\",\n  data = clinical_data, factorVars = catVars\n)\nprint(tab1, smd = TRUE, nonnormal = \"bmi\",\n      exact = \"diabetes\", quote = FALSE, noSpaces = TRUE)\n# CSV出力\nwrite.csv(print(tab1, smd = TRUE, printToggle = FALSE), \"Table1.csv\")\n\n# --- gtsummaryパッケージ（より洗練された出力）---\nlibrary(gtsummary)\ntbl1 &lt;- clinical_data %&gt;%\n  select(group, age, sex, bmi, sbp, diabetes, smoking) %&gt;%\n  tbl_summary(\n    by = group,\n    statistic = list(\n      all_continuous() ~ \"{mean} ({sd})\",\n      all_categorical() ~ \"{n} ({p}%)\"\n    ),\n    digits = all_continuous() ~ 1,\n    label = list(age ~ \"年齢（歳）\", sex ~ \"性別\", bmi ~ \"BMI (kg/m²)\",\n                 sbp ~ \"収縮期血圧 (mmHg)\", diabetes ~ \"糖尿病\",\n                 smoking ~ \"喫煙歴\"),\n    missing_text = \"欠測\"\n  ) %&gt;%\n  add_overall() %&gt;%\n  add_p(test = list(\n    all_continuous() ~ \"t.test\",\n    all_categorical() ~ \"chisq.test\"\n  )) %&gt;%\n  bold_labels() %&gt;%\n  italicize_levels()\n\n# Word出力\ntbl1 %&gt;% as_gt() %&gt;% gt::gtsave(\"Table1.docx\")\n\n\n\n検定選択の指針：\n\n\n\n状況\n正規分布の場合\n非正規分布の場合\n\n\n\n\n2群比較（対応なし）連続変数\nWelch’s t検定\nMann-Whitney U検定\n\n\n2群比較（対応あり）連続変数\n対応のあるt検定\nWilcoxon符号順位検定\n\n\n3群以上の比較 連続変数\n一元配置ANOVA\nKruskal-Wallis検定\n\n\n2×2カテゴリ変数\nカイ二乗検定\nFisherの正確検定\n\n\nr×cカテゴリ変数\nカイ二乗検定\nFisherの正確検定\n\n\n\n# 正規性の検定\nshapiro.test(clinical_data$age[clinical_data$group == \"治療群\"])\n\n# --- 独立2群の比較 ---\n# Welch's t検定（デフォルト、等分散を仮定しない）\nt.test(sbp ~ group, data = clinical_data)\n\n# Mann-Whitney U検定（Wilcoxon順位和検定）\nwilcox.test(sbp ~ group, data = clinical_data, conf.int = TRUE)\n\n# --- 対応のある比較 ---\n# 対応のあるt検定\n# t.test(pre, post, paired = TRUE)\n\n# --- 3群以上の比較 ---\n# 一元配置ANOVA + Tukey HSD\nanova_result &lt;- aov(sbp ~ smoking, data = clinical_data)\nsummary(anova_result)\nTukeyHSD(anova_result)\n\n# Kruskal-Wallis検定 + Dunn検定（事後比較）\nkruskal.test(sbp ~ smoking, data = clinical_data)\nlibrary(dunn.test)\ndunn.test(clinical_data$sbp, clinical_data$smoking, method = \"bonferroni\")\n\n# --- カテゴリ変数の検定 ---\ntab &lt;- table(clinical_data$group, clinical_data$diabetes)\nchisq.test(tab)     # 期待度数が全て5以上の場合\nfisher.test(tab)    # 期待度数が5未満のセルがある場合\n\n\n\np値だけでなく効果量と信頼区間を必ず報告する。 これはSTROBE声明でも推奨されている。\nlibrary(effectsize)\n\n# Cohen's d（連続変数の2群差）\ncohens_d(sbp ~ group, data = clinical_data)\n# |d| &lt; 0.2: 小, 0.2-0.8: 中, &gt; 0.8: 大\n\n# Hedges' g（小標本補正版）\nhedges_g(sbp ~ group, data = clinical_data)\n\n# Cramér's V（カテゴリ変数の関連の強さ）\ncramers_v(tab)\n\n# η²（ANOVA の効果量）\neta_squared(anova_result, partial = FALSE)\n\n\n\n# p値の補正\np_vals &lt;- c(0.003, 0.012, 0.041, 0.067, 0.15)\n\ndata.frame(\n  raw_p       = p_vals,\n  bonferroni  = p.adjust(p_vals, method = \"bonferroni\"),  # 最も保守的\n  holm        = p.adjust(p_vals, method = \"holm\"),         # Bonferroniより検出力が高い\n  BH_FDR      = p.adjust(p_vals, method = \"BH\")           # False Discovery Rate制御\n)\n論文での報告例： 「治療群の収縮期血圧は対照群と比較して有意に低かった（平均差 -12.3 mmHg; 95% CI: -16.1 to -8.5; p &lt; 0.001; Cohen’s d = 0.85）。」\nよくある間違い：\n\n小標本（n &lt; 30/群）で正規性を確認せずパラメトリック検定を使用\np値のみ報告し効果量と信頼区間を記載しない\n多重比較を行いながら補正しない\nカイ二乗検定の期待度数が5未満のセルがあるのにFisher検定を使わない"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#回帰分析単回帰からポアソン回帰まで",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#回帰分析単回帰からポアソン回帰まで",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "# 単回帰分析\nslr &lt;- lm(sbp ~ age, data = clinical_data)\nsummary(slr)\nconfint(slr)  # 95%信頼区間\n\n# 重回帰分析\nmlr &lt;- lm(sbp ~ age + sex + bmi + diabetes + smoking, data = clinical_data)\nsummary(mlr)\nconfint(mlr)\n\n# 多重共線性の確認（VIF）\nlibrary(car)\nvif(mlr)  # VIF &gt; 5は要注意、&gt; 10は深刻\n\n# 包括的なモデル診断\nlibrary(performance)\ncheck_model(mlr)       # 残差プロット、正規性、等分散性等\ncheck_collinearity(mlr)\nmodel_performance(mlr)\n\n\n\n臨床研究で最も頻用される回帰モデルの一つ。オッズ比（OR）とその95%信頼区間 を算出する。\n# ロジスティック回帰\nlogit &lt;- glm(outcome ~ age + sex + bmi + sbp + diabetes + smoking,\n             data = clinical_data, family = binomial)\nsummary(logit)\n\n# オッズ比と95%信頼区間\nexp(cbind(OR = coef(logit), confint(logit)))\n\n# broom パッケージで整形出力\nlibrary(broom)\ntidy(logit, conf.int = TRUE, exponentiate = TRUE)\n\n# gtsummary で論文用テーブル作成\nlibrary(gtsummary)\nlogit %&gt;%\n  tbl_regression(exponentiate = TRUE) %&gt;%\n  bold_p() %&gt;%\n  add_global_p()\n\n# モデルの判別能（AUC/ROC曲線）\nlibrary(pROC)\nroc_obj &lt;- roc(clinical_data$outcome, predict(logit, type = \"response\"))\nauc(roc_obj)\nci.auc(roc_obj)\nggroc(roc_obj) +\n  annotate(\"text\", x = 0.3, y = 0.3,\n           label = paste0(\"AUC = \", round(auc(roc_obj), 3))) +\n  theme_bw()\n\n# Hosmer-Lemeshow適合度検定\nlibrary(ResourceSelection)\nhoslem.test(logit$y, fitted(logit), g = 10)\n# p &gt; 0.05 はモデルの適合が良好であることを示唆\n\n\n\n# イベント発生回数のデータ（人時間をオフセットに）\npois &lt;- glm(event_count ~ age + diabetes + bmi + offset(log(follow_up_years)),\n            data = clinical_data, family = poisson)\nsummary(pois)\n\n# 発生率比（IRR）\nexp(cbind(IRR = coef(pois), confint(pois)))\n\n# 過分散の確認\ndeviance(pois) / pois$df.residual  # ≈1 であるべき\nperformance::check_overdispersion(pois)\n\n# 過分散がある場合 → 負の二項回帰\nlibrary(MASS)\nnb &lt;- glm.nb(event_count ~ age + diabetes + bmi + offset(log(follow_up_years)),\n             data = clinical_data)\nAIC(pois, nb)  # AICが小さいほうが良い\n\n\n\n回帰モデルに含める変数は、データドリブンなステップワイズ法ではなく、DAG（有向非巡回グラフ）と臨床知識に基づいて選択すべきである。\nlibrary(dagitty)\n\n# DAGの定義\ncv_dag &lt;- dagitty('dag {\n  Age -&gt; SBP; Age -&gt; BMI; Age -&gt; Diabetes; Age -&gt; CV_Event\n  Sex -&gt; BMI; Sex -&gt; CV_Event\n  BMI -&gt; SBP; BMI -&gt; Diabetes; BMI -&gt; CV_Event\n  SBP -&gt; CV_Event\n  Diabetes -&gt; CV_Event\n  Smoking -&gt; CV_Event; Smoking -&gt; SBP\n  Statin -&gt; SBP; Statin -&gt; CV_Event\n}')\n\nexposures(cv_dag) &lt;- \"Statin\"\noutcomes(cv_dag)  &lt;- \"CV_Event\"\n\n# 最小十分調整セットの取得\nadjustmentSets(cv_dag, type = \"minimal\")\n\n# ggdagで可視化\nlibrary(ggdag)\nggdag_adjustment_set(cv_dag) + theme_dag()\nEPV（Events Per Variable）ルール： ロジスティック回帰・Cox回帰では、予測変数1つあたり最低10〜20のイベント が必要（Peduzzi et al. 1996; van Smeden et al. 2019）。イベント50件なら変数は最大5個まで。\n論文での報告例： 「多変量ロジスティック回帰分析の結果、糖尿病はCV eventの独立した危険因子であった（調整OR = 2.15; 95% CI: 1.38–3.41; p = 0.001）。モデルの判別能はAUC = 0.78（95% CI: 0.73–0.83）であった。」"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#傾向スコアと因果推論",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#傾向スコアと因果推論",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "観察研究における 治療効果の推定 には、交絡の制御が不可欠である。傾向スコア法は、交絡因子の調整において最も広く用いられる手法の一つである。\n\n\nlibrary(MatchIt)\n\n# 傾向スコアマッチング（最近傍法・キャリパー付き）\nm.out &lt;- matchit(\n  treatment ~ age + sex + bmi + sbp + diabetes + smoking + egfr,\n  data = clinical_data,\n  method = \"nearest\",          # 最近傍法\n  distance = \"glm\",            # ロジスティック回帰でPS推定\n  caliper = 0.2,               # PS の SD の0.2倍\n  ratio = 1                    # 1:1マッチング\n)\nsummary(m.out)\n\n# マッチング後のデータ取得\nmatched_data &lt;- match.data(m.out)\n\n# バランスの確認（cobaltパッケージ）\nlibrary(cobalt)\nlove.plot(m.out, binary = \"std\", thresholds = 0.1,\n          title = \"Covariate Balance\")\n# SMD（標準化平均差）が全変数で |0.1| 以下であることを確認\n\nbal.tab(m.out, un = TRUE, thresholds = c(m = 0.1))\n\n# マッチング後の解析\n# 注意：マッチドデータではペアの構造を考慮する\nlibrary(survival)\nfit_matched &lt;- clogit(outcome ~ treatment + strata(subclass),\n                      data = matched_data)\nsummary(fit_matched)\n\n\n\nlibrary(WeightIt)\n\n# IPTW の重み推定\nw.out &lt;- weightit(\n  treatment ~ age + sex + bmi + sbp + diabetes + smoking + egfr,\n  data = clinical_data,\n  method = \"ps\",              # 傾向スコアベース\n  estimand = \"ATE\"            # 平均処置効果\n)\nsummary(w.out)\n\n# バランスの確認\nlove.plot(w.out, binary = \"std\", thresholds = 0.1)\n\n# 重み付き解析（robust SE）\nlibrary(survey)\ndesign_iptw &lt;- svydesign(ids = ~1, weights = ~w.out$weights,\n                          data = clinical_data)\nsvyglm(outcome ~ treatment, design = design_iptw, family = binomial) %&gt;%\n  tidy(conf.int = TRUE, exponentiate = TRUE)\n\n# 極端な重みのトリミング\nw.out_trimmed &lt;- weightit(\n  treatment ~ age + sex + bmi + sbp + diabetes + smoking,\n  data = clinical_data, method = \"ps\", estimand = \"ATE\"\n)\ntrim(w.out_trimmed, at = 0.99)  # 99パーセンタイルでトリム\n\n\n\nlibrary(EValue)\n\n# OR = 2.5, 95% CI下限 = 1.4 の場合のE-value\nevalue(OR(2.5, rare = FALSE), lo = 1.4)\n# E-value：結果を帰無にするために必要な\n# 未測定交絡因子の最小の関連の強さを示す\nよくある間違い：\n\nマッチング/重み付け後のバランスを確認しない（SMDを必ずチェック）\nマッチドデータで通常の回帰を実行（ペアの構造を無視）\nPositivity違反の無視（一部の共変量パターンで処置確率が0や1に近い）\n傾向スコアモデルに操作変数を含めてしまう"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#生存時間解析",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#生存時間解析",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "library(survival)\nlibrary(survminer)\n\n# Surv オブジェクトの作成\nsurv_obj &lt;- Surv(time = clinical_data$follow_up_months,\n                 event = clinical_data$event)\n\n# Kaplan-Meier推定\nkm_fit &lt;- survfit(surv_obj ~ group, data = clinical_data)\nsummary(km_fit, times = c(12, 24, 36, 60))  # 特定時点の生存率\n\n# 論文用 KM 曲線\nggsurvplot(\n  km_fit,\n  data = clinical_data,\n  risk.table = TRUE,              # リスクテーブル付き\n  risk.table.col = \"strata\",\n  pval = TRUE,                    # Log-rank p値\n  conf.int = TRUE,                # 信頼区間\n  xlab = \"Time (months)\",\n  ylab = \"Survival probability\",\n  palette = c(\"#E7B800\", \"#2E9FDF\"),  # 色覚配慮カラー\n  legend.title = \"Group\",\n  legend.labs = c(\"Treatment\", \"Control\"),\n  ggtheme = theme_bw(),\n  font.main = 14, font.x = 12, font.y = 12,\n  risk.table.height = 0.25,\n  surv.median.line = \"hv\",        # 中央値の補助線\n  break.time.by = 12              # X軸の刻み\n)\n\n# Log-rank検定\nsurvdiff(surv_obj ~ group, data = clinical_data)\n\n\n\n# 単変量Cox回帰\ncox_uni &lt;- coxph(Surv(follow_up_months, event) ~ group, data = clinical_data)\nsummary(cox_uni)\n\n# 多変量Cox回帰\ncox_multi &lt;- coxph(\n  Surv(follow_up_months, event) ~ group + age + sex + bmi + diabetes + smoking,\n  data = clinical_data\n)\nsummary(cox_multi)\n\n# ハザード比と95% CI\nexp(cbind(HR = coef(cox_multi), confint(cox_multi)))\n\n# gtsummaryで論文用テーブル\ncox_multi %&gt;%\n  tbl_regression(exponentiate = TRUE) %&gt;%\n  bold_p()\n\n# 比例ハザード性の検定（極めて重要！）\nph_test &lt;- cox.zph(cox_multi)\nprint(ph_test)      # p &lt; 0.05 なら PH仮定に違反\nplot(ph_test)        # Schoenfeld残差プロット\n\n# PH仮定違反時の対処\n# 1. 層別Cox モデル\ncox_strat &lt;- coxph(Surv(follow_up_months, event) ~ group + age +\n                     strata(diabetes), data = clinical_data)\n\n# 2. 時間依存共変量\n# cox_td &lt;- coxph(Surv(follow_up_months, event) ~ group + tt(age),\n#                  data = clinical_data,\n#                  tt = function(x, t, ...) x * log(t))\n\n\n\n心血管疾患の研究では、非心血管死亡 が「競合リスク」となる。通常のKaplan-Meier法は競合リスクを無視するためバイアスが生じる。\nlibrary(tidycmprsk)\n\n# 競合リスクの累積発生率\ncuminc_fit &lt;- cuminc(Surv(follow_up_months, factor(event_type)) ~ group,\n                     data = clinical_data)\n# event_type: 0=打ち切り, 1=関心イベント, 2=競合イベント\n\n# 累積発生率曲線のプロット\nggcuminc(cuminc_fit, outcome = \"1\") +\n  labs(x = \"Time (months)\", y = \"Cumulative Incidence\") +\n  theme_bw()\n\n# Fine-Gray サブ分布ハザードモデル\nlibrary(cmprsk)\nfg_fit &lt;- crr(\n  ftime = clinical_data$follow_up_months,\n  fstatus = clinical_data$event_type,\n  cov1 = model.matrix(~ group + age + sex, data = clinical_data)[, -1]\n)\nsummary(fg_fit)\n\n\n\n比例ハザード性の仮定が成り立たない場合の代替指標。\nlibrary(survRM2)\nrmst2(\n  time = clinical_data$follow_up_months,\n  status = clinical_data$event,\n  arm = as.numeric(clinical_data$group) - 1,\n  tau = 60   # 打ち切り時点（60ヶ月）\n)\n論文での報告例： 「多変量Cox回帰分析の結果、治療群は対照群と比較して有意にイベントリスクが低かった（調整HR = 0.62; 95% CI: 0.45–0.85; p = 0.003）。比例ハザード性の仮定はSchoenfeld残差検定にて確認された（全変数でp &gt; 0.05）。」"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#論文用グラフ作成ggplot2の実践",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#論文用グラフ作成ggplot2の実践",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "library(ggplot2)\n\n# 論文用カスタムテーマ\ntheme_publication &lt;- theme_bw() +\n  theme(\n    text = element_text(size = 12, family = \"Arial\"),\n    plot.title = element_text(size = 14, face = \"bold\"),\n    axis.title = element_text(size = 12),\n    axis.text = element_text(size = 10),\n    legend.position = \"bottom\",\n    legend.title = element_text(size = 11),\n    legend.text = element_text(size = 10),\n    panel.grid.minor = element_blank(),\n    strip.background = element_rect(fill = \"grey90\")\n  )\n\n\n\n# --- 散布図（回帰直線付き）---\nggplot(clinical_data, aes(x = age, y = sbp)) +\n  geom_point(alpha = 0.5, size = 2) +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"steelblue\") +\n  labs(x = \"Age (years)\", y = \"Systolic BP (mmHg)\") +\n  annotate(\"text\", x = 45, y = 180,\n           label = paste0(\"r = \", round(cor(clinical_data$age,\n                          clinical_data$sbp), 2))) +\n  theme_publication\n\n# --- 箱ひげ図 + 個別データ点 ---\nggplot(clinical_data, aes(x = group, y = sbp, fill = group)) +\n  geom_boxplot(outlier.shape = NA, alpha = 0.7, width = 0.5) +\n  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +\n  scale_fill_manual(values = c(\"#E69F00\", \"#56B4E9\")) +\n  labs(x = \"Group\", y = \"Systolic BP (mmHg)\") +\n  theme_publication +\n  theme(legend.position = \"none\")\n\n# --- バイオリンプロット（箱ひげ図埋め込み）---\nggplot(clinical_data, aes(x = group, y = sbp, fill = group)) +\n  geom_violin(alpha = 0.6, trim = FALSE) +\n  geom_boxplot(width = 0.15, fill = \"white\", outlier.shape = NA) +\n  scale_fill_manual(values = c(\"#E69F00\", \"#56B4E9\")) +\n  labs(x = \"Group\", y = \"Systolic BP (mmHg)\") +\n  theme_publication +\n  theme(legend.position = \"none\")\n\n# --- ROC曲線 ---\nlibrary(pROC)\nroc_obj &lt;- roc(clinical_data$outcome, predict(logit, type = \"response\"))\nggroc(roc_obj, color = \"steelblue\", size = 1.2) +\n  geom_abline(slope = 1, intercept = 1, linetype = \"dashed\", color = \"grey50\") +\n  annotate(\"text\", x = 0.3, y = 0.3,\n           label = sprintf(\"AUC = %.3f\\n(95%% CI: %.3f–%.3f)\",\n                           auc(roc_obj), ci.auc(roc_obj)[1], ci.auc(roc_obj)[3])) +\n  theme_publication\n\n\n\n# メタアナリシス結果からのForest plot\nlibrary(forestploter)\n\n# データの準備（メタアナリシス結果のサンプル）\nforest_data &lt;- data.frame(\n  Study = c(\"Tanaka 2020\", \"Suzuki 2021\", \"Yamada 2022\",\n            \"Sato 2023\", \"Overall\"),\n  OR = c(1.52, 0.85, 1.23, 1.45, 1.20),\n  Lower = c(1.01, 0.62, 0.88, 1.02, 0.95),\n  Upper = c(2.28, 1.17, 1.72, 2.06, 1.52),\n  Weight = c(\"22.5%\", \"28.1%\", \"24.3%\", \"25.1%\", \"100%\")\n)\nforest_data$`OR (95% CI)` &lt;- sprintf(\"%.2f (%.2f–%.2f)\",\n                                      forest_data$OR,\n                                      forest_data$Lower,\n                                      forest_data$Upper)\n\n# forestploter でプロット\nforest(\n  forest_data[, c(\"Study\", \"OR (95% CI)\", \"Weight\")],\n  est = forest_data$OR,\n  lower = forest_data$Lower,\n  upper = forest_data$Upper,\n  ci_column = 2,\n  ref_line = 1,\n  xlim = c(0.4, 3.0),\n  ticks_at = c(0.5, 1, 1.5, 2, 2.5)\n)\n\n\n\n# 色覚に配慮したカラーパレット\n# Wong (2011) Nature Methods推奨パレット\nwong_palette &lt;- c(\"#E69F00\", \"#56B4E9\", \"#009E73\",\n                  \"#F0E442\", \"#0072B2\", \"#D55E00\", \"#CC79A7\")\n\n# ggsci パッケージ（ジャーナル指定パレット）\nlibrary(ggsci)\n# + scale_color_lancet()   # Lancet\n# + scale_color_nejm()     # NEJM\n# + scale_color_jama()     # JAMA\n\n# viridis（連続値に最適、色覚に完全対応）\n# + scale_fill_viridis_d()   # 離散\n# + scale_fill_viridis_c()   # 連続\n\n# 高解像度出力（論文投稿用）\nggsave(\"Figure1.tiff\", plot = last_plot(),\n       width = 180, height = 120, units = \"mm\",  # 単カラム幅\n       dpi = 300, compression = \"lzw\")\n\nggsave(\"Figure1.pdf\", plot = last_plot(),\n       width = 7, height = 5)  # インチ指定\n\n# 複数パネルの結合\nlibrary(patchwork)\np1 &lt;- ggplot(...) + ...\np2 &lt;- ggplot(...) + ...\np3 &lt;- ggplot(...) + ...\n\ncombined &lt;- (p1 | p2) / p3 +\n  plot_annotation(tag_levels = 'A')  # A, B, C のラベル\n\nggsave(\"Figure_combined.tiff\", combined,\n       width = 180, height = 240, units = \"mm\", dpi = 300)\n主要ジャーナルの図の仕様：\n\n\n\nジャーナル\n単カラム幅\nダブルカラム幅\n解像度\n推奨フォーマット\n\n\n\n\nNEJM\n86 mm\n178 mm\n300 DPI\nTIFF/EPS\n\n\nLancet\n89 mm\n180 mm\n300 DPI\nTIFF/EPS\n\n\nBMJ\n84 mm\n174 mm\n300 DPI\nEPS/PDF\n\n\nJAMA\n86 mm\n178 mm\n300 DPI\nTIFF/EPS"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#システマティックレビューメタアナリシス",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#システマティックレビューメタアナリシス",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "library(meta)\n\n# --- 二値アウトカム（例：死亡率）---\nma_bin &lt;- metabin(\n  event.e = events_treatment,    # 治療群のイベント数\n  n.e     = n_treatment,         # 治療群のn\n  event.c = events_control,      # 対照群のイベント数\n  n.c     = n_control,           # 対照群のn\n  studlab = study_name,          # 研究名\n  data    = meta_data,\n  sm      = \"OR\",                # \"OR\", \"RR\", \"RD\"\n  method  = \"MH\",                # Mantel-Haenszel法\n  random  = TRUE,                # 変量効果モデル\n  fixed   = TRUE,                # 固定効果モデル\n  method.tau = \"REML\",           # tau²の推定法\n  hakn = TRUE                    # Hartung-Knapp補正（推奨）\n)\nsummary(ma_bin)\n\n# Forest plot\nforest(ma_bin, sortvar = TE, prediction = TRUE,\n       leftcols = c(\"studlab\", \"event.e\", \"n.e\", \"event.c\", \"n.c\"),\n       leftlabs = c(\"Study\", \"Events\", \"Total\", \"Events\", \"Total\"),\n       label.e = \"Treatment\", label.c = \"Control\")\n\n# --- 連続アウトカム（例：血圧差）---\nma_cont &lt;- metacont(\n  n.e    = n_treatment,\n  mean.e = mean_treatment,\n  sd.e   = sd_treatment,\n  n.c    = n_control,\n  mean.c = mean_control,\n  sd.c   = sd_control,\n  studlab = study_name,\n  data    = meta_data,\n  sm      = \"MD\",              # \"MD\"=平均差, \"SMD\"=標準化平均差\n  random  = TRUE,\n  method.tau = \"REML\"\n)\nforest(ma_cont)\n\n\n\nI²統計量 はメタアナリシスにおいて最も重要な指標の一つである。\n# I², Q, tau² は summary() で自動算出\nsummary(ma_bin)\n# I² &lt; 25%: 低い, 25-75%: 中等度, &gt; 75%: 高い（Cochrane Handbook基準）\n\n# 予測区間（将来の研究の効果量の範囲を示す）\n# forest plot で prediction = TRUE を指定すると表示される\n\n\n\n# Funnel plot\nfunnel(ma_bin, studlab = TRUE)\n\n# Egger検定（非対称性の統計的検定）\nmetabias(ma_bin, method.bias = \"Egger\")\n# p &lt; 0.05 で出版バイアスの存在を示唆\n# 注意：研究数が少ない場合（&lt; 10）は検出力が不十分\n\n# Trim and Fill法（欠測研究の補完推定）\ntf &lt;- trimfill(ma_bin)\nsummary(tf)\nfunnel(tf)\n\n\n\n# サブグループ解析\nma_sub &lt;- update(ma_bin, subgroup = region, print.subgroup.name = TRUE)\nforest(ma_sub)\n\n# メタ回帰（異質性の原因を探る）\nmeta_reg &lt;- metareg(ma_bin, ~ year + sample_size)\nsummary(meta_reg)\n# バブルプロット\nbubble(meta_reg, studlab = TRUE)\n\n\n\nlibrary(PRISMA2020)\nprisma_data &lt;- PRISMA_data(found = 1250, found_other = 45,\n                            no_dupes = 980, screened = 980,\n                            screen_exclusions = 820,\n                            full_text = 160,\n                            full_text_exclusions = 118,\n                            qualitative = 42, quantitative = 38)\nPRISMA_flowdiagram(prisma_data, interactive = FALSE)\nよくある間違い：\n\n調整済みORと未調整ORを同じメタアナリシスで混合する\n異質性が高い（I² &gt; 75%）のに固定効果モデルのみ報告する\n研究数が10未満でEgger検定を実施する（検出力不足）\nサブグループ解析を事前に登録しない"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#欠測データの処理",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#欠測データの処理",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "# 欠測の割合を確認\ncolSums(is.na(clinical_data)) / nrow(clinical_data) * 100\n\n# miceパッケージで欠測パターンの可視化\nlibrary(mice)\nmd.pattern(clinical_data, rotate.names = TRUE)\n\n# naniarパッケージ（tidyverse互換の可視化）\nlibrary(naniar)\nvis_miss(clinical_data)                  # 欠測のヒートマップ\ngg_miss_var(clinical_data)               # 変数ごとの欠測割合\ngg_miss_upset(clinical_data)             # 欠測パターンの組み合わせ\n\n# VIMパッケージ\nlibrary(VIM)\naggr(clinical_data, col = c(\"navyblue\", \"red\"),\n     numbers = TRUE, sortVars = TRUE)\n\n\n\n多重代入法は、臨床研究における欠測データ処理の標準的手法 である。\nlibrary(mice)\n\n# Step 1: 代入モデルの設定と実行\nimp &lt;- mice(\n  clinical_data,\n  m = 20,           # 代入データセット数（最低20推奨）\n  method = \"pmm\",   # 予測平均マッチング（連続変数のデフォルト）\n  maxit = 20,       # 反復回数\n  seed = 2024       # 再現性のためのシード\n)\n\n# 収束の確認（必須！）\nplot(imp)  # 各変数の反復による収束を確認\n\n# 代入値の分布確認\ndensityplot(imp, ~ bmi + sbp + egfr)\n# 代入値（赤）が観測値（青）と類似した分布であることを確認\n\n# Step 2: 各代入データセットで解析を実行\nfit_imp &lt;- with(imp, glm(outcome ~ age + sex + bmi + sbp + diabetes,\n                          family = binomial))\n\n# Step 3: 結果の統合（Rubin's rules）\npooled &lt;- pool(fit_imp)\nsummary(pooled, conf.int = TRUE, exponentiate = TRUE)\n\n# gtsummaryでの出力\ntbl_regression(pooled, exponentiate = TRUE) %&gt;% bold_p()\n\n\n\n構造方程式モデル等で利用される。\nlibrary(lavaan)\nmodel &lt;- 'sbp ~ age + bmi + diabetes'\nfit_fiml &lt;- sem(model, data = clinical_data, missing = \"fiml\")\nsummary(fit_fiml, standardized = TRUE, fit.measures = TRUE)\nよくある間違い：\n\nリストワイズ削除（complete case analysis）をデフォルトで使用する → バイアスと検出力低下の原因\n単一代入（平均値代入等）を使用する → 不確実性を過小評価\nMICEの収束を確認しない\n欠測メカニズム（MCAR/MAR/MNAR）を考慮しない\n\n論文での報告例： 「欠測データ（BMI: 8.2%、eGFR: 5.1%）は、MARの仮定のもと、miceパッケージを用いた多重代入法（代入データセット数m = 20、予測平均マッチング法）で処理した。代入モデルには解析モデルの全変数とアウトカムを含めた。結果はRubinの規則に従い統合した。感度分析として完全ケース分析も実施した。」"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#縦断データ反復測定の解析",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#縦断データ反復測定の解析",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "反復測定データ（同一患者の経時的測定）の解析では、観測値間の相関を考慮する必要がある。\nlibrary(lme4)\nlibrary(lmerTest)  # p値を算出\n\n# ランダム切片 + ランダム傾きモデル\nlmm &lt;- lmer(\n  lab_value ~ time * treatment + age + sex + (1 + time | patient_id),\n  data = longitudinal_data\n)\nsummary(lmm)\n\n# 固定効果の信頼区間\nconfint(lmm, method = \"Wald\")\n\n# モデル比較（尤度比検定）\nlmm_null &lt;- lmer(lab_value ~ time + age + sex + (1 + time | patient_id),\n                  data = longitudinal_data)\nanova(lmm, lmm_null)  # treatment × time交互作用の検定\n\n# 固定効果の表\nlibrary(gtsummary)\ntbl_regression(lmm)\n\n# ICCの算出\nperformance::icc(lmm)\n\n# 予測値のプロット\nlibrary(ggeffects)\npred &lt;- ggpredict(lmm, terms = c(\"time\", \"treatment\"))\nplot(pred) + theme_bw()\n\n\n\nGEEは 集団平均（population-averaged） の効果を推定する。個人レベルの変動ではなく、集団全体の平均的な関連に関心がある場合に適する。\nlibrary(geepack)\n\n# GEE（交換可能相関構造）\ngee_fit &lt;- geeglm(\n  outcome ~ time * treatment + age + sex,\n  data = longitudinal_data,\n  id = patient_id,\n  family = binomial,\n  corstr = \"exchangeable\"   # \"independence\", \"ar1\", \"unstructured\"も可\n)\nsummary(gee_fit)\n\n# ORと信頼区間\nexp(cbind(OR = coef(gee_fit), confint(gee_fit)))\n\n# QIC（GEEのモデル選択基準、AICに相当）\nlibrary(MuMIn)\nQIC(gee_fit)\n混合効果モデル vs GEEの使い分け：\n\n\n\n特徴\n混合効果モデル\nGEE\n\n\n\n\n推定する効果\n被験者特異的（conditional）\n集団平均（marginal）\n\n\n欠測への頑健性\nMAR仮定で有効\nMCARのみで有効\n\n\n相関構造\nランダム効果で暗黙的に指定\n明示的に作業相関構造を指定\n\n\n主な用途\n個人レベルの予測、軌跡の推定\n集団レベルの介入効果\n\n\n小標本性能\n比較的良好\n標本サイズが大きい場合に良好"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#再現可能な研究のための実践",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#再現可能な研究のための実践",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "# R Markdownファイル（.Rmd）の基本構造\n# ---\n# title: \"心血管イベントの予測因子に関するコホート研究\"\n# author: \"著者名\"\n# date: \"`r Sys.Date()`\"\n# output:\n#   html_document:\n#     toc: true\n#     toc_float: true\n#     code_folding: hide\n#   word_document: default\n# ---\n\n# コードチャンクの記述例\n# ```{r setup, include=FALSE}\n# knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)\n# library(tidyverse)\n# library(gtsummary)\n# ```\n\n# インラインコード例：\n# 対象者は `r nrow(clinical_data)` 名であった。\nQuarto（R Markdownの後継）では、Python・Juliaとの互換性も確保されている。.qmdファイルとして同様の構文で記述可能。\n\n\n\nproject/\n├── project.Rproj           # RStudioプロジェクトファイル\n├── renv.lock               # パッケージバージョン管理\n├── R/\n│   ├── 01_data_cleaning.R\n│   ├── 02_descriptive.R\n│   ├── 03_main_analysis.R\n│   └── 04_sensitivity.R\n├── data/\n│   ├── raw/                # 元データ（絶対に編集しない）\n│   └── processed/          # 前処理済みデータ\n├── output/\n│   ├── figures/\n│   └── tables/\n├── reports/\n│   └── manuscript.Rmd\n└── README.md\n# hereパッケージでパス管理（setwd() は使わない）\nlibrary(here)\ndata &lt;- read_csv(here(\"data\", \"raw\", \"clinical_data.csv\"))\nggsave(here(\"output\", \"figures\", \"Figure1.tiff\"), ...)\n\n# 乱数シードの設定（再現性の確保）\nset.seed(12345)\n\n# セッション情報の記録\nsessionInfo()\n# R version, OS, ロードされたパッケージのバージョンを記録\nGit/GitHubの基本： RStudioにはGit統合機能が内蔵されている。Tools → Version Control → Project Setup からGitリポジトリを初期化可能。コミットメッセージは「Add Cox regression analysis for primary outcome」のように具体的に記載する。"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#臨床研究で必須のrパッケージ一覧",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#臨床研究で必須のrパッケージ一覧",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "カテゴリ\nパッケージ\n主な用途\n\n\n\n\nデータ操作\ntidyverse, data.table\nデータ前処理・変換\n\n\nTable 1\ntableone, gtsummary\nベースライン特性表\n\n\n回帰分析\nbroom, performance, car\nモデル整形・診断\n\n\nロジスティック\npROC, ResourceSelection\nROC/AUC、適合度\n\n\n傾向スコア\nMatchIt, WeightIt, cobalt\nPSM、IPTW、バランス評価\n\n\n生存時間\nsurvival, survminer\nKM曲線、Cox回帰\n\n\n競合リスク\ncmprsk, tidycmprsk\n累積発生率、Fine-Gray\n\n\nメタアナリシス\nmeta, metafor\n統合効果量、Forest plot\n\n\n欠測データ\nmice, naniar, VIM\n多重代入、可視化\n\n\n混合効果\nlme4, lmerTest, geepack\n縦断データ、GEE\n\n\nグラフ\nggplot2, patchwork, ggsci\n論文用図表\n\n\n因果推論\ndagitty, ggdag, EValue\nDAG、感度分析\n\n\n再現性\nrmarkdown, renv, here\nレポート、環境管理"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#学習リソース",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#学習リソース",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "書籍：\n\n新谷歩『今日から使える医療統計』（医学書院）— 臨床研究の統計基礎を平易に解説\n新谷歩『みんなの医療統計 多変量解析編』— 回帰分析を中心に臨床応用を解説\n高橋康介『再現可能性のすゝめ：RStudioによるデータ解析とレポート作成』— R Markdownの実践\n松村優哉ほか『改訂2版 RユーザのためのRStudio[実践]入門』（技術評論社）— tidyverseの基礎から応用\n舟尾暢男『Rで学ぶ統計学入門』— R初学者向けの統計入門\n浜田知久馬『学会・論文発表のための統計学』— 医学論文の統計報告に特化\n\nオンラインリソース：\n\n統計のための R 環境 — CRAN公式の日本語マニュアル\nRjpwiki — 日本語Rコミュニティのウィキ\nbiostatistics — 医療統計オンラインリソース\n\n\n\n\n書籍：\n\nWickham & Grolemund『R for Data Science (2e)』— tidyverseの公式テキスト（r4ds.hadley.nz で無料公開）\nHarrell『Regression Modeling Strategies』— 臨床予測モデルのバイブル\nTherneau & Grambsch『Modeling Survival Data』— 生存時間解析の定番\nLittle & Rubin『Statistical Analysis with Missing Data』— 欠測データ処理の理論的基盤\nBorenstein et al.『Introduction to Meta-Analysis』— メタアナリシスの標準テキスト\nHernán & Robins『Causal Inference: What If』— 因果推論の教科書（無料PDF公開）\n\nオンラインコース：\n\nCoursera「Biostatistics in Public Health」（Johns Hopkins） — 生物統計の基礎\nedX「Statistics and R」（Harvard） — Rによる統計入門\nDataCamp「Survival Analysis in R」— 生存時間解析の実践\n\nCRAN Task Views（分野別パッケージガイド）：\n\nClinicalTrials — 臨床試験関連\nSurvival — 生存時間解析\nMetaAnalysis — メタアナリシス\nMissingData — 欠測データ"
+  },
+  {
+    "objectID": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#研究全体を貫く重要な注意点",
+    "href": "臨床医学研究のためのR統計解析 完全ガイド_claude_DR.html#研究全体を貫く重要な注意点",
+    "title": "臨床医学研究のためのR統計解析 完全ガイド",
+    "section": "",
+    "text": "本ガイド全体を通じて、臨床研究者が特に留意すべき点を最後にまとめる。\n統計的な落とし穴 として最も多いのは、p値のみに依存した結果解釈である。効果量と95%信頼区間を常に報告すること。これはSTROBE声明、PRISMA 2020ガイドラインのいずれでも推奨されている。「統計的に有意」と「臨床的に意味がある」は異なる概念であり、大規模データでは臨床的に無意味な差でもp &lt; 0.05となることを理解しておくべきである。\n解析の透明性 も重要な課題である。事前に解析計画を策定し（SAP: Statistical Analysis Plan）、主解析・副次解析・感度分析を明確に区別する。事後的（post-hoc）な解析はその旨を明記する。R Markdownで解析コードとレポートを一体化することで、解析の再現性と透明性を担保できる。\n報告ガイドラインの遵守 は論文採択率を高める基本戦略である。観察研究にはSTROBE、メタアナリシスにはPRISMA 2020、予測モデルにはTRIPOD、欠測データにはSTROBE拡張版をそれぞれ参照する。これらのチェックリストは EQUATOR Network で入手可能である。\n本ガイドのコードは全てコピー＆ペーストで実行可能な形式を心がけた。まずは自身のデータに近いサンプルデータで練習し、段階的に実データでの応用へ進むことを推奨する。Rの学習曲線は決して緩やかではないが、一度習得すれば、統計解析からグラフ作成、論文執筆までを一貫して高い再現性で実行できるようになる。"
+  },
+  {
+    "objectID": "linear_regression.html",
+    "href": "linear_regression.html",
+    "title": "線形回帰 (Linear Regression)",
+    "section": "",
+    "text": "連続値のアウトカムを予測・説明するために線形回帰を用います。 臨床研究では、モデルの前提条件（正規性、等分散性など）を確認するモデル診断が重要です。\n\n\n年齢 (age) がマーカー値 (marker) に与える影響を調べます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nEstimate: 回帰係数。年齢が1歳増えるとマーカーがどれだけ変化するか。\nPr(&gt;|t|): P値。\nR-squared: 決定係数。モデルの当てはまりの良さ。\n\n\n\n\n複数の変数で調整します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n線形回帰にはいくつかの仮定があります。これを満たしていないと結果の信頼性が揺らぎます。\n\n\nRの標準機能 plot() で基本的な診断プロットを作成できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nResiduals vs Fitted: 残差の等分散性。水平な帯状ならOK。U字型などは非線形の示唆。\nNormal Q-Q: 残差の正規性。点線に乗っていればOK。\nScale-Location: 等分散性の確認。水平ならOK。\nResiduals vs Leverage: 外れ値・影響点の影響度。Cookの距離（点線）を超えている点があれば要注意。\n\n\n\n\nperformance パッケージを使うと、より直感的にチェックできます。 （WebR上で動作しない場合は plot() を使用してください）\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n説明変数同士の相関が高すぎると、推定が不安定になります。VIF (Variance Inflation Factor) で確認します。 一般に VIF &gt; 5 (または10) で問題ありと判断されます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "線形回帰 (Linear Regression)"
+    ]
+  },
+  {
+    "objectID": "linear_regression.html#単回帰分析-simple-linear-regression",
+    "href": "linear_regression.html#単回帰分析-simple-linear-regression",
+    "title": "線形回帰 (Linear Regression)",
+    "section": "",
+    "text": "年齢 (age) がマーカー値 (marker) に与える影響を調べます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nEstimate: 回帰係数。年齢が1歳増えるとマーカーがどれだけ変化するか。\nPr(&gt;|t|): P値。\nR-squared: 決定係数。モデルの当てはまりの良さ。",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "線形回帰 (Linear Regression)"
+    ]
+  },
+  {
+    "objectID": "linear_regression.html#重回帰分析-multiple-linear-regression",
+    "href": "linear_regression.html#重回帰分析-multiple-linear-regression",
+    "title": "線形回帰 (Linear Regression)",
+    "section": "",
+    "text": "複数の変数で調整します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "線形回帰 (Linear Regression)"
+    ]
+  },
+  {
+    "objectID": "linear_regression.html#モデル診断-diagnostics",
+    "href": "linear_regression.html#モデル診断-diagnostics",
+    "title": "線形回帰 (Linear Regression)",
+    "section": "",
+    "text": "線形回帰にはいくつかの仮定があります。これを満たしていないと結果の信頼性が揺らぎます。\n\n\nRの標準機能 plot() で基本的な診断プロットを作成できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\nResiduals vs Fitted: 残差の等分散性。水平な帯状ならOK。U字型などは非線形の示唆。\nNormal Q-Q: 残差の正規性。点線に乗っていればOK。\nScale-Location: 等分散性の確認。水平ならOK。\nResiduals vs Leverage: 外れ値・影響点の影響度。Cookの距離（点線）を超えている点があれば要注意。\n\n\n\n\nperformance パッケージを使うと、より直感的にチェックできます。 （WebR上で動作しない場合は plot() を使用してください）\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n説明変数同士の相関が高すぎると、推定が不安定になります。VIF (Variance Inflation Factor) で確認します。 一般に VIF &gt; 5 (または10) で問題ありと判断されます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "線形回帰 (Linear Regression)"
+    ]
+  },
+  {
+    "objectID": "survival.html",
+    "href": "survival.html",
+    "title": "生存時間解析 (Survival Analysis)",
+    "section": "",
+    "text": "イベント（死亡、再発など）までの時間を解析します。 survival パッケージと survminer パッケージ（可視化用）を使います。\n\n\nsurvfit 関数でKaplan-Meier生存曲線を推定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n群間の生存率に差があるかを検定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "生存時間解析 (Survival Analysis)"
+    ]
+  },
+  {
+    "objectID": "survival.html#生存曲線の作成",
+    "href": "survival.html#生存曲線の作成",
+    "title": "生存時間解析 (Survival Analysis)",
+    "section": "",
+    "text": "survfit 関数でKaplan-Meier生存曲線を推定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "生存時間解析 (Survival Analysis)"
+    ]
+  },
+  {
+    "objectID": "survival.html#log-rank検定",
+    "href": "survival.html#log-rank検定",
+    "title": "生存時間解析 (Survival Analysis)",
+    "section": "",
+    "text": "群間の生存率に差があるかを検定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "生存時間解析 (Survival Analysis)"
+    ]
+  },
+  {
+    "objectID": "data_loading.html",
+    "href": "data_loading.html",
+    "title": "データの読み込み (Data Loading)",
+    "section": "",
+    "text": "研究データは通常、ExcelやCSV形式で保存されています。Rで解析を行うための第一歩は、これらのデータを読み込むことです。\n\n\nこのサイトでは、学習用に gtsummary パッケージに含まれる trial データセットを使用しています。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n自分のPCにあるデータを読み込むには、RStudioの「Import Dataset」機能を使うのが一番簡単ですが、コードで書く方法も覚えておきましょう。\n\n\nreadr パッケージ（Tidyverseの一部）の read_csv() を使います。\nlibrary(tidyverse)\n\n# file_path は実際のファイルパスに置き換えてください\n# Windows: \"C:/Users/name/Documents/data.csv\"\n# Mac: \"/Users/name/Documents/data.csv\"\n\ndf_csv &lt;- read_csv(\"data.csv\")\n\n\n\nreadxl パッケージの read_excel() を使います。\nlibrary(readxl)\n\n# sheet引数で読み込むシートを指定できます（名前または番号）\ndf_excel &lt;- read_excel(\"data.xlsx\", sheet = 1)\n\n\n\nRStudioには、マウス操作だけでデータを読み込む機能があります。\n\n画面右上の “Environment” タブにある “Import Dataset” をクリック\n“From Text (readr)…” (CSVの場合) または “From Excel…” を選択\nファイルを指定すると、プレビュー画面が表示されます\n“Import” をクリックすると、読み込みコードが自動的にコンソールに生成されます\n\nこの自動生成されたコードをスクリプトファイルにコピーしておくと、次回から再現可能になります。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データの読み込み (Data Loading)"
+    ]
+  },
+  {
+    "objectID": "data_loading.html#デモデータの利用",
+    "href": "data_loading.html#デモデータの利用",
+    "title": "データの読み込み (Data Loading)",
+    "section": "",
+    "text": "このサイトでは、学習用に gtsummary パッケージに含まれる trial データセットを使用しています。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データの読み込み (Data Loading)"
+    ]
+  },
+  {
+    "objectID": "data_loading.html#自分のデータを読み込む方法",
+    "href": "data_loading.html#自分のデータを読み込む方法",
+    "title": "データの読み込み (Data Loading)",
+    "section": "",
+    "text": "自分のPCにあるデータを読み込むには、RStudioの「Import Dataset」機能を使うのが一番簡単ですが、コードで書く方法も覚えておきましょう。\n\n\nreadr パッケージ（Tidyverseの一部）の read_csv() を使います。\nlibrary(tidyverse)\n\n# file_path は実際のファイルパスに置き換えてください\n# Windows: \"C:/Users/name/Documents/data.csv\"\n# Mac: \"/Users/name/Documents/data.csv\"\n\ndf_csv &lt;- read_csv(\"data.csv\")\n\n\n\nreadxl パッケージの read_excel() を使います。\nlibrary(readxl)\n\n# sheet引数で読み込むシートを指定できます（名前または番号）\ndf_excel &lt;- read_excel(\"data.xlsx\", sheet = 1)\n\n\n\nRStudioには、マウス操作だけでデータを読み込む機能があります。\n\n画面右上の “Environment” タブにある “Import Dataset” をクリック\n“From Text (readr)…” (CSVの場合) または “From Excel…” を選択\nファイルを指定すると、プレビュー画面が表示されます\n“Import” をクリックすると、読み込みコードが自動的にコンソールに生成されます\n\nこの自動生成されたコードをスクリプトファイルにコピーしておくと、次回から再現可能になります。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データの読み込み (Data Loading)"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html",
+    "href": "hypothesis_testing.html",
+    "title": "仮説検定 (Hypothesis Testing)",
+    "section": "",
+    "text": "データの種類によって適切な検定を選ぶ必要があります。 迷ったときは以下のチャートを参考にしてください。\n\n\n\n\n\nflowchart TD\n    A[\"スタート\"] --&gt; B{\"アウトカムは？\"}\n    B -- \"連続値\\n(例: 血圧、検査値)\" --&gt; C{\"群の数は？\"}\n    B -- \"カテゴリ\\n(例: 死亡、発症)\" --&gt; D{\"群の数は？\"}\n    \n    C -- \"2群\" --&gt; E{\"対応は？\"}\n    C -- \"3群以上\" --&gt; F{\"対応は？\"}\n    \n    E -- \"対応なし\" --&gt; G{\"正規分布？\"}\n    E -- \"対応あり\" --&gt; H{\"正規分布？\"}\n    \n    G -- \"Yes\" --&gt; I[\"Student's t検定\\n(Welch検定)\"]\n    G -- \"No\" --&gt; J[\"Mann-Whitney U検定\"]\n    \n    H -- \"Yes\" --&gt; K[\"Paired t検定\"]\n    H -- \"No\" --&gt; L[\"Wilcoxon符号付順位検定\"]\n    \n    F -- \"対応なし\" --&gt; M{\"正規分布？\"}\n    M -- \"Yes\" --&gt; N[\"One-way ANOVA\"]\n    M -- \"No\" --&gt; O[\"Kruskal-Wallis検定\"]\n    \n    D -- \"2群\" --&gt; P{\"期待度数は？\"}\n    P -- \"全て5以上\" --&gt; Q[\"カイ二乗検定\"]\n    P -- \"5未満あり\" --&gt; R[\"Fisher正確検定\"]\n\n\n\n\n\n\n\n\n\n2群または3群以上の比較を行うための検定手法です。 データの種類（連続変数・名義変数）と分布（正規分布・非正規分布）によって使い分けます。\n\n\n\n\n正規分布に従うデータの平均値を比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n正規分布に従わないデータの分布（中央値）を比較します。 wilcox.test 関数を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n同じ患者の治療前・治療後の比較など、データに対応がある場合に使います。\n\n\n正規分布に従う対応のあるデータを比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n正規分布に従わない対応のあるデータを比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n3群以上の平均値を比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n3群以上の分布を比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n2つのカテゴリー変数の関連を検定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nサンプルサイズが小さい（期待度数が5未満のセルがある）場合に使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n[!IMPORTANT] p値だけでなく効果量と信頼区間を必ず報告しましょう。 統計的な有意差（p &lt; 0.05）と、臨床的な意味のある差（効果量）は別物です。\n\nSTROBE声明でも推奨されており、「統計的に有意」かだけでなく「臨床的に意味のある差か」を判断するために重要です。\neffectsize パッケージを使って計算できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n同じデータに対して何度も検定を行うと、「偶然有意になる確率」が増えてしまいます（多重性の問題）。 p値を補正することでこれを防ぎます。\n検定結果のp値をまとめて補正する p.adjust 関数を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n論文では、「Bonferroni法を用いて多重性の調整を行った」のように記載します。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "仮説検定 (Hypothesis Testing)"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html#検定手法の選び方-which-test",
+    "href": "hypothesis_testing.html#検定手法の選び方-which-test",
+    "title": "仮説検定 (Hypothesis Testing)",
+    "section": "",
+    "text": "データの種類によって適切な検定を選ぶ必要があります。 迷ったときは以下のチャートを参考にしてください。\n\n\n\n\n\nflowchart TD\n    A[\"スタート\"] --&gt; B{\"アウトカムは？\"}\n    B -- \"連続値\\n(例: 血圧、検査値)\" --&gt; C{\"群の数は？\"}\n    B -- \"カテゴリ\\n(例: 死亡、発症)\" --&gt; D{\"群の数は？\"}\n    \n    C -- \"2群\" --&gt; E{\"対応は？\"}\n    C -- \"3群以上\" --&gt; F{\"対応は？\"}\n    \n    E -- \"対応なし\" --&gt; G{\"正規分布？\"}\n    E -- \"対応あり\" --&gt; H{\"正規分布？\"}\n    \n    G -- \"Yes\" --&gt; I[\"Student's t検定\\n(Welch検定)\"]\n    G -- \"No\" --&gt; J[\"Mann-Whitney U検定\"]\n    \n    H -- \"Yes\" --&gt; K[\"Paired t検定\"]\n    H -- \"No\" --&gt; L[\"Wilcoxon符号付順位検定\"]\n    \n    F -- \"対応なし\" --&gt; M{\"正規分布？\"}\n    M -- \"Yes\" --&gt; N[\"One-way ANOVA\"]\n    M -- \"No\" --&gt; O[\"Kruskal-Wallis検定\"]\n    \n    D -- \"2群\" --&gt; P{\"期待度数は？\"}\n    P -- \"全て5以上\" --&gt; Q[\"カイ二乗検定\"]\n    P -- \"5未満あり\" --&gt; R[\"Fisher正確検定\"]",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "仮説検定 (Hypothesis Testing)"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html#連続変数の比較-continuous-variables",
+    "href": "hypothesis_testing.html#連続変数の比較-continuous-variables",
+    "title": "仮説検定 (Hypothesis Testing)",
+    "section": "",
+    "text": "2群または3群以上の比較を行うための検定手法です。 データの種類（連続変数・名義変数）と分布（正規分布・非正規分布）によって使い分けます。\n\n\n\n\n正規分布に従うデータの平均値を比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n正規分布に従わないデータの分布（中央値）を比較します。 wilcox.test 関数を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n同じ患者の治療前・治療後の比較など、データに対応がある場合に使います。\n\n\n正規分布に従う対応のあるデータを比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n正規分布に従わない対応のあるデータを比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n3群以上の平均値を比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n3群以上の分布を比較します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "仮説検定 (Hypothesis Testing)"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html#名義変数の比較-categorical-variables",
+    "href": "hypothesis_testing.html#名義変数の比較-categorical-variables",
+    "title": "仮説検定 (Hypothesis Testing)",
+    "section": "",
+    "text": "2つのカテゴリー変数の関連を検定します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nサンプルサイズが小さい（期待度数が5未満のセルがある）場合に使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "仮説検定 (Hypothesis Testing)"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html#効果量の計算-effect-size",
+    "href": "hypothesis_testing.html#効果量の計算-effect-size",
+    "title": "仮説検定 (Hypothesis Testing)",
+    "section": "",
+    "text": "[!IMPORTANT] p値だけでなく効果量と信頼区間を必ず報告しましょう。 統計的な有意差（p &lt; 0.05）と、臨床的な意味のある差（効果量）は別物です。\n\nSTROBE声明でも推奨されており、「統計的に有意」かだけでなく「臨床的に意味のある差か」を判断するために重要です。\neffectsize パッケージを使って計算できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "仮説検定 (Hypothesis Testing)"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html#多重比較の補正-multiple-comparisons",
+    "href": "hypothesis_testing.html#多重比較の補正-multiple-comparisons",
+    "title": "仮説検定 (Hypothesis Testing)",
+    "section": "",
+    "text": "同じデータに対して何度も検定を行うと、「偶然有意になる確率」が増えてしまいます（多重性の問題）。 p値を補正することでこれを防ぎます。\n検定結果のp値をまとめて補正する p.adjust 関数を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n論文では、「Bonferroni法を用いて多重性の調整を行った」のように記載します。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "仮説検定 (Hypothesis Testing)"
+    ]
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "Rは統計解析に特化したプログラミング言語です。 CRCでは、現代的なRの書き方である Tidyverse を中心に学びます。\n\n\nRを始めるには、R本体 と RStudio (IDE) の2つをインストールする必要があります。 自動車に例えると、Rは「エンジン」、RStudioは「ハンドルやダッシュボード」です。\n\nR本体のインストール: CRAN (The Comprehensive R Archive Network) から、自分のOS (Windows/Mac) に合ったものをダウンロードしてインストールします。\nRStudioのインストール: Posit社 (旧RStudio社) の公式サイト から、“RStudio Desktop (Free)” をダウンロードしてインストールします。\n\n\n\n\n\n\nRは高機能な電卓として使えます。計算結果を「変数」に保存するには &lt;- (アロー演算子) を使います。 ショートカットキー Alt + - (Macは Option + -) で入力できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nRにはいくつかのデータ型がありますが、臨床研究で最も重要なのは データフレーム (Data Frame) です。\n1. ベクトル (Vector)\n数字や文字の並び。 c() 関数で作ります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n2. データフレーム (Data Frame)\n行と列を持つ表データ。Excelのシートのようなものです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n下のコードブロックの「Run Code」ボタンを押してみてください。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nRの強力な機能の多くは「パッケージ」として提供されています。 使う前には インストール と 読み込み が必要です。\n\n\n通常、Rを使っている場合は install.packages(\"パッケージ名\") を実行します。 このWebR環境では、必要なパッケージの多くは既に読み込まれていますが、追加したい場合は webr::install(\"パッケージ名\") を使います。\n\n\n\n実務では多くのパッケージを使うため、pacman パッケージを使うと便利です。インストールと読み込みを同時にやってくれます。\n# install.packages(\"pacman\") # 初回のみ\npacman::p_load(tidyverse, survival, gtsummary) # 一括で準備完了\n\n\n\nインストールしたパッケージを使うには、library() 関数で読み込む必要があります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nこのサイトではブラウザ上でRを実行していますが、本格的な解析には RStudio という統合開発環境 (IDE) を使うのが一般的です。 RStudioでは、「プロジェクト機能 (.Rproj)」を使うことで、ファイルパスの管理が楽になります。\n\n\n\nRには膨大な機能があり、全てを覚える必要はありません。 関数の使い方が分からないときは、? を使ってヘルプを引きます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nまた、エラーが出たときは、エラーメッセージをそのままGoogle検索したり、ChatGPTなどのAIに聞くのが解決の近道です。 質問する際は、再現可能な最小限のコード (Reprex) を提示すると回答が得やすくなります。\n\n\n\n\n|&gt; (パイプ) は「左側のデータを右側の関数に渡す」という意味です。\ndata |&gt; filter(age &gt; 60) |&gt; select(id, age)\nこれは、「データ」から「年齢60歳以上」を絞り込み、「IDと年齢」を選択する、という流れを表します。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "intro.html#rとrstudioのインストール-installation",
+    "href": "intro.html#rとrstudioのインストール-installation",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "Rを始めるには、R本体 と RStudio (IDE) の2つをインストールする必要があります。 自動車に例えると、Rは「エンジン」、RStudioは「ハンドルやダッシュボード」です。\n\nR本体のインストール: CRAN (The Comprehensive R Archive Network) から、自分のOS (Windows/Mac) に合ったものをダウンロードしてインストールします。\nRStudioのインストール: Posit社 (旧RStudio社) の公式サイト から、“RStudio Desktop (Free)” をダウンロードしてインストールします。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "intro.html#rの基本操作-basics",
+    "href": "intro.html#rの基本操作-basics",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "Rは高機能な電卓として使えます。計算結果を「変数」に保存するには &lt;- (アロー演算子) を使います。 ショートカットキー Alt + - (Macは Option + -) で入力できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nRにはいくつかのデータ型がありますが、臨床研究で最も重要なのは データフレーム (Data Frame) です。\n1. ベクトル (Vector)\n数字や文字の並び。 c() 関数で作ります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n2. データフレーム (Data Frame)\n行と列を持つ表データ。Excelのシートのようなものです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "intro.html#hello-world",
+    "href": "intro.html#hello-world",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "下のコードブロックの「Run Code」ボタンを押してみてください。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "intro.html#パッケージの利用-using-packages",
+    "href": "intro.html#パッケージの利用-using-packages",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "Rの強力な機能の多くは「パッケージ」として提供されています。 使う前には インストール と 読み込み が必要です。\n\n\n通常、Rを使っている場合は install.packages(\"パッケージ名\") を実行します。 このWebR環境では、必要なパッケージの多くは既に読み込まれていますが、追加したい場合は webr::install(\"パッケージ名\") を使います。\n\n\n\n実務では多くのパッケージを使うため、pacman パッケージを使うと便利です。インストールと読み込みを同時にやってくれます。\n# install.packages(\"pacman\") # 初回のみ\npacman::p_load(tidyverse, survival, gtsummary) # 一括で準備完了\n\n\n\nインストールしたパッケージを使うには、library() 関数で読み込む必要があります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "intro.html#学習環境とヘルプ-environment-help",
+    "href": "intro.html#学習環境とヘルプ-environment-help",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "このサイトではブラウザ上でRを実行していますが、本格的な解析には RStudio という統合開発環境 (IDE) を使うのが一般的です。 RStudioでは、「プロジェクト機能 (.Rproj)」を使うことで、ファイルパスの管理が楽になります。\n\n\n\nRには膨大な機能があり、全てを覚える必要はありません。 関数の使い方が分からないときは、? を使ってヘルプを引きます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nまた、エラーが出たときは、エラーメッセージをそのままGoogle検索したり、ChatGPTなどのAIに聞くのが解決の近道です。 質問する際は、再現可能な最小限のコード (Reprex) を提示すると回答が得やすくなります。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "intro.html#パイプ演算子",
+    "href": "intro.html#パイプ演算子",
+    "title": "はじめに (Introduction)",
+    "section": "",
+    "text": "|&gt; (パイプ) は「左側のデータを右側の関数に渡す」という意味です。\ndata |&gt; filter(age &gt; 60) |&gt; select(id, age)\nこれは、「データ」から「年齢60歳以上」を絞り込み、「IDと年齢」を選択する、という流れを表します。",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "はじめに (Introduction)"
+    ]
+  },
+  {
+    "objectID": "sample_size.html",
+    "href": "sample_size.html",
+    "title": "サンプルサイズ計算 (Sample Size)",
+    "section": "",
+    "text": "臨床研究を計画する際、必要な症例数（サンプルサイズ）を事前に計算することは必須です。 pwr パッケージを使用します。\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n「新薬群とプラセボ群で、検査値の平均に差があるか」を検証したい場合。\n\n効果量 (Effect Size, d): 差の大きさ。0.2 (小), 0.5 (中), 0.8 (大)。\n有意水準 (sig.level): 通常 0.05。\n検出力 (power): 通常 0.8 (80%)。\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n結果の n が「1群あたりの必要症例数」です。\n\n\n\n「新薬群とプラセボ群で、奏効率に差があるか」を検証したい場合。\n\n効果量 (Effect Size, h): 割合の差に基づく指標。ES.h(p1, p2) で計算できます。\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n「年齢と検査値に相関があるか」を検証したい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "サンプルサイズ計算 (Sample Size)"
+    ]
+  },
+  {
+    "objectID": "sample_size.html#準備",
+    "href": "sample_size.html#準備",
+    "title": "サンプルサイズ計算 (Sample Size)",
+    "section": "",
+    "text": "Please enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "サンプルサイズ計算 (Sample Size)"
+    ]
+  },
+  {
+    "objectID": "sample_size.html#群の平均値の比較-t検定",
+    "href": "sample_size.html#群の平均値の比較-t検定",
+    "title": "サンプルサイズ計算 (Sample Size)",
+    "section": "",
+    "text": "「新薬群とプラセボ群で、検査値の平均に差があるか」を検証したい場合。\n\n効果量 (Effect Size, d): 差の大きさ。0.2 (小), 0.5 (中), 0.8 (大)。\n有意水準 (sig.level): 通常 0.05。\n検出力 (power): 通常 0.8 (80%)。\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n結果の n が「1群あたりの必要症例数」です。",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "サンプルサイズ計算 (Sample Size)"
+    ]
+  },
+  {
+    "objectID": "sample_size.html#群の割合の比較-カイ二乗検定",
+    "href": "sample_size.html#群の割合の比較-カイ二乗検定",
+    "title": "サンプルサイズ計算 (Sample Size)",
+    "section": "",
+    "text": "「新薬群とプラセボ群で、奏効率に差があるか」を検証したい場合。\n\n効果量 (Effect Size, h): 割合の差に基づく指標。ES.h(p1, p2) で計算できます。\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "サンプルサイズ計算 (Sample Size)"
+    ]
+  },
+  {
+    "objectID": "sample_size.html#相関係数の検定",
+    "href": "sample_size.html#相関係数の検定",
+    "title": "サンプルサイズ計算 (Sample Size)",
+    "section": "",
+    "text": "「年齢と検査値に相関があるか」を検証したい場合。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "サンプルサイズ計算 (Sample Size)"
+    ]
+  },
+  {
+    "objectID": "reporting.html",
+    "href": "reporting.html",
+    "title": "レポート作成と再現性 (Reporting)",
+    "section": "",
+    "text": "解析結果をコピー＆ペーストでWordに貼る作業は、ミスのもとです。 Rには Quarto (旧 R Markdown) という、「解析コード」と「論文本文」を一緒に書いて、WordやPDF、HTMLに変換する強力な機能があります。\n\n\n臨床研究において最も重要なのは「再現性」です。 「データAから結果Bが出た手順」が第三者（または数ヶ月後の自分）に検証可能でなければなりません。\nQuartoを使えば、「このファイルを実行すれば必ず同じ結果が出る」 状態を担保できます。\n\n\n\nQuartoファイル (.qmd) は主に3つの部分から成ります。\n\nYAMLヘッダー: タイトルや出力形式を指定（ファイルの先頭）\nMarkdownテキスト: 本文（この文章のような説明）\nコードチャンク: Rのコード\n\n\n\n---\ntitle: \"臨床研究レポート\"\nauthor: \"氏名\"\nformat: docx  # Wordファイルに出力\neditor: visual\n---\n\n\n\nWordのように太字や見出しを書けます。\n\n**太字** -&gt; 太字\n# 見出し1\n## 見出し2\n\n\n\n\n解析コードを記述します。\n```r\n#| label: table1\n#| echo: false       # コードを非表示にする\n#| warning: false    # 警告を非表示にする\n\nlibrary(gtsummary)\ntrial |&gt;\n  tbl_summary(by = trt) |&gt;\n  as_flex_table()    # Word出力用に変換\n```\n\n\n\n\n\nプロジェクト作成: RStudioで New Project を作成。\nデータ配置: データをプロジェクトフォルダに置く。\nQmd作成: File &gt; New File &gt; Quarto Document で新規作成。\nコード記述: 解析コードを書いていく。\nRender: Render ボタンを押して Word (docx) や HTML を生成。\n\nこれにより、「データの修正があったとき」も、Render ボタン一つですべての図表を最新版に更新できます。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "レポート作成と再現性 (Reporting)"
+    ]
+  },
+  {
+    "objectID": "reporting.html#再現性の重要性-reproducibility",
+    "href": "reporting.html#再現性の重要性-reproducibility",
+    "title": "レポート作成と再現性 (Reporting)",
+    "section": "",
+    "text": "臨床研究において最も重要なのは「再現性」です。 「データAから結果Bが出た手順」が第三者（または数ヶ月後の自分）に検証可能でなければなりません。\nQuartoを使えば、「このファイルを実行すれば必ず同じ結果が出る」 状態を担保できます。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "レポート作成と再現性 (Reporting)"
+    ]
+  },
+  {
+    "objectID": "reporting.html#quartoの基本構造",
+    "href": "reporting.html#quartoの基本構造",
+    "title": "レポート作成と再現性 (Reporting)",
+    "section": "",
+    "text": "Quartoファイル (.qmd) は主に3つの部分から成ります。\n\nYAMLヘッダー: タイトルや出力形式を指定（ファイルの先頭）\nMarkdownテキスト: 本文（この文章のような説明）\nコードチャンク: Rのコード\n\n\n\n---\ntitle: \"臨床研究レポート\"\nauthor: \"氏名\"\nformat: docx  # Wordファイルに出力\neditor: visual\n---\n\n\n\nWordのように太字や見出しを書けます。\n\n**太字** -&gt; 太字\n# 見出し1\n## 見出し2\n\n\n\n\n解析コードを記述します。\n```r\n#| label: table1\n#| echo: false       # コードを非表示にする\n#| warning: false    # 警告を非表示にする\n\nlibrary(gtsummary)\ntrial |&gt;\n  tbl_summary(by = trt) |&gt;\n  as_flex_table()    # Word出力用に変換\n```",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "レポート作成と再現性 (Reporting)"
+    ]
+  },
+  {
+    "objectID": "reporting.html#実践的なワークフロー",
+    "href": "reporting.html#実践的なワークフロー",
+    "title": "レポート作成と再現性 (Reporting)",
+    "section": "",
+    "text": "プロジェクト作成: RStudioで New Project を作成。\nデータ配置: データをプロジェクトフォルダに置く。\nQmd作成: File &gt; New File &gt; Quarto Document で新規作成。\nコード記述: 解析コードを書いていく。\nRender: Render ボタンを押して Word (docx) や HTML を生成。\n\nこれにより、「データの修正があったとき」も、Render ボタン一つですべての図表を最新版に更新できます。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "レポート作成と再現性 (Reporting)"
+    ]
+  },
+  {
+    "objectID": "info.html",
+    "href": "info.html",
+    "title": "お役立ち情報 (Information)",
+    "section": "",
+    "text": "R初心者が必ず直面するエラーとその対処法です。\n\n\n\n原因: パッケージを読み込んでいない (library() 忘れ)。\n対策: コードの冒頭で library(tidyverse) 等を実行してください。\n\n\n\n\n\n原因: 変数名の間違い、または定義前に使っている。\n対策: スペルミスを確認する。ls() で現在ある変数を確認する。\n\nRは大文字・小文字を区別します (Data と data は別物)。\n全角文字が入っていないか確認してください。\n\n\n\n\n\n\n原因: 文法エラー。\n対策:\n\nカッコ () やクォート \"\" が閉じているか？\nカンマ , が抜けていないか？\n全角スペースが入っていないか？\n\n\n\n\n\n\n対策: Windowsの場合、フォント指定が必要です。Macは比較的トラブルが少ないです。 theme(text = element_text(family = \"Hiragino Sans\")) (Mac例) などを追加します。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "お役立ち情報 (Information)"
+    ]
+  },
+  {
+    "objectID": "info.html#could-not-find-function",
+    "href": "info.html#could-not-find-function",
+    "title": "お役立ち情報 (Information)",
+    "section": "",
+    "text": "原因: パッケージを読み込んでいない (library() 忘れ)。\n対策: コードの冒頭で library(tidyverse) 等を実行してください。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "お役立ち情報 (Information)"
+    ]
+  },
+  {
+    "objectID": "info.html#object-x-not-found",
+    "href": "info.html#object-x-not-found",
+    "title": "お役立ち情報 (Information)",
+    "section": "",
+    "text": "原因: 変数名の間違い、または定義前に使っている。\n対策: スペルミスを確認する。ls() で現在ある変数を確認する。\n\nRは大文字・小文字を区別します (Data と data は別物)。\n全角文字が入っていないか確認してください。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "お役立ち情報 (Information)"
+    ]
+  },
+  {
+    "objectID": "info.html#unexpected-symbol",
+    "href": "info.html#unexpected-symbol",
+    "title": "お役立ち情報 (Information)",
+    "section": "",
+    "text": "原因: 文法エラー。\n対策:\n\nカッコ () やクォート \"\" が閉じているか？\nカンマ , が抜けていないか？\n全角スペースが入っていないか？",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "お役立ち情報 (Information)"
+    ]
+  },
+  {
+    "objectID": "info.html#グラフで日本語が文字化けする",
+    "href": "info.html#グラフで日本語が文字化けする",
+    "title": "お役立ち情報 (Information)",
+    "section": "",
+    "text": "対策: Windowsの場合、フォント指定が必要です。Macは比較的トラブルが少ないです。 theme(text = element_text(family = \"Hiragino Sans\")) (Mac例) などを追加します。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "お役立ち情報 (Information)"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Clinical R Companion (CRC)",
+    "section": "",
+    "text": "Clinical R Companionへようこそ。 このサイトは、臨床医が医学論文に必要な統計解析をRで行うための最短ルートを提供する学習プラットフォームです。\n\n\n\nZero Setup: ブラウザ上でRが動くため、インストール不要です。\nClinical Oriented: 医学論文の作成に特化しています。\nInteractive: コードを実際に動かしながら学べます。\n\n学習を始める (Start Learning)"
+  },
+  {
+    "objectID": "index.html#特徴",
+    "href": "index.html#特徴",
+    "title": "Clinical R Companion (CRC)",
+    "section": "",
+    "text": "Zero Setup: ブラウザ上でRが動くため、インストール不要です。\nClinical Oriented: 医学論文の作成に特化しています。\nInteractive: コードを実際に動かしながら学べます。\n\n学習を始める (Start Learning)"
+  },
+  {
+    "objectID": "advanced_plots.html",
+    "href": "advanced_plots.html",
+    "title": "高度な可視化 (Advanced Plots)",
+    "section": "",
+    "text": "学会発表や論文で映える、情報量の多いグラフを紹介します。 ここでは visualization.qmd で定義した theme_publication を使用して、そのまま投稿できる品質を目指します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n「分布の形状（バイオリン）」「要約値（箱ひげ）」「個々のデータ（散布図）」をすべて表現できる、現在最も推奨される可視化手法の一つです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n多数の変数間の相関関係を一目で把握します。 ggcorrplot パッケージが便利です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n個々の患者の治療経過やイベント発生を可視化します。抗がん剤の奏効期間や有害事象の発生時期を示すのによく使われます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n回帰分析の結果（オッズ比など）を可視化します。 broom パッケージでモデルの結果を整然データにしてから ggplot2 で描画します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "高度な可視化 (Advanced Plots)"
+    ]
+  },
+  {
+    "objectID": "advanced_plots.html#raincloud-plot-雨雲プロット",
+    "href": "advanced_plots.html#raincloud-plot-雨雲プロット",
+    "title": "高度な可視化 (Advanced Plots)",
+    "section": "",
+    "text": "「分布の形状（バイオリン）」「要約値（箱ひげ）」「個々のデータ（散布図）」をすべて表現できる、現在最も推奨される可視化手法の一つです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "高度な可視化 (Advanced Plots)"
+    ]
+  },
+  {
+    "objectID": "advanced_plots.html#相関行列ヒートマップ-correlation-heatmap",
+    "href": "advanced_plots.html#相関行列ヒートマップ-correlation-heatmap",
+    "title": "高度な可視化 (Advanced Plots)",
+    "section": "",
+    "text": "多数の変数間の相関関係を一目で把握します。 ggcorrplot パッケージが便利です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "高度な可視化 (Advanced Plots)"
+    ]
+  },
+  {
+    "objectID": "advanced_plots.html#swimmer-plot-スイマープロット",
+    "href": "advanced_plots.html#swimmer-plot-スイマープロット",
+    "title": "高度な可視化 (Advanced Plots)",
+    "section": "",
+    "text": "個々の患者の治療経過やイベント発生を可視化します。抗がん剤の奏効期間や有害事象の発生時期を示すのによく使われます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "高度な可視化 (Advanced Plots)"
+    ]
+  },
+  {
+    "objectID": "advanced_plots.html#フォレストプロット-forest-plot",
+    "href": "advanced_plots.html#フォレストプロット-forest-plot",
+    "title": "高度な可視化 (Advanced Plots)",
+    "section": "",
+    "text": "回帰分析の結果（オッズ比など）を可視化します。 broom パッケージでモデルの結果を整然データにしてから ggplot2 で描画します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "高度な可視化 (Advanced Plots)"
+    ]
+  },
+  {
+    "objectID": "psm.html",
+    "href": "psm.html",
+    "title": "傾向スコアと因果推論 (Causal Inference)",
+    "section": "",
+    "text": "観察研究において、交絡因子のバランスを調整して因果推論を行う手法です。 MatchIt パッケージを使用します。\n\n\n必要なパッケージを読み込みます。 ※ WebR環境では MatchIt のインストールに時間がかかる場合があります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n治療群 (trt) と化学療法群以外を比較し、年齢 (age) とグレード (grade) でマッチングしてみます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nマッチング前後で共変量のバランスが良くなったかを確認します。 cobalt パッケージのLove Plotが有名ですが、ここでは標準機能とggplot2で再現します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nマッチングされたデータを使って、改めて群間比較を行います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "傾向スコアと因果推論 (Causal Inference)"
+    ]
+  },
+  {
+    "objectID": "psm.html#準備",
+    "href": "psm.html#準備",
+    "title": "傾向スコアと因果推論 (Causal Inference)",
+    "section": "",
+    "text": "必要なパッケージを読み込みます。 ※ WebR環境では MatchIt のインストールに時間がかかる場合があります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "傾向スコアと因果推論 (Causal Inference)"
+    ]
+  },
+  {
+    "objectID": "psm.html#傾向スコアの算出とマッチング",
+    "href": "psm.html#傾向スコアの算出とマッチング",
+    "title": "傾向スコアと因果推論 (Causal Inference)",
+    "section": "",
+    "text": "治療群 (trt) と化学療法群以外を比較し、年齢 (age) とグレード (grade) でマッチングしてみます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "傾向スコアと因果推論 (Causal Inference)"
+    ]
+  },
+  {
+    "objectID": "psm.html#バランスの確認",
+    "href": "psm.html#バランスの確認",
+    "title": "傾向スコアと因果推論 (Causal Inference)",
+    "section": "",
+    "text": "マッチング前後で共変量のバランスが良くなったかを確認します。 cobalt パッケージのLove Plotが有名ですが、ここでは標準機能とggplot2で再現します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "傾向スコアと因果推論 (Causal Inference)"
+    ]
+  },
+  {
+    "objectID": "psm.html#マッチング後の解析",
+    "href": "psm.html#マッチング後の解析",
+    "title": "傾向スコアと因果推論 (Causal Inference)",
+    "section": "",
+    "text": "マッチングされたデータを使って、改めて群間比較を行います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 3: 回帰分析と因果推論",
+      "傾向スコアと因果推論 (Causal Inference)"
+    ]
+  },
+  {
+    "objectID": "visualization.html",
+    "href": "visualization.html",
+    "title": "可視化 (Visualization)",
+    "section": "",
+    "text": "論文品質のグラフを作成するために ggplot2 を使います。\n\n\nggplot2 の真骨頂機能です。データをサブグループごとに分割して並べます。 「性別ごとに傾向を見たい」「グレードごとに分けたい」といった場合に一瞬で対応できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n生データ（点）だけでなく、要約値（平均 ± 標準誤差）を重ねて表示すると、傾向がより明確になります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n論文用に見た目を整えます。\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n実数 (Count) vs 割合 (Percent)\nggplot2 はデフォルトで件数 (count) を集計しますが、割合 (prop) も計算させることができます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n積み上げ (Stacked) vs 並列 (Dodged)\nグループ分けをする際の配置方法です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nggplot2 には geom_pie は存在しません。棒グラフを極座標 (coord_polar) で丸めて作ります。 ※ 統計的には比較が難しいため、棒グラフの方が推奨されることが多いです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n2変数の関係を見ます。情報を色や形、大きさで追加できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n時系列データの可視化です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n年齢の分布を治療群ごとに比較してみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "visualization.html#グラフの分割-faceting",
+    "href": "visualization.html#グラフの分割-faceting",
+    "title": "可視化 (Visualization)",
+    "section": "",
+    "text": "ggplot2 の真骨頂機能です。データをサブグループごとに分割して並べます。 「性別ごとに傾向を見たい」「グレードごとに分けたい」といった場合に一瞬で対応できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "visualization.html#平均値とエラーバー-mean-error-bars",
+    "href": "visualization.html#平均値とエラーバー-mean-error-bars",
+    "title": "可視化 (Visualization)",
+    "section": "",
+    "text": "生データ（点）だけでなく、要約値（平均 ± 標準誤差）を重ねて表示すると、傾向がより明確になります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "visualization.html#見た目の調整-scales-themes",
+    "href": "visualization.html#見た目の調整-scales-themes",
+    "title": "可視化 (Visualization)",
+    "section": "",
+    "text": "論文用に見た目を整えます。\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "visualization.html#基本的なグラフ-basic-advanced-plots",
+    "href": "visualization.html#基本的なグラフ-basic-advanced-plots",
+    "title": "可視化 (Visualization)",
+    "section": "",
+    "text": "実数 (Count) vs 割合 (Percent)\nggplot2 はデフォルトで件数 (count) を集計しますが、割合 (prop) も計算させることができます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n積み上げ (Stacked) vs 並列 (Dodged)\nグループ分けをする際の配置方法です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nggplot2 には geom_pie は存在しません。棒グラフを極座標 (coord_polar) で丸めて作ります。 ※ 統計的には比較が難しいため、棒グラフの方が推奨されることが多いです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n2変数の関係を見ます。情報を色や形、大きさで追加できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n時系列データの可視化です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "visualization.html#箱ひげ図-boxplot",
+    "href": "visualization.html#箱ひげ図-boxplot",
+    "title": "可視化 (Visualization)",
+    "section": "",
+    "text": "年齢の分布を治療群ごとに比較してみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "visualization.html#論文用テーマ-publication-theme",
+    "href": "visualization.html#論文用テーマ-publication-theme",
+    "title": "可視化 (Visualization)",
+    "section": "論文用テーマ (Publication Theme)",
+    "text": "論文用テーマ (Publication Theme)\n毎回 theme_bw() や theme_classic() を指定して細かい調整をするのは大変です。 「完全ガイド」でも推奨されている、論文投稿用のカスタムテーマを定義しましょう。 これをコピーペーストして使えば、一発で整ったグラフになります。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n色覚多様性への配慮 (Color Blind Friendly)\n論文では白黒印刷や色覚多様性への配慮が求められます。 ggsci パッケージで有名ジャーナルの配色を再現できます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 2: 論文品質の可視化",
+      "可視化 (Visualization)"
+    ]
+  },
+  {
+    "objectID": "data_handling.html",
+    "href": "data_handling.html",
+    "title": "データハンドリング (Data Handling)",
+    "section": "",
+    "text": "Rでのデータ操作は Tidyverse パッケージ群（特に dplyr と tidyr）を使うのが標準的です。 「データフレームをパイプ |&gt; で加工していく」というスタイルを身につけましょう。\n\n\nデータの加工は、以下の5つの操作の組み合わせでほとんどカバーできます。\n\n\n必要な変数（列）だけを取り出します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n条件に合うデータ（行）だけを残します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n新しい変数を作ったり、既存の変数を計算して上書きします。 case_when() と組み合わせると強力です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nデータの順序を並べ替えます。降順にする場合は desc() を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nグループごとの平均や合計を計算します。臨床研究で最もよく使うパターンです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n解析や作図のために、データの形式を「横長 (Wide)」から「縦長 (Long)」に変える（またはその逆）操作です。\n\n\nggplot2 で作図する際などに必須です。 複数の列（例：時点1, 時点2…）を、「時点」列と「値」列の2列にまとめます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n表として表示する際などに使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nデータに欠測 (NA) が含まれているかを確認します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n日付計算には lubridate パッケージを使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データハンドリング (Data Handling)"
+    ]
+  },
+  {
+    "objectID": "data_handling.html#dplyr-の5大機能-the-5-verbs",
+    "href": "data_handling.html#dplyr-の5大機能-the-5-verbs",
+    "title": "データハンドリング (Data Handling)",
+    "section": "",
+    "text": "データの加工は、以下の5つの操作の組み合わせでほとんどカバーできます。\n\n\n必要な変数（列）だけを取り出します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n条件に合うデータ（行）だけを残します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n新しい変数を作ったり、既存の変数を計算して上書きします。 case_when() と組み合わせると強力です。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nデータの順序を並べ替えます。降順にする場合は desc() を使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nグループごとの平均や合計を計算します。臨床研究で最もよく使うパターンです。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データハンドリング (Data Handling)"
+    ]
+  },
+  {
+    "objectID": "data_handling.html#データの変形-tidyr",
+    "href": "data_handling.html#データの変形-tidyr",
+    "title": "データハンドリング (Data Handling)",
+    "section": "",
+    "text": "解析や作図のために、データの形式を「横長 (Wide)」から「縦長 (Long)」に変える（またはその逆）操作です。\n\n\nggplot2 で作図する際などに必須です。 複数の列（例：時点1, 時点2…）を、「時点」列と「値」列の2列にまとめます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n表として表示する際などに使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データハンドリング (Data Handling)"
+    ]
+  },
+  {
+    "objectID": "data_handling.html#実践テクニック",
+    "href": "data_handling.html#実践テクニック",
+    "title": "データハンドリング (Data Handling)",
+    "section": "",
+    "text": "データに欠測 (NA) が含まれているかを確認します。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n日付計算には lubridate パッケージを使います。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 1: Rの基礎と統計",
+      "データハンドリング (Data Handling)"
+    ]
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#プロジェクト概要",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#プロジェクト概要",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "1. プロジェクト概要",
+    "text": "1. プロジェクト概要\n\n1.1 背景\n臨床医にとって、統計解析ソフト（SPSS等）は高額であり、Rは無料だが学習コスト（環境構築、エラー対応）が高い。既存のR学習サイトはエンジニア向けが多く、医学論文に必要な「Table 1作成」「生存時間解析」「多変量解析」への最短ルートが示されていない。\n\n\n1.2 目的\n\nZero Setup: ブラウザを開くだけでRが動く環境を提供し、環境構築の壁をなくす。\nClinical Oriented: 医学論文（NEJM/Lancet等）のQualityに準拠した図表作成をゴールとする。\nInteractive Learning: コードを「読む」だけでなく、ブラウザ上で「動かし」「書き換える」体験を提供する。\n\n\n\n1.3 ターゲットユーザー\n\nLevel 1 (初学者): Excelしか使ったことがない医師。データの読み込みとTable 1作成が目標。\nLevel 2 (中級者): 基本的な検定はできるが、ggplot2での作図やデータの整形（Cleaning）に苦戦している医師。\nLevel 3 (上級者): 複雑なモデリング（Cox回帰、傾向スコア）や多重代入法を行いたい医師。"
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#システムアーキテクチャ",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#システムアーキテクチャ",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "2. システムアーキテクチャ",
+    "text": "2. システムアーキテクチャ\n\n2.1 技術スタック\n\nフレームワーク: Quarto (v1.4以降)\n実行エンジン: WebR (WebAssembly版 R) / Shinylive\n\nサーバーサイドでのR処理は行わず、全てユーザーのブラウザ内で完結させる。\n\nホスティング: GitHub Pages (無料・高速・セキュア)\nデザイン: Bootstrap 5 (Quarto標準) + Custom CSS\n\n\n\n2.2 データフロー\n\nユーザーがブラウザでアクセス。\nWebAssemblyバイナリがダウンロードされ、ブラウザ内でR環境が起動。\nユーザーがコードを実行 → ブラウザ内で計算 → 結果（図表）を表示。\n※ユーザーのローカルデータ（Excel等）を読み込む機能も実装するが、データは外部サーバーには送信されない（プライバシー保護）。"
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#機能要件-functional-requirements",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#機能要件-functional-requirements",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "3. 機能要件 (Functional Requirements)",
+    "text": "3. 機能要件 (Functional Requirements)\n\n3.1 インタラクティブ実行環境 (The Playground)\n\nLive Code Block:\n\n「Run Code」ボタンで実行可能。\nコードの編集が可能（書き換えて再実行できる）。\n実行結果（コンソール出力、プロット、HTMLテーブル）を直下に表示。\n\nData Sandbox:\n\n練習用データセット（trial, lung 等）をプリロード済み。\nユーザーが自身のExcelファイルをドラッグ＆ドロップで読み込める機能。\n\n\n\n\n3.2 動的シミュレーション (Interactive Widgets)\nコードを書かずにスライダーやボタンで統計概念を理解する機能。\n\n正規分布チェッカー: ヒストグラムのビン幅を変更したり、対数変換のON/OFFを切り替える。\nTable 1 カスタマイザー: 「P値あり/なし」「平均値/中央値」をチェックボックスで切り替え、リアルタイムで表とコードを生成する。\n\n\n\n3.3 辞書・検索機能 (The Gallery)\n\n逆引き検索: 「箱ひげ図」「カプランマイヤー」「ロジスティック回帰」等のキーワード検索。\nCopy to Clipboard: ワンクリックでコードをコピー。\nエラー翻訳集: 典型的なエラーメッセージと対処法のデータベース。"
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#カリキュラムコンテンツ要件",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#カリキュラムコンテンツ要件",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "4. カリキュラム・コンテンツ要件",
+    "text": "4. カリキュラム・コンテンツ要件\n\n【Level 1: 導入と記述統計の極意】(重点拡充)\n\n4.1 Rの作法とデータハンドリング (Tidyverse)\n\n基本概念: オブジェクト指向、パイプ演算子 |&gt;。\nデータ整形 (dplyr):\n\nfilter (除外基準の適用)\nselect (変数の選択)\nmutate (計算とカテゴリー化: if_else, case_when)\nfactor (名義変数の順序付け: 重症度 I -&gt; II -&gt; III)\n\n\n\n\n4.2 記述統計とTable 1 (Deep Dive)\n\nデータの健康診断: skimr パッケージによる欠測・外れ値の視覚的確認。\n正規性の判断: ヒストグラム、Q-Qプロット、Shapiro-Wilk検定の使い分け。\n\nDemo: 外れ値が平均値と中央値に与える影響のシミュレーション。\n\nTable 1 作成 (gtsummary):\n\ntbl_summary の基本。\n連続量の使い分け（正規分布ならMean±SD、非正規ならMedian[IQR]）。\n検定の自動適用 (add_p) と手動設定（t検定 vs Wilcoxon）。\n論文用フォーマットへの調整（桁数、ラベル、脚注）。\n\n\n\n\n\n【Level 2: 論文クオリティの可視化】\n\n4.3 ggplot2 完全攻略\n\nGrammar of Graphics: キャンバス＋幾何学オブジェクト＋テーマ。\n必須グラフ:\n\n箱ひげ図＋ドットプロット (geom_boxplot + geom_jitter)\n散布図＋回帰直線・信頼区間 (geom_smooth)\n積み上げ棒グラフ（割合の比較）\nエラーバー付き棒グラフ\n\n論文対応:\n\nggpubr によるP値の自動描画。\ntheme_classic() 等のスタイル適用。\nggsave() による高解像度 (300dpi/TIFF) 保存。\n\n\n\n\n\n【Level 3: 統計解析とモデリング】\n\n4.4 比較検定と解釈\n\n検定フローチャート: データの種類（連続/名義/生存）に応じた検定の選び方。\n2群・多群検定: t検定、Mann-Whitney U、カイ二乗、Fisher、ANOVA、Kruskal-Wallis。\n\n\n\n4.5 多変量解析 (Multivariable Analysis)\n\n線形・ロジスティック回帰: lm, glm の使い方。\nモデル評価: AIC, 多重共線性 (VIF)。\n結果の表作成: tbl_regression によるOdds Ratio / 95% CI の算出と整形。\n\n\n\n4.6 生存時間解析 (Survival Analysis)\n\nカプランマイヤー法: survfit, ggsurvplot (Risk table付き)。\nLog-rank検定: 群間比較。\nCox比例ハザードモデル: coxph によるハザード比の算出と、比例ハザード性の検証。\n\n\n\n4.7 発展（Advanced）\n\n欠測値処理: mice による多重代入法。\n傾向スコア: MatchIt によるマッチング解析。"
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#uiux-デザイン要件",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#uiux-デザイン要件",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "5. UI/UX デザイン要件",
+    "text": "5. UI/UX デザイン要件\n\n5.1 ナビゲーション構造\n\nLeft Sidebar: 全カリキュラムのツリー構造（Level 1 -&gt; 2 -&gt; 3）。\nTop Navbar:\n\nHome: 概要とスタートガイド。\nGallery: グラフから探せる逆引き図鑑。\nCheatsheet: 印刷用PDF配布。\n\nRight Sidebar: ページ内の見出し移動。\n\n\n\n5.2 学習体験フロー\n\nRead: 概念の短い解説（数式は最小限）。\nTry: ブラウザ上のエディタでコードを実行（初期コードは入力済み）。\nModify: 「色を変えてみよう」「変数を年齢からBMIに変えてみよう」という課題。\nCopy: 完成したコードをコピーして自分の研究に使う。"
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#非機能要件",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#非機能要件",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "6. 非機能要件",
+    "text": "6. 非機能要件\n\nレスポンシブ対応: iPad等のタブレットでもコード実行・閲覧が可能であること。\nパフォーマンス: WebAssemblyの初回ロード時間を短縮するため、Service Workerを用いたキャッシュ戦略を実装する。\nアクセシビリティ: カラーユニバーサルデザイン（色覚多様性に配慮したグラフ配色の推奨）を取り入れる。\n保守: コンテンツはMarkdown (.qmd) で記述し、医師自身が容易に修正・追記できるようにする。"
+  },
+  {
+    "objectID": "臨床研究のためのインタラクティブR学習プラットフォーム.html#開発ロードマップ",
+    "href": "臨床研究のためのインタラクティブR学習プラットフォーム.html#開発ロードマップ",
+    "title": "要件定義書：臨床研究のためのインタラクティブR学習プラットフォーム",
+    "section": "7. 開発ロードマップ",
+    "text": "7. 開発ロードマップ\n\nPhase 1: MVP (Minimum Viable Product)\n\n期間: 1週間\n実装内容:\n\nQuartoウェブサイトの立ち上げ。\nWebRの組み込み。\nコンテンツ: 「導入」「Table 1 (基本)」「ggplot2 (箱ひげ図)」のみ。\n\n\n\n\nPhase 2: コンテンツ拡充\n\n期間: 2週間\n実装内容:\n\n記述統計の深掘り（正規性チェック、外れ値デモ）。\n生存解析、ロジスティック回帰の実装。\nギャラリーページの作成。\n\n\n\n\nPhase 3: 完成と公開\n\n期間: 1週間\n実装内容:\n\nUIの日本語化・洗練。\nスマホ実機テスト。\nユーザーガイド（「自分のデータの読み込み方」）の作成。"
+  },
+  {
+    "objectID": "roc.html",
+    "href": "roc.html",
+    "title": "診断検査の精度評価 (ROC/AUC)",
+    "section": "",
+    "text": "新しい検査マーカーの有用性を評価するために、ROC曲線とAUC (Area Under the Curve) を使用します。 pROC パッケージが標準的です。\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\ntrial データのマーカー (marker) が、腫瘍の反応 (response) をどれくらい予測できるか見てみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nYouden index（感度 + 特異度 - 1 が最大になる点）を用いて、最適なカットオフ値を求めます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n2つのマーカーのAUCに有意差があるかを検定します（DeLong検定）。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "診断検査の精度評価 (ROC/AUC)"
+    ]
+  },
+  {
+    "objectID": "roc.html#準備",
+    "href": "roc.html#準備",
+    "title": "診断検査の精度評価 (ROC/AUC)",
+    "section": "",
+    "text": "Please enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "診断検査の精度評価 (ROC/AUC)"
+    ]
+  },
+  {
+    "objectID": "roc.html#roc曲線の作成",
+    "href": "roc.html#roc曲線の作成",
+    "title": "診断検査の精度評価 (ROC/AUC)",
+    "section": "",
+    "text": "trial データのマーカー (marker) が、腫瘍の反応 (response) をどれくらい予測できるか見てみましょう。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "診断検査の精度評価 (ROC/AUC)"
+    ]
+  },
+  {
+    "objectID": "roc.html#最適カットオフ値と感度特異度",
+    "href": "roc.html#最適カットオフ値と感度特異度",
+    "title": "診断検査の精度評価 (ROC/AUC)",
+    "section": "",
+    "text": "Youden index（感度 + 特異度 - 1 が最大になる点）を用いて、最適なカットオフ値を求めます。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "診断検査の精度評価 (ROC/AUC)"
+    ]
+  },
+  {
+    "objectID": "roc.html#つの検査の比較",
+    "href": "roc.html#つの検査の比較",
+    "title": "診断検査の精度評価 (ROC/AUC)",
+    "section": "",
+    "text": "2つのマーカーのAUCに有意差があるかを検定します（DeLong検定）。\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "記述統計",
+      "Part 4: 専門的な解析",
+      "診断検査の精度評価 (ROC/AUC)"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "",
+    "text": "これだけ入れておけば臨床研究の9割はカバーできます。 pacman を使えば一括管理が楽です。\n\n\n\ntidyverse: 以下のパッケージを含む集合体。必須。\n\ndplyr: データ操作\ntidyr: データ整形\nggplot2: 可視化\nreadr: CSV読み込み\npurrr: リスト操作\nstringr: 文字列操作\nforcats: カテゴリ変数操作\nlubridate: 日付操作\n\n\n\n\n\n\ngtsummary: 記述統計表(tbl_summary)、回帰表(tbl_regression)など、医学論文クオリティの表を簡単に作成。最強。\ntableone: 以前から使われている記述統計表パッケージ。シンプル。\nsurvival: 生存時間解析に必須。\nsurvminer: 生存曲線の可視化 (ggsurvplot)。\n\n\n\n\n\nbroom: モデルの結果を整然データ (tidy) に変換。\nperformance: モデルの診断（多重共線性 VIF、適合度など）。\ncar: Ⅲ型分散分析表 (Anova) など。\nsandwich / lmtest: ロバスト分散など。\n\n\n\n\n\nMatchIt / WeightIt: 傾向スコア解析、重み付け。\ncobalt: バランス診断の可視化 (Love Plot)。\nmeta: メタアナリシス。\npROC: ROC曲線。\n\n\n\n\n\nrmarkdown / quarto: レポート生成。\nofficer / flextable: Word/PowerPoint出力の細かい制御。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#基本データ操作-the-core",
+    "href": "resources.html#基本データ操作-the-core",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "",
+    "text": "tidyverse: 以下のパッケージを含む集合体。必須。\n\ndplyr: データ操作\ntidyr: データ整形\nggplot2: 可視化\nreadr: CSV読み込み\npurrr: リスト操作\nstringr: 文字列操作\nforcats: カテゴリ変数操作\nlubridate: 日付操作",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#医学統計テーブル作成-medical-stats",
+    "href": "resources.html#医学統計テーブル作成-medical-stats",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "",
+    "text": "gtsummary: 記述統計表(tbl_summary)、回帰表(tbl_regression)など、医学論文クオリティの表を簡単に作成。最強。\ntableone: 以前から使われている記述統計表パッケージ。シンプル。\nsurvival: 生存時間解析に必須。\nsurvminer: 生存曲線の可視化 (ggsurvplot)。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#モデル診断-modeling",
+    "href": "resources.html#モデル診断-modeling",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "",
+    "text": "broom: モデルの結果を整然データ (tidy) に変換。\nperformance: モデルの診断（多重共線性 VIF、適合度など）。\ncar: Ⅲ型分散分析表 (Anova) など。\nsandwich / lmtest: ロバスト分散など。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#因果推論高度な解析-advanced",
+    "href": "resources.html#因果推論高度な解析-advanced",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "",
+    "text": "MatchIt / WeightIt: 傾向スコア解析、重み付け。\ncobalt: バランス診断の可視化 (Love Plot)。\nmeta: メタアナリシス。\npROC: ROC曲線。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#レポート作成-reporting",
+    "href": "resources.html#レポート作成-reporting",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "",
+    "text": "rmarkdown / quarto: レポート生成。\nofficer / flextable: Word/PowerPoint出力の細かい制御。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#ステップ1-基礎を固める-week-1-2",
+    "href": "resources.html#ステップ1-基礎を固める-week-1-2",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "ステップ1: 基礎を固める (Week 1-2)",
+    "text": "ステップ1: 基礎を固める (Week 1-2)\n\n本アプリの 「Part 1: Rの基礎と統計」 を一通り動かす。\n自分の手持ちのExcelデータを読み込んで、簡単な集計を出してみる。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#ステップ2-可視化を楽しむ-week-3-4",
+    "href": "resources.html#ステップ2-可視化を楽しむ-week-3-4",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "ステップ2: 可視化を楽しむ (Week 3-4)",
+    "text": "ステップ2: 可視化を楽しむ (Week 3-4)\n\nggplot2 でグラフを描いてみる。\nきれいに描けたら、スライドに貼り付けてみる。モチベーションが上がります。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#ステップ3-自分の研究に応用する-month-2",
+    "href": "resources.html#ステップ3-自分の研究に応用する-month-2",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "ステップ3: 自分の研究に応用する (Month 2~)",
+    "text": "ステップ3: 自分の研究に応用する (Month 2~)\n\n実際に学会発表用の解析をRでやってみる。\n最初はExcelと並行して検算しながら進めると安心です。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#おすすめ書籍サイト",
+    "href": "resources.html#おすすめ書籍サイト",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "おすすめ書籍・サイト",
+    "text": "おすすめ書籍・サイト\n\nR for Data Science (R4DS): 世界的なバイブル。日本語版オンラインもあります。無料です。\nWonderful R: 臨床研究に特化した日本語の情報が豊富です。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  },
+  {
+    "objectID": "resources.html#継続のコツ",
+    "href": "resources.html#継続のコツ",
+    "title": "必須パッケージと学習ガイド (Resources)",
+    "section": "継続のコツ",
+    "text": "継続のコツ\n\n1日15分: 毎日少しでもコードに触れること。\nエラーは友達: エラーが出ても落ち込まず、「解決できたら経験値ゲット」と考えましょう。\nコミュニティ: 周囲にRを使う仲間を見つけましょう。",
+    "crumbs": [
+      "記述統計",
+      "Part 5: リソースとレポート",
+      "必須パッケージと学習ガイド (Resources)"
+    ]
+  }
+]

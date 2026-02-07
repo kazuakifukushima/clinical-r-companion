@@ -1,0 +1,16 @@
+---
+title: "Clinical R Companion (CRC)"
+---
+
+# ようこそ (Welcome)
+
+Clinical R Companionへようこそ。
+このサイトは、臨床医が医学論文に必要な統計解析をRで行うための最短ルートを提供する学習プラットフォームです。
+
+## 特徴
+
+-   **Zero Setup**: ブラウザ上でRが動くため、インストール不要です。
+-   **Clinical Oriented**: 医学論文の作成に特化しています。
+-   **Interactive**: コードを実際に動かしながら学べます。
+
+[学習を始める (Start Learning)](intro.qmd){.btn .btn-primary}

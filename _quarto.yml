@@ -1,0 +1,74 @@
+project:
+  type: website
+  output-dir: docs
+
+lang: ja
+
+website:
+  title: "Clinical R Companion"
+  navbar:
+    left:
+      - href: table1.qmd
+        text: 記述統計
+      - href: data_handling.qmd
+        text: データハンドリング
+      - href: hypothesis_testing.qmd
+        text: 仮説検定
+      - href: visualization.qmd
+        text: 可視化
+      - href: advanced_plots.qmd
+        text: 高度な可視化
+      - href: survival.qmd
+        text: 生存時間解析
+      - href: regression.qmd
+        text: 多変量解析
+      - href: psm.qmd
+        text: 傾向スコアマッチング
+      - href: gallery.qmd
+        text: ギャラリー
+  sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - section: "Part 1: Rの基礎と統計"
+        contents:
+          - intro.qmd
+          - data_loading.qmd
+          - data_handling.qmd
+
+          - table1.qmd
+          - hypothesis_testing.qmd
+      - section: "Part 2: 論文品質の可視化"
+        contents:
+          - visualization.qmd
+          - advanced_plots.qmd
+          - ggplot_customization.qmd
+
+      - section: "Part 3: 回帰分析と因果推論"
+        contents:
+          - linear_regression.qmd
+          - regression.qmd
+          - psm.qmd
+      - section: "Part 4: 専門的な解析"
+        contents:
+          - survival.qmd
+          - meta_analysis.qmd
+          - roc.qmd
+          - sample_size.qmd
+
+
+
+      - section: "Part 5: リソースとレポート"
+        contents:
+          - reporting.qmd
+          - resources.qmd
+          - info.qmd
+          - gallery.qmd
+
+
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true

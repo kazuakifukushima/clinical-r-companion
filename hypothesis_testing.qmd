@@ -1,0 +1,180 @@
+---
+title: "仮説検定 (Hypothesis Testing)"
+filters:
+  - webr
+---
+
+# 統計的仮説検定
+
+## 検定手法の選び方 (Which test?)
+
+データの種類によって適切な検定を選ぶ必要があります。
+迷ったときは以下のチャートを参考にしてください。
+
+```{mermaid}
+flowchart TD
+    A["スタート"] --> B{"アウトカムは？"}
+    B -- "連続値\n(例: 血圧、検査値)" --> C{"群の数は？"}
+    B -- "カテゴリ\n(例: 死亡、発症)" --> D{"群の数は？"}
+    
+    C -- "2群" --> E{"対応は？"}
+    C -- "3群以上" --> F{"対応は？"}
+    
+    E -- "対応なし" --> G{"正規分布？"}
+    E -- "対応あり" --> H{"正規分布？"}
+    
+    G -- "Yes" --> I["Student's t検定\n(Welch検定)"]
+    G -- "No" --> J["Mann-Whitney U検定"]
+    
+    H -- "Yes" --> K["Paired t検定"]
+    H -- "No" --> L["Wilcoxon符号付順位検定"]
+    
+    F -- "対応なし" --> M{"正規分布？"}
+    M -- "Yes" --> N["One-way ANOVA"]
+    M -- "No" --> O["Kruskal-Wallis検定"]
+    
+    D -- "2群" --> P{"期待度数は？"}
+    P -- "全て5以上" --> Q["カイ二乗検定"]
+    P -- "5未満あり" --> R["Fisher正確検定"]
+```
+
+
+## 連続変数の比較 (Continuous Variables)
+
+2群または3群以上の比較を行うための検定手法です。
+データの種類（連続変数・名義変数）と分布（正規分布・非正規分布）によって使い分けます。
+
+### 2群の比較
+
+#### Student's t-test (パラメトリック)
+正規分布に従うデータの平均値を比較します。
+
+```{webr-r}
+# trialデータの年齢(age)を治療群(trt)で比較
+t.test(age ~ trt, data = trial)
+```
+
+#### Mann-Whitney U test (ノンパラメトリック)
+正規分布に従わないデータの分布（中央値）を比較します。
+`wilcox.test` 関数を使います。
+
+```{webr-r}
+# マーカー値(marker)を治療群(trt)で比較
+wilcox.test(marker ~ trt, data = trial)
+```
+
+### 2群の比較（対応あり）
+
+同じ患者の治療前・治療後の比較など、データに対応がある場合に使います。
+
+#### Paired t-test (パラメトリック)
+正規分布に従う対応のあるデータを比較します。
+
+```{webr-r}
+# 仮想データ作成（治療前：pre, 治療後：post）
+before <- c(120, 130, 115, 125, 140)
+after <- c(115, 122, 110, 120, 135)
+
+# 対応ありのt検定
+t.test(before, after, paired = TRUE)
+```
+
+#### Wilcoxon signed-rank test (ノンパラメトリック)
+正規分布に従わない対応のあるデータを比較します。
+
+```{webr-r}
+# 対応ありのWilcoxon検定
+wilcox.test(before, after, paired = TRUE)
+```
+
+
+### 3群以上の比較
+
+#### One-way ANOVA (パラメトリック)
+3群以上の平均値を比較します。
+
+```{webr-r}
+# グレード(grade: I, II, III)ごとの年齢(age)の違いを見る
+oneway.test(age ~ grade, data = trial)
+```
+
+#### Kruskal-Wallis test (ノンパラメトリック)
+3群以上の分布を比較します。
+
+```{webr-r}
+# グレード(grade)ごとのマーカー値(marker)の違いを見る
+kruskal.test(marker ~ grade, data = trial)
+```
+
+## 名義変数の比較 (Categorical Variables)
+
+### カイ二乗検定 (Chi-square test)
+2つのカテゴリー変数の関連を検定します。
+
+```{webr-r}
+# 治療群(trt)と奏効(response)のクロス集計
+table(trial$trt, trial$response)
+
+# カイ二乗検定
+chisq.test(table(trial$trt, trial$response))
+```
+
+### Fisherの正確検定 (Fisher's Exact test)
+サンプルサイズが小さい（期待度数が5未満のセルがある）場合に使います。
+
+```{webr-r}
+# サンプルデータ作成（数が少ない場合）
+small_table <- matrix(c(2, 8, 5, 5), nrow = 2)
+colnames(small_table) <- c("Response+", "Response-")
+rownames(small_table) <- c("Drug A", "Drug B")
+small_table
+
+# Fisher検定
+fisher.test(small_table)
+```
+
+## 効果量の計算 (Effect Size)
+
+> [!IMPORTANT]
+> **p値だけでなく効果量と信頼区間を必ず報告しましょう。** 
+> 統計的な有意差（p < 0.05）と、臨床的な意味のある差（効果量）は別物です。
+
+STROBE声明でも推奨されており、「統計的に有意」かだけでなく「臨床的に意味のある差か」を判断するために重要です。
+
+`effectsize` パッケージを使って計算できます。
+
+```{webr-r}
+# webr::install("effectsize")
+library(effectsize)
+
+# Cohen's d（連続変数の2群差）
+# |d| < 0.2: 小, 0.2-0.8: 中, > 0.8: 大
+cohens_d(age ~ trt, data = trial)
+
+# Cramér's V（カテゴリ変数の関連の強さ）
+# 0.1: 小, 0.3: 中, 0.5: 大
+tab <- table(trial$trt, trial$response)
+cramers_v(tab)
+```
+
+## 多重比較の補正 (Multiple Comparisons)
+
+同じデータに対して何度も検定を行うと、「偶然有意になる確率」が増えてしまいます（多重性の問題）。
+p値を補正することでこれを防ぎます。
+
+検定結果のp値をまとめて補正する `p.adjust` 関数を使います。
+
+```{webr-r}
+# 複数の検定で得られた生のp値（例）
+p_vals <- c(0.003, 0.012, 0.041, 0.067, 0.15)
+
+# 補正後のp値を計算
+data.frame(
+  raw_p       = p_vals,
+  bonferroni  = p.adjust(p_vals, method = "bonferroni"),  # 最も厳しい（保守的）
+  holm        = p.adjust(p_vals, method = "holm"),         # Bonferroniより検定力が高い（推奨）
+  BH_FDR      = p.adjust(p_vals, method = "BH")           # 発見率を制御（探索的研究向け）
+)
+```
+
+論文では、「Bonferroni法を用いて多重性の調整を行った」のように記載します。

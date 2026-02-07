@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>r統計解析・データ処理・可視化ガイド_gpt_dr – Clinical R Companion</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b337f537912f5ab074b938eebad4c5d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Clinical R Companion</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./table1.html" aria-current="page"> 
+<span class="menu-text">記述統計</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./data_handling.html"> 
+<span class="menu-text">データハンドリング</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./hypothesis_testing.html"> 
+<span class="menu-text">仮説検定</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./visualization.html"> 
+<span class="menu-text">可視化</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./advanced_plots.html"> 
+<span class="menu-text">高度な可視化</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./survival.html"> 
+<span class="menu-text">生存時間解析</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./regression.html"> 
+<span class="menu-text">多変量解析</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./psm.html"> 
+<span class="menu-text">傾向スコアマッチング</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./gallery.html"> 
+<span class="menu-text">ギャラリー</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 1: Rの基礎と統計</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">はじめに (Introduction)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_loading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">データの読み込み (Data Loading)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_handling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">データハンドリング (Data Handling)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./table1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">記述統計 (Descriptive Statistics)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hypothesis_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">仮説検定 (Hypothesis Testing)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 2: 論文品質の可視化</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">可視化 (Visualization)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./advanced_plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">高度な可視化 (Advanced Plots)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ggplot_customization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">グラフのカスタマイズ (ggplot2 Customization)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 3: 回帰分析と因果推論</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linear_regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">線形回帰 (Linear Regression)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">多変量解析 (Multivariable Analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./psm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">傾向スコアと因果推論 (Causal Inference)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 4: 専門的な解析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./survival.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">生存時間解析 (Survival Analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./meta_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">メタアナリシス (Meta-analysis)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./roc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">診断検査の精度評価 (ROC/AUC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sample_size.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">サンプルサイズ計算 (Sample Size)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 5: リソースとレポート</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reporting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">レポート作成と再現性 (Reporting)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">必須パッケージと学習ガイド (Resources)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">お役立ち情報 (Information)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ギャラリー (Gallery)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#臨床研究におけるr統計解析データ処理可視化ガイド" id="toc-臨床研究におけるr統計解析データ処理可視化ガイド" class="nav-link active" data-scroll-target="#臨床研究におけるr統計解析データ処理可視化ガイド"><strong>臨床研究におけるR統計解析・データ処理・可視化ガイド</strong></a>
+  <ul class="collapse">
+  <li><a href="#医学研究で頻用される統計手法と対応するr関数パッケージ" id="toc-医学研究で頻用される統計手法と対応するr関数パッケージ" class="nav-link" data-scroll-target="#医学研究で頻用される統計手法と対応するr関数パッケージ"><strong>1. 医学研究で頻用される統計手法と対応するR関数/パッケージ</strong></a></li>
+  <li><a href="#傾向スコアマッチングの理論とrでの実装例" id="toc-傾向スコアマッチングの理論とrでの実装例" class="nav-link" data-scroll-target="#傾向スコアマッチングの理論とrでの実装例"><strong>2. 傾向スコアマッチングの理論とRでの実装例</strong></a>
+  <ul class="collapse">
+  <li><a href="#rによるpsマッチング実装-matchitパッケージ" id="toc-rによるpsマッチング実装-matchitパッケージ" class="nav-link" data-scroll-target="#rによるpsマッチング実装-matchitパッケージ"><strong>◇ RによるPSマッチング実装: </strong>{MatchIt}<strong>パッケージ</strong></a></li>
+  </ul></li>
+  <li><a href="#データハンドリングデータクリーニング欠測値処理変数変換" id="toc-データハンドリングデータクリーニング欠測値処理変数変換" class="nav-link" data-scroll-target="#データハンドリングデータクリーニング欠測値処理変数変換"><strong>3. データハンドリング：データクリーニング・欠測値処理・変数変換</strong></a></li>
+  <li><a href="#ggplot2によるグラフ作成の基本と臨床研究向けの図の作成" id="toc-ggplot2によるグラフ作成の基本と臨床研究向けの図の作成" class="nav-link" data-scroll-target="#ggplot2によるグラフ作成の基本と臨床研究向けの図の作成"><strong>4. ggplot2によるグラフ作成の基本と臨床研究向けの図の作成</strong></a></li>
+  <li><a href="#推奨教材学習サイトと実践的コード例リソース" id="toc-推奨教材学習サイトと実践的コード例リソース" class="nav-link" data-scroll-target="#推奨教材学習サイトと実践的コード例リソース"><strong>5. 推奨教材・学習サイトと実践的コード例リソース</strong></a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="臨床研究におけるr統計解析データ処理可視化ガイド" class="level1">
+<h1><strong>臨床研究におけるR統計解析・データ処理・可視化ガイド</strong></h1>
+<p>臨床研究（観察研究から介入研究・RCTまで）で頻用される統計解析手法と、そのRによる実装方法を整理します。各項目で代表的なRパッケージや関数、実践的なコード例を示し、必要に応じて参考教材やチュートリアルへのリンクも提示します。</p>
+<section id="医学研究で頻用される統計手法と対応するr関数パッケージ" class="level2">
+<h2 class="anchored" data-anchor-id="医学研究で頻用される統計手法と対応するr関数パッケージ"><strong>1. 医学研究で頻用される統計手法と対応するR関数/パッケージ</strong></h2>
+<p>臨床研究でよく使われる主要な統計解析手法と、それぞれに対応するRの関数・パッケージを以下にまとめます。基本的な解析はRの標準関数や <strong>{stats}</strong> パッケージで実行できますが、特殊な解析や高度な手法には専用パッケージの利用が便利です 。</p>
+<ul>
+<li><strong>t検定 (t-test)</strong>: 2群の平均値の差の検定。Rではt.test()関数（<strong>{stats}</strong>）で実行できます。例えば<strong>Welchのt検定</strong>（等分散でない場合のデフォルト）を行うには以下のようにします 。等分散を仮定する場合は引数var.equal=TRUEを指定します 。コード例:</li>
+</ul>
+<pre><code># 2群（drug_A2_c群で群分け）の平均在院日数を比較するt検定
+t.test(length_of_stay ~ drug_A2_c, data = df)
+# 等分散を仮定する場合
+t.test(length_of_stay ~ drug_A2_c, var.equal = TRUE, data = df)</code></pre>
+<ul>
+<li><p>※t.test()はデフォルトでWelchの2標本t検定を行います 。対応のあるt検定の場合は引数paired=TRUEを指定します 。出力にはt値、p値、平均差の95%信頼区間、各群の平均値などが表示されます 。</p></li>
+<li><p><strong>分散分析 (ANOVA)</strong>: 3群以上の平均値の比較。1要因の分散分析はaov()関数またはlm()とanova()で実行できます。例:</p></li>
+</ul>
+<pre><code># 3群での収縮期血圧の差の検定 (群変数 group が3水準)
+result &lt;- aov(SBP ~ group, data = df)
+summary(result)    # 分散分析表の出力</code></pre>
+<ul>
+<li><p><strong>多重比較</strong>が必要な場合はTukeyのHSD検定をTukeyHSD(result)で実行できます。2要因以上の分散分析や繰り返し測定の分散分析には<strong>{stats}</strong>のaov()の他、線形混合モデル（後述）で対応する方法もあります。</p></li>
+<li><p><strong>カイ二乗検定・Fisherの検定</strong>: <strong>カテゴリカルデータの割合比較</strong>に使用。例えば2群の割合比較にはchisq.test()（カイ二乗検定）を使います。サンプル数が少なく期待度数5未満のセルがある場合はfisher.test()（Fisherの正確検定）を用います 。例:</p></li>
+</ul>
+<pre><code># カイ二乗検定：死亡率(death)と介入(drug)の独立性検定
+chisq.test(df$death, df$drug)
+# Fisher検定：上と同じクロス集計に対し
+fisher.test(df$death, df$drug)</code></pre>
+<ul>
+<li><p>出力されるp値により、有意水準で帰無仮説（独立性）を棄却できるか判断します。なお、クロス集計表を事前にtable()関数で作成し、その結果をchisq.test()に渡す方法でも実行できます。</p></li>
+<li><p><strong>Wilcoxon検定 (マンホイットニーU検定)</strong>: 非正規分布データの場合のノンパラメトリック検定。2独立群の中央値比較にはwilcox.test()を使用できます（t.test()のノンパラ版） 。対応のある場合はpaired=TRUEを指定します。3群以上の非ノンパラ検定にはKruskal-Wallis検定（kruskal.test()）を用い、事後比較にDunn検定（<strong>{FSA}</strong>パッケージのdunnTest()など）を組み合わせます。</p></li>
+<li><p><strong>線形回帰 (Linear regression)</strong>: 連続値アウトカムと説明変数の関係モデル化。Rではlm()関数（<strong>{stats}</strong>）で実行します。例:</p></li>
+</ul>
+<pre><code># 収縮期血圧(SBP)を年齢と性別で説明する線形回帰
+model_lm &lt;- lm(SBP ~ age + sex, data = df)
+summary(model_lm)</code></pre>
+<ul>
+<li><p>回帰係数の推定値とp値、決定係数などが出力されます。多重共線性のチェックや標準化残差の確認などモデル診断には<strong>{performance}</strong>パッケージが便利です 。</p></li>
+<li><p><strong>ロジスティック回帰 (Logistic regression)</strong>: 二値アウトカム（例:有無、生死）と複数因子との関係を解析する多変量解析手法です。Rでは一般化線形モデルglm()関数を<strong>ロジスティックリンク (family=binomial)</strong>で使用します。例:</p></li>
+</ul>
+<pre><code># 二項ロジスティック回帰：アウトカム death を年齢と治療群で予測
+model_glm &lt;- glm(death ~ age + treatment, data = df, family = binomial)
+summary(model_glm)</code></pre>
+<ul>
+<li><p>出力の係数のエクスポネント（exp(coef)）を取るとオッズ比(OR)になります。例えばexp(coef(model_glm))で各説明変数のORを算出可能です（95%CIはconfint()で計算）。ロジスティック回帰の結果は<strong>オッズ比と信頼区間</strong>で報告されるため、<strong>{broom}パッケージで結果をtidyデータにしてからexp(estimate)を計算すると一覧表を作りやすくなります</strong> <strong>。また、後述のようにフォレストプロット</strong>で可視化することもあります 。</p></li>
+<li><p><strong>生存時間解析 (Survival analysis)</strong>: <strong>Kaplan–Meier法</strong>による生存曲線作成と<strong>ログランク検定</strong>、および<strong>Cox比例ハザードモデル</strong>が代表的です。</p>
+<ul>
+<li><p><em>Kaplan–Meier曲線とログランク検定</em>: Rの<strong>{survival}</strong>パッケージを用い、生存オブジェクト****Surv(生存時間, イベント)****を作成して****survfit()****関数で生存曲線を推定します。例えば****fit &lt;- survfit(Surv(time, status) ~ group, data=df)****とし、****plot(fit)****または後述の<strong>{survminer}</strong>パッケージで曲線を描画できます。ログランク検定はsurvdiff()関数で実施し、対立仮説「群間で生存曲線に差がある」の検定を行います。</p></li>
+<li><p><em>Cox比例ハザードモデル</em>: 共変量を調整した<strong>ハザード比(HR)を推定する多変量解析です。Rではcoxph()関数（{survival}</strong>）で実行します 。例:</p></li>
+</ul></li>
+</ul>
+<pre><code>library(survival)
+cox_model &lt;- coxph(Surv(time, status) ~ age + treatment, data = df)
+summary(cox_model)</code></pre>
+<ul>
+<li><ul>
+<li>出力される回帰係数のエクスポネントがハザード比(HR)です。例えばexp(coef(cox_model))でHRを算出します。モデルの比例ハザード性の仮定チェックにはスケーリング残差を用いたcox.zph()検定などがあります。生存曲線やCox回帰の結果まとめには<strong>{survminer}</strong>や<strong>{ggsurvfit}</strong>（後述）を組み合わせると便利です 。</li>
+</ul></li>
+<li><strong>その他の多変量解析手法</strong>: 上記以外にも、臨床研究で状況に応じ用いられる解析があります。例えば、<strong>混合効果モデル</strong>（階層構造データや縦断データの解析に使用）には<strong>{lme4}</strong>パッケージの****lmer()****/****glmer()****関数が用いられます** <strong>。GEE(一般化推定方程式)による解析には{geepack}パッケージが利用できます</strong> <strong>。これらは繰り返し測定や</strong>クラスター試験<strong>の解析で用いる高度な手法ですが、近年の臨床研究では頻繁に活用されています。また、メタアナリシスには</strong>{meta}<strong>パッケージや</strong>{metafor}<strong>パッケージ、必要サンプルサイズ計算には</strong>{pwr}**パッケージなどが利用可能です。日本の臨床研究向けRフロントエンドであるEZRでもメタ解析や傾向スコア解析、サンプルサイズ計算などの機能が統合されています 。</li>
+</ul>
+<p><strong>参考:</strong> 初学者には、医療統計の初心者向け解説として自治医科大学が公開している<strong>EZR (Easy R)マニュアル</strong>や、統計ソフトEZRを使った書籍が参考になります 。また、東京大学医療情報学分野のノート記事ではt.test()関数の使い方が解説されており、Rによる基本的な検定の実行例として参考になります 。臨床データ解析の包括的な学習には、長崎大学の佐藤俊太朗氏による記事で紹介された各種Rパッケージ群 や、名古屋大学の統計スクリプト集なども有用です。</p>
+</section>
+<section id="傾向スコアマッチングの理論とrでの実装例" class="level2">
+<h2 class="anchored" data-anchor-id="傾向スコアマッチングの理論とrでの実装例"><strong>2. 傾向スコアマッチングの理論とRでの実装例</strong></h2>
+<p><strong>傾向スコアマッチング (Propensity Score Matching; PSM)</strong> は観察研究において交絡調整による因果効果推定を行う代表的手法です 。ランダム化比較試験 (RCT) のように<strong>背景因子が均衡した比較</strong>を実現するため、処置群と対照群で<strong>傾向スコア</strong>（介入を受ける確率）<strong>が近い症例同士をペアにする</strong>ことで疑似的なRCT集団を構築します 。これにより観察データのバイアスを調整し、より妥当な因果効果推定を可能にします 。現在では医学分野をはじめ、経済学やマーケティング分野でも必須の手法として広く利用されています 。</p>
+<ul>
+<li><p><strong>傾向スコア (PS)</strong>: 年齢や性別、重症度などの共変量<span class="math inline">\(X\)</span>に基づき、「その個体が処置群に割り当てられる確率」<span class="math inline">\(e(X)\)</span>として定義されます 。傾向スコアには「<strong>同じ値のPSを持つ対象同士では処置割付とアウトカムが独立</strong>」となる性質があり、PSが等しい集団内では処置はランダム割付とみなせます 。実務上は、PSの推定には処置を目的変数、共変量を説明変数とした<strong>ロジスティック回帰</strong>が用いられることが多いです 。</p></li>
+<li><p><strong>主要なPS調整法</strong>: 傾向スコアを用いた調整には複数のアプローチがあります 。代表的なのは以下の2つです:</p>
+<p><strong>(a) 傾向スコア・マッチング (PSM)</strong> – PSが近い処置群と対照群の個体をマッチさせる 。マッチングによって交絡因子の分布を整えた新しいデータセットを作成し、その中で介入効果を比較します。</p>
+<p><strong>(b) 逆確率重み付け (IPW)</strong> – 推定した傾向スコアの逆数を重みとして各症例に付与し、重み付きデータで全体の共変量バランスをとる 。これにより仮想的に共変量を均質化した集団全体で効果推定を行います（重み付きコックス回帰など）。</p>
+<p>※他にも「傾向スコアによる層別化」「傾向スコアを共変量に含めた回帰調整」などがあります 。</p></li>
+</ul>
+<p>以下では、最もよく用いられる<strong>1対1の最近傍マッチング</strong>によるPSMの実装例を示します。</p>
+<section id="rによるpsマッチング実装-matchitパッケージ" class="level3">
+<h3 class="anchored" data-anchor-id="rによるpsマッチング実装-matchitパッケージ"><strong>◇ RによるPSマッチング実装: </strong>{MatchIt}<strong>パッケージ</strong></h3>
+<p>Rでは<strong>{MatchIt}</strong>パッケージを使うと、傾向スコアの推定（ロジスティック回帰）からマッチングまでを一括で行うことができます** <strong>。さらに、マッチング後のバランス確認には</strong>{cobalt}**パッケージが有用です（標準化平均差の算出・Loveプロット作成） 。以下に基本的な手順を示します。</p>
+<pre><code># パッケージ読み込み
+library(MatchIt)  # マッチング実施用
+library(cobalt)   # バランス評価用（Love Plotなど）
+
+# 1. 傾向スコアのモデル設定とマッチング実行
+m.out &lt;- matchit(treatment ~ age + sex + severity + ...,
+                data = df,
+                method = "nearest",   # 最近傍マッチング
+                distance = "glm",    # ロジスティック回帰でPS推定
+                caliper = 0.2,       # キャリパー=0.2（標準偏差の0.2倍）
+                ratio = 1)           # 1対1でマッチ</code></pre>
+<p>上記のコードでは、処置変数treatmentを目的変数、年齢・性別・重症度などの共変量を説明変数としたロジスティック回帰により各個体の傾向スコアが算出されます 。method=“nearest”は最近傍法によるマッチングを指定しており、PSが最も近い対照群を各処置群に対応付けます （キャリパー0.2を超えてPSが離れたペアはマッチしない設定） 。以上により、「PSが近似する処置群・対照群ペア」が作られました 。</p>
+<pre><code># 2. マッチング後データの抽出
+matched_df &lt;- match.data(m.out)    # マッチングされたデータセット
+
+# 3. バランスの評価：マッチング前後の標準化差分を表示
+summary(m.out)       # 数値でSMD等を確認
+love.plot(m.out, binary = "std", thresholds = 0.1)  # Loveプロット描画</code></pre>
+<p>summary(m.out)の出力にはマッチング前後の各共変量の平均値 (Means) や標準化平均差 (Std. Mean Diff.) が表示されます 。理想的にはマッチング後の標準化差分が0に近づき、例えば絶対値0.1未満に収まることが目安となります 。cobalt::love.plot()関数を用いれば、<strong>マッチング前 (Unadjusted)</strong>と<strong>マッチング後 (Adjusted)</strong>の標準化差分(SMD)をプロットできます。点線の閾値0.1の内側に全変数のプロット点が収まっていれば、バランスが改善し交絡バイアスが十分軽減されたことを示します 。Loveプロットは論文中でも頻繁に用いられる視覚化法です 。</p>
+<pre><code># 4. 効果の推定：マッチ後データで平均アウトカムを比較
+matched_df &lt;- match.data(m.out)
+t.test(outcome ~ treatment, data = matched_df)
+# （あるいは glm() や coxph() で処置群の効果を回帰モデルで推定）</code></pre>
+<p>マッチング後のデータmatched_dfに対して改めて処置群と対照群のアウトカムの差を検定・推定します 。例えばアウトカムが連続値であれば上記のようにt検定で平均差を検定できますし、二値アウトカムであればロジスティック回帰でオッズ比を算出することもできます 。Hira Laboの例では、妊娠中の喫煙有無を処置としたPSM後に出生体重の差をt検定で検証し、非喫煙群平均3145gに対し喫煙群2779gと平均約366gの減少が統計的に有意であることが示されました 。このように、傾向スコアマッチングによって背景因子を調整した上でも介入の有意な効果が確認できます。</p>
+<blockquote class="blockquote">
+<p>ℹ️ <strong>参考</strong>: 傾向スコアマッチングの概念や実装手順について詳しく学ぶには、平田朋子氏による解説記事 &nbsp;や、ねこすたっと氏のブログ記事 &nbsp;が参考になります。特にHira Laboの記事では、マッチング方法の比較（最近傍法、フルマッチング、最適マッチング）やLoveプロットによるバランス確認、マッチ後の効果推定まで詳述されています &nbsp;。また、自治医大のEZRマニュアル第3版にも<strong>傾向スコア解析やIPTW</strong>の項目が含まれており、GUI上で同等の解析を行う方法が紹介されています 。傾向スコア解析は万能ではなく未測定交絡は残る可能性がありますが、適切に用いることで観察データから高いエビデンスを引き出せる強力なツールです 。ぜひ実データ解析に活用してみてください 。</p>
+</blockquote>
+</section>
+</section>
+<section id="データハンドリングデータクリーニング欠測値処理変数変換" class="level2">
+<h2 class="anchored" data-anchor-id="データハンドリングデータクリーニング欠測値処理変数変換"><strong>3. データハンドリング：データクリーニング・欠測値処理・変数変換</strong></h2>
+<p>観察研究や介入研究では、生データから解析に適した形へ整える<strong>データハンドリング</strong>が極めて重要です。ここでは<strong>データクリーニング</strong>（前処理）、<strong>欠測値処理</strong>、<strong>変数変換</strong>について、Rでの代表的な方法を紹介します。これらの操作には近年<strong>tidyverse</strong>パッケージ群（特に<strong>{dplyr}</strong>, <strong>{tidyr}</strong>）が広く使われます 。</p>
+<ul>
+<li><p><strong>データクリーニング（前処理）</strong>:</p>
+<p>データ解析前に<strong>異常値や入力ミスのチェック</strong>・<strong>除外</strong>、フォーマット統一、必要なサブセット抽出などを行います。Rではdplyrパッケージの関数をパイプ (%&gt;%) でつなぐ手法が直感的です。例えば:</p></li>
+</ul>
+<pre><code>library(dplyr)
+df_clean &lt;- df_raw %&gt;%
+  filter(!is.na(id)) %&gt;%                # ID欠損行を除外
+  mutate(sex = factor(sex, levels=0:1, labels=c("M","F")),  # 性別を因子型に
+         age = ifelse(age &lt; 0, NA, age)) %&gt;%                # 年齢の異常値をNAに
+  distinct()                              # 重複行の削除</code></pre>
+<ul>
+<li><p>上記は一例ですが、filter()で条件に合わないレコードを除去し、mutate()で新たな変数作成や型変換、distinct()で重複データの削除をしています。<strong>カテゴリ変数を因子型に変換</strong>することでモデルに投入可能な形式に整えることも重要です 。例えば上の例では数値0/1で表されていた性別をfactorにし、ラベルを付与しています。また、アウトライアやあり得ない値（例: 年齢が負など）はNAに置換する処理も行っています。</p>
+<p>Rにはこの他にも<strong>列名の一括変更</strong>（rename()や<strong>{janitor}</strong>パッケージの****clean_names()****）、データ型の変換（****as.Date()****で文字列を日付型にするなど）、データ結合（****left_join()****で別データの情報を付加）など多彩な前処理機能があります。例えば日付データの処理には<strong>{lubridate}</strong>、文字列処理には<strong>{stringr}</strong>、日本の住所や和暦の処理には<strong>{zipangu}</strong>など、目的別のパッケージも利用できます 。</p></li>
+<li><p><strong>欠測値の処理</strong>:</p>
+<p>欠測データへの対処は分析結果を左右します。基本的な方法は<strong>リストワイズ除外</strong>（欠測を持つケースを除く）ですが、情報損失を防ぐため<strong>多重代入法 (multiple imputation)</strong> が推奨される場合もあります。Rでは欠測の探索にis.na()やsummary()で欠測数を把握したり、<strong>{visdat}</strong>パッケージのvis_miss()で欠測パターンを可視化できます 。簡単な単一代入ならtidyr::replace_na()で特定値を補完することも可能です （例: 欠測を一律に「Unknown」に置換するなど）。</p>
+<p><strong>多重代入</strong>には代表的に<strong>{mice}</strong>パッケージや<strong>{Amelia}</strong>パッケージが用いられます 。mice()関数を使うと複数の欠測補完データセットを生成し、各々で解析を行った結果を統合できます。例えば:</p></li>
+</ul>
+<pre><code>library(mice)
+imp &lt;- mice(df, m=5, maxit=50, seed=123)   # 5つの代入データを生成
+fit &lt;- with(imp, lm(Y ~ X1 + X2))         # それぞれで回帰モデルを適合
+pooled &lt;- pool(fit)                       # 統合結果（プール）を取得
+summary(pooled)</code></pre>
+<ul>
+<li><p>これにより欠測の不確実性を考慮した推定が可能です。<strong>注意</strong>: 多重代入法を用いる場合、欠測の発生メカニズム（MCAR, MAR, MNAR）の検討や、解析結果の解釈に注意が必要です。また、<strong>感度分析</strong>として欠測を除外した場合との結果比較も推奨されます。簡易的な方法として「欠測かどうか」のダミー変数を作成してモデルに入れる手法もありますが、原則として欠測自体は統計的に適切に処理することが重要です。</p></li>
+<li><p><strong>変数変換・派生変数の作成</strong>:</p>
+<p>データ解析を進める上で、新たな指標の計算やスケール変換も頻出します。Rではmutate()内での演算や条件分岐で容易に実装できます。例えば<strong>対数変換</strong>で右に歪んだ連続変数を正規化したり、<strong>カテゴリ変換</strong>で連続変数を離散化する処理などです。例:</p></li>
+</ul>
+<pre><code>df &lt;- df %&gt;%
+  mutate(BMI = weight / (height/100)^2,           # BMI算出
+         CRP_log = log(CRP + 1),                  # CRP値の対数変換(0回避のため+1)
+         age_grp = cut(age, breaks=c(0, 64, 74, Inf),
+                      labels=c("64-以下","65-74","75-以上")))  # 年齢カテゴリ化</code></pre>
+<ul>
+<li>上記では身長・体重からBMIを計算、新たな列として追加しています。またCRPのような連続値は対数変換し、新たな変数を作っています。cut()関数で年齢をカテゴリに分け、高齢者区分のカテゴリー変数age_grpを作成しています。<strong>標準化</strong>（平均0標準偏差1へのスケーリング）はscale()関数で可能ですし、0/1データの<strong>因子化</strong>や因子レベルのリラベルにはfactor()/relevel()が使えます。これらの変換により、解析モデルに適した形で変数を扱うことができます。</li>
+</ul>
+<blockquote class="blockquote">
+<p>ℹ️ <strong>参考資料:</strong> データクリーニング全般については、オープンアクセスの「疫学のためのRハンドブック」日本語版の<strong>データクリーニング章</strong>が具体例豊富で参考になります &nbsp;。欠測値処理については同ハンドブックの「欠損データの処理」章に詳細な解説があります 。また、Rによるデータ前処理の実践解説記事（Qiita「Rによるデータクリーニング実践」など）も実例が載っており勉強になります。医学系のデータについては、Nothing without Poisonブログの連載（医療ビッグデータ解析の初心者向けシリーズ）で<strong>変数の作成</strong> や<strong>データ記述</strong>、<strong>検定の実行</strong> が順を追って解説されており、実践的な入門教材として有用です。</p>
+</blockquote>
+</section>
+<section id="ggplot2によるグラフ作成の基本と臨床研究向けの図の作成" class="level2">
+<h2 class="anchored" data-anchor-id="ggplot2によるグラフ作成の基本と臨床研究向けの図の作成"><strong>4. ggplot2によるグラフ作成の基本と臨床研究向けの図の作成</strong></h2>
+<p><strong>ggplot2</strong>はRにおける強力な可視化パッケージで、<strong>Grammar of Graphics</strong>の理念に基づき柔軟かつ美しいグラフを描けます 。臨床研究でもデータ分布の把握や結果の可視化にグラフ作成は欠かせません。ここでは<strong>ggplot2の基本</strong>と、臨床研究でよく用いられる図表の作成ポイントを解説します。</p>
+<ul>
+<li><p><strong>ggplot2の基本構造</strong>:</p>
+<p>ggplot(data, aes(x, y)) + geom_xxx() + …という構文で、データフレームdataと美的要素マッピングaes()を指定し、geom_関数で描画レイヤを追加していきます。例えば散布図ならgeom_point(), 箱ひげ図ならgeom_boxplot(), 折れ線ならgeom_line()といった具合です。さらにlabs()でタイトルや軸ラベル、theme()で体裁を整えることができます。<strong>基本例</strong>:</p></li>
+</ul>
+<pre><code>library(ggplot2)
+ggplot(df, aes(x = age, y = SBP)) +
+  geom_point(color="blue") +
+  geom_smooth(method="lm", se=FALSE) +
+  labs(title="年齢と収縮期血圧の相関",
+       x="年齢", y="収縮期血圧") +
+  theme_minimal()</code></pre>
+<ul>
+<li><p>上記は年齢と収縮期血圧の散布図に回帰直線を重ねた例です。geom_smooth(method=“lm”)で線形回帰の当てはめ線を追加し、se=FALSEで信頼帯をオフにしています。theme_minimal()は白背景で余計な枠線を除いたシンプルなテーマを適用しています。</p></li>
+<li><p><strong>箱ひげ図 (Boxplot)</strong>:</p>
+<p>箱ひげ図は連続値の分布比較に適します。例えば2群間あるいは複数群間での分布差を示すのに用います。ggplot2ではgeom_boxplot()で描画できます。例:</p></li>
+</ul>
+<pre><code>ggplot(df, aes(x = treatment, y = BMI)) +
+  geom_boxplot(fill="skyblue") +
+  labs(title="介入群別BMIの分布", x="介入群", y="BMI") +
+  theme_classic()</code></pre>
+<ul>
+<li><p>水平線は中央値、箱はIQR（四分位範囲）、ひげは±1.5IQRまで、外れ値は点で表示されます。fill引数で箱の塗り色を指定しています。群ごとのサンプル数が少ない場合は、箱ひげ図に加えてgeom_jitter()で各データ点を重ね描画すると分布のばらつきを直感的に示せます。</p></li>
+<li><p><strong>散布図・回帰直線 (Scatter plot with regression)</strong>:</p>
+<p>連続変数同士の関係を見る基本図です。上記基本例のようにgeom_point()で散布図を描き、相関傾向を見るためにgeom_smooth(method=“lm”)で回帰直線を併せて描くことができます。相関係数自体を表示したい場合、cor.test()で算出した結果をannotate()でグラフ上に書き込む方法もあります。複数群で色分けする場合、aes(color=group)のように美的マッピングにグループを指定すれば、群別の散布図・回帰線を色違いで描くことも可能です。</p></li>
+<li><p><strong>生存曲線 (Kaplan–Meier曲線)</strong>:</p>
+<p>生存解析では<strong>Kaplan–Meier曲線</strong>をプロットし、群間比較を可視化します。base Rでもplot(survfit(…))で描けますが、<strong>{survminer}</strong>パッケージのggsurvplot()関数が便利です 。例:</p></li>
+</ul>
+<pre><code>library(survival); library(survminer)
+fit &lt;- survfit(Surv(time, status) ~ group, data = surv_df)
+ggsurvplot(fit, data = surv_df, conf.int = TRUE, pval = TRUE,
+           risk.table = TRUE, risk.table.height=0.2)</code></pre>
+<ul>
+<li><p>これで群別の生存曲線に加え、p値（ログランク検定）や信頼区間、リスクテーブル（生存者数表）も含めて出力できます。<strong>{ggsurvfit}</strong>パッケージを使えばggplot2の文法で生存曲線を作図可能です 。臨床論文では介入群と対照群の生存曲線を並べ、ログランク検定のp値と主要な生存指標（中央値生存期間など）を併記するのが一般的です。ggsurvplotではpval = TRUEやsurv.median.line = “hv”オプションでそれらを自動表示できます 。生存曲線のプロットは見やすさのために色覚に配慮したパレット（例えばpalette = “Dark2”など）を指定したり、凡例ラベルを論文フォーマットに合わせるカスタマイズも行います。</p></li>
+<li><p><strong>オッズ比・ハザード比の可視化 (フォレストプロット)</strong>:</p>
+<p>ロジスティック回帰やCox回帰の結果、多数の変数の効果量(ORやHR)を図示するには<strong>フォレストプロット</strong>が用いられます。Rでは<strong>{forestplot}</strong>パッケージが便利で、回帰分析結果（またはメタ解析結果）の点推定と95%CIを一覧の図として表示できます 。例えば、前処理としてbroom::tidy()で回帰結果からORとCIを計算したデータフレームを作成し、そこからforestplot()関数に渡すと美しいフォレストプロットが得られます 。シンプルな例:</p></li>
+</ul>
+<pre><code>library(forestplot)
+table &lt;- data.frame(
+  Variable = c("治療群 (新薬 vs 従来)", "年齢 (10歳刻み)", "男性 (vs 女性)"),
+  OR = c(1.45, 1.10, 0.85),
+  LL = c(1.05, 0.95, 0.70),  # 下限95%CI
+  UL = c(2.00, 1.27, 1.03)   # 上限95%CI
+)
+forestplot(labeltext = table$Variable,
+           mean  = table$OR, 
+           lower = table$LL, upper = table$UL,
+           xlog = TRUE,  # ORは対数尺度でプロット
+           clip = c(0.5, 2.5), xticks = c(0.5,1,2.5),
+           zero = 1, boxsize = 0.3,
+           xlab = "オッズ比 (95%信頼区間)")</code></pre>
+<ul>
+<li>これにより、各変数のOR点推定（四角マーカー）と95%CI（横線）、基準線(OR=1)が描画された図が得られます。<strong>{ggplot2}</strong>でも****geom_pointrange()****等を使ってフォレストプロット風の図は作成可能ですが、<strong>{forestplot}</strong>はレイアウト調整などを簡単に行える専用パッケージとして有用です 。臨床研究では、このような図を用いて多変量解析での各要因の効果量を直観的に示すことが一般的です。</li>
+</ul>
+<p><strong>参考:</strong> ggplot2の基本はRStudio社のCheat Sheetや公式ドキュメントがわかりやすいですが、日本語では長尾隆行氏の『Rグラフィックスクックブック』や、データ可視化の解説サイトが参考になります。医療系の具体例として、岩手医大の小山内先生の<strong>医用統計図表ギャラリー</strong>や、BioStats関連のブログで紹介されるコードを読むのも勉強になります。また、先述の佐藤俊太朗氏の記事では<strong>{ggsurvfit}</strong>や<strong>{patchwork}</strong>パッケージ（複数図の結合）、<strong>{scales}</strong>パッケージ（軸目盛の調整）など、論文図作成に役立つツールも紹介されています 。日本語環境で詳しい解説としては、東邦大学医療統計学のTogoTV動画や永田先生の「Rによるやさしいグラフ作成」資料なども参照すると良いでしょう。</p>
+</section>
+<section id="推奨教材学習サイトと実践的コード例リソース" class="level2">
+<h2 class="anchored" data-anchor-id="推奨教材学習サイトと実践的コード例リソース"><strong>5. 推奨教材・学習サイトと実践的コード例リソース</strong></h2>
+<p>最後に、臨床医がRを使った統計解析を独習・実践するのに役立つ教材やウェブサイトをまとめます。特に<strong>日本語で提供されているもの</strong>を中心に選びました。</p>
+<ul>
+<li><p><strong>自治医科大学 EZRマニュアル</strong>（上記で紹介） – RコマンダーベースのEZRの使い方を解説。臨床研究で必要な統計手法が網羅されており、GUI操作ですが背後のRコードも学べます。</p></li>
+<li><p><strong>「疫学のためのRハンドブック」日本語版</strong> – オープンアクセスの包括的R教材。データ処理から解析、可視化まで実例付きで解説されており、医学・疫学研究者に最適です。</p></li>
+<li><p><strong>Nothing without Poisonブログ連載</strong>（初心者のためのR医療データ解析） – 医療ビッグデータ解析の基礎をRで学ぶ初心者向け連載記事。データ読み込みから変数作成、検定実施、結果の解釈まで具体的なコード付きで書かれており、実践的な手順を追体験できます。</p></li>
+<li><p><strong>Hira LaboサイトのR解析記事</strong> – データサイエンスの観点からRとPythonでの解析を解説するサイト。特に「Rで傾向スコア・マッチング」記事 はPSMの理論とコードが詳細に説明されています。他にもロジスティック回帰やステップワイズ法、ROC曲線の解説記事もあり、臨床データ解析の応用力を高められます。</p></li>
+<li><p><strong>佐藤俊太朗氏 (Zennブログ)</strong> の記事 – 生物統計コンサルタントによるRパッケージの紹介記事やTipsが充実しています。「医学統計でよく使うRパッケージ」記事ではデータ処理・解析・結果まとめ・可視化に使える主要パッケージが幅広く網羅されており 、今後学習を進める上で有用なパッケージを把握できます。</p></li>
+<li><p><strong>統計解析ソフトRのスクリプト集（名古屋大学）</strong> – 心理・教育分野向けながら、t検定や分散分析、回帰など基本的な統計手法のRスクリプトが公開されています。コード集として手元に置いて参照できます。</p></li>
+<li><p><strong>その他のチュートリアル</strong>: 筑波大学附属病院統計資料や群馬大学大学院の公開資料 、関西大学による「Rコマンダー入門」 など、大学発の教材も多数あります。書籍では『EZRでやさしく学ぶ統計学』『今日から使える医療統計』『医学研究のためのRによる統計解析入門』等が平易な解説で人気です。英語ですが<strong>CourseraのBiostatistics系列講座</strong>や<strong>DatacampのRコース</strong>も補助的に活用できます。</p></li>
+</ul>
+<p>以上、臨床研究で必要となるRの知識と実践法を網羅的に解説しました。ぜひ本稿を足がかりに、実際の研究データにRを適用してみてください。最初は戸惑うかもしれませんが、豊富なパッケージ資源とコミュニティ情報を活用すれば、必ずや強力な武器としてRを使いこなせるようになるでしょう。分析の効率化と再現性向上にRが大いに役立つことを期待しています。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

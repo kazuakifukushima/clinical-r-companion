@@ -1,0 +1,45 @@
+---
+title: "ギャラリー (Gallery)"
+---
+
+# グラフ・解析手法から探す
+
+やりたいことからコードを探せる逆引きインデックスです。
+
+::: {layout-ncol=2}
+
+### [記述統計 (Table 1)](table1.qmd)
+患者背景表の作成、検定の自動化。
+
+### [仮説検定 (Hypothesis Testing)](hypothesis_testing.qmd)
+t検定、Mann-Whitney、カイ二乗、ANOVAなど。
+
+### [高度な可視化 (Advanced Plots)](advanced_plots.qmd)
+Forest Plot、回帰直線付き散布図。
+
+### [傾向スコアマッチング (PSM)](psm.qmd)
+MatchItによるマッチング、Love Plotによるバランス確認。
+
+### [診断検査 (ROC/AUC)](roc.qmd)
+ROC曲線、AUC、最適カットオフ、感度・特異度。
+
+### [サンプルサイズ計算](sample_size.qmd)
+研究計画時の必要N数計算（t検定、カイ二乗検定）。
+
+### [回帰診断 (Diagnostics)](linear_regression.qmd)
+線形回帰の残差プロット、Q-Qプロット。
+
+### [箱ひげ図 (Boxplot)](visualization.qmd)
+群間の分布比較、t検定の可視化。
+
+### [カプランマイヤー (KM Plot)](survival.qmd)
+生存率曲線、Log-rank検定。
+
+### [ロジスティック回帰](regression.qmd)
+多変量解析、オッズ比の算出。
+
+### [メタアナリシス](meta_analysis.qmd)
+統合解析、フォレストプロット。
+
+
+:::

@@ -1,0 +1,62 @@
+---
+title: "診断検査の精度評価 (ROC/AUC)"
+filters:
+  - webr
+---
+
+# 診断検査の性能評価
+
+新しい検査マーカーの有用性を評価するために、ROC曲線とAUC (Area Under the Curve) を使用します。
+`pROC` パッケージが標準的です。
+
+## 準備
+
+```{webr-r}
+# パッケージのインストールと読み込み
+# webr::install("pROC")
+library(pROC)
+library(ggplot2)
+```
+
+## ROC曲線の作成
+
+`trial` データのマーカー (`marker`) が、腫瘍の反応 (`response`) をどれくらい予測できるか見てみましょう。
+
+```{webr-r}
+# rocオブジェクトの作成
+# response: 0 (No) / 1 (Yes) である必要がありますが、factorでも自動判定されます
+roc_obj <- roc(trial$response, trial$marker)
+
+# 結果の表示（AUCなど）
+roc_obj
+
+# プロット
+ggroc(roc_obj) +
+  theme_classic() +
+  labs(title = paste("ROC Curve (AUC =", round(auc(roc_obj), 3), ")")) +
+  geom_abline(slope = 1, intercept = 1, linetype = "dashed", color = "grey")
+```
+
+## 最適カットオフ値と感度・特異度
+
+Youden index（感度 + 特異度 - 1 が最大になる点）を用いて、最適なカットオフ値を求めます。
+
+```{webr-r}
+# 最適カットオフの算出
+coords(roc_obj, "best", best.method = "youden",
+       ret = c("threshold", "sensitivity", "specificity"))
+```
+
+## 2つの検査の比較
+
+2つのマーカーのAUCに有意差があるかを検定します（DeLong検定）。
+
+```{webr-r}
+# 仮想的にもう一つのマーカーを作成
+trial$marker2 <- trial$marker + rnorm(nrow(trial), 0, 0.5)
+
+roc_obj2 <- roc(trial$response, trial$marker2)
+
+# 検定
+roc.test(roc_obj, roc_obj2)
+```

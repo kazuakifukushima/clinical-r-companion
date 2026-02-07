@@ -1,0 +1,81 @@
+---
+title: "メタアナリシス (Meta-analysis)"
+filters:
+  - webr
+---
+
+# メタアナリシスとは
+
+複数の研究結果を統計的に統合し、より信頼性の高い結論を導く手法です。
+Rの `meta` パッケージが標準的に使われます。
+
+## 2値アウトカムの統合 (Binary Outcomes)
+
+死亡率や発症率などの統合を行います。
+
+```{webr-r}
+# webr::install("meta")
+library(meta)
+
+# サンプルデータ作成
+# event.e: 介入群のイベント数, n.e: 介入群の総数
+# event.c: 対照群のイベント数, n.c: 対照群の総数
+df_meta <- data.frame(
+  study = c("Study A", "Study B", "Study C"),
+  event.e = c(10, 20, 15),
+  n.e = c(100, 150, 120),
+  event.c = c(15, 25, 20),
+  n.c = c(100, 150, 120)
+)
+
+# メタアナリシスの実行 (オッズ比)
+meta_bin <- metabin(event.e = event.e, n.e = n.e,
+                    event.c = event.c, n.c = n.c,
+                    studlab = study,
+                    data = df_meta,
+                    sm = "OR",       # オッズ比
+                    method = "MH",   # Mantel-Haenszel法
+                    random = TRUE)   # 変量効果モデル
+
+summary(meta_bin)
+```
+
+## フォレストプロット (Forest Plot)
+
+結果を視覚化します。
+
+```{webr-r}
+forest(meta_bin,
+       leftcols = c("studlab", "event.e", "n.e", "event.c", "n.c"),
+       leftlabs = c("Study", "Events", "Total", "Events", "Total"),
+       xlab = "Odds Ratio (95% CI)")
+```
+
+## 連続アウトカムの統合 (Continuous Outcomes)
+
+血圧や検査値の平均差 (Mean Difference) を統合します。
+
+```{webr-r}
+# サンプルデータ (mean, sd, n)
+study_names <- c("Study 1", "Study 2", "Study 3")
+n.e <- c(30, 40, 50); mean.e <- c(120, 118, 122); sd.e <- c(10, 12, 11)
+n.c <- c(30, 40, 50); mean.c <- c(125, 124, 126); sd.c <- c(10, 12, 11)
+
+# メタアナリシスの実行 (平均差)
+meta_cont <- metacont(n.e = n.e, mean.e = mean.e, sd.e = sd.e,
+                      n.c = n.c, mean.c = mean.c, sd.c = sd.c,
+                      studlab = study_names,
+                      sm = "MD",       # Mean Difference
+                      random = TRUE)
+
+forest(meta_cont, xlab = "Mean Difference")
+```
+
+## 出版バイアスの評価 (Publication Bias)
+
+ファンネルプロットを使って、小規模な陰性研究が出版されていない可能性を評価します。
+
+```{webr-r}
+funnel(meta_bin)
+metabias(meta_bin, method.bias = "linreg") # Egger's test
+```

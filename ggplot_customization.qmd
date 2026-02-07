@@ -1,0 +1,171 @@
+---
+title: "グラフのカスタマイズ (ggplot2 Customization)"
+filters:
+  - webr
+---
+
+# ggplot2 自由自在
+
+「文字の大きさを変えたい」「X軸の範囲を変えたい」「凡例を消したい」...
+論文作成中に出会う「ちょっとした調整」のテクニックをまとめました。
+
+これらを組み合わせれば、どんなグラフも思い通りに描けるようになります。
+
+```{webr-r}
+library(tidyverse)
+library(gtsummary) # trialデータを使用
+```
+
+## 軸の調整 (Axes)
+
+### 範囲と目盛り (Limits & Breaks)
+
+`scale_x_continuous` (連続値) や `scale_y_continuous` を使います。
+
+```{webr-r}
+trial |>
+  ggplot(aes(x = age, y = marker)) +
+  geom_point() +
+  
+  # X軸の設定
+  scale_x_continuous(
+    limits = c(0, 100),       # 範囲を0〜100に固定
+    breaks = seq(0, 100, 10), # 10刻みで目盛りを表示
+    name = "Patient Age"      # 軸ラベルの変更
+  ) +
+  
+  # Y軸の設定（対数変換など）
+  scale_y_log10(name = "Marker (Log Scale)") # 対数軸にする場合
+```
+
+### 軸の入れ替え (Flip)
+
+箱ひげ図などで、横向きにしたい場合に便利です。
+
+```{webr-r}
+trial |>
+  ggplot(aes(x = grade, y = age)) +
+  geom_boxplot() +
+  coord_flip() # X軸とY軸を入れ替える
+```
+
+## 色と塗りつぶしの変更 (Colors & Fills)
+
+### 手動で色を指定する (Manual)
+
+「A群は赤、B群は青」のように自分で決めたい場合。
+
+```{webr-r}
+trial |>
+  ggplot(aes(x = age, y = marker, color = trt)) +
+  geom_point(size = 3) +
+  
+  # 色の手動指定
+  scale_color_manual(
+    values = c("Drug A" = "red", "Drug B" = "blue"),
+    labels = c("Drug A" = "Existing Drug", "Drug B" = "New Drug") # 凡例ラベルも変更可
+  )
+```
+
+### カラーパレットを使う (Palettes)
+
+センスの良い配色を簡単に適用したい場合。
+
+```{webr-r}
+# Viridis (色覚多様性対応・白黒印刷対応)
+trial |>
+  ggplot(aes(x = grade, fill = grade)) +
+  geom_bar() +
+  scale_fill_viridis_d() # d: discrete (離散値用)
+
+# RColorBrewer
+trial |>
+  ggplot(aes(x = grade, fill = grade)) +
+  geom_bar() +
+  scale_fill_brewer(palette = "Set1")
+```
+
+## 凡例の調整 (Legends)
+
+### 位置の変更と削除
+
+`theme()` 関数の中で制御します。
+
+```{webr-r}
+p <- trial |>
+  ggplot(aes(x = age, y = marker, color = trt)) +
+  geom_point()
+
+# 凡例を下に配置
+p + theme(legend.position = "bottom")
+
+# 凡例を消す
+p + theme(legend.position = "none")
+
+# グラフの中に配置 (座標指定: 0-1)
+p + theme(legend.position = c(0.8, 0.8))
+```
+
+## テキストとアノテーション (Text & Annotation)
+
+### タイトル・キャプション
+
+`labs()` 関数でまとめて設定します。
+
+```{webr-r}
+p + labs(
+  title = "Main Title (Figure 1)",
+  subtitle = "Subtitle describes the plot content",
+  caption = "Data source: gtsummary trial dataset",
+  x = "Age (years)",
+  y = "Marker Level (ng/mL)",
+  color = "Treatment Group" # 凡例のタイトル
+)
+```
+
+### グラフ内に文字を書く
+
+「p < 0.05」や矢印などを書き込みたい場合。
+
+```{webr-r}
+p + 
+  annotate("text", x = 80, y = 3.0, label = "Outliers?", color = "red", size = 5) +
+  annotate("rect", xmin = 75, xmax = 85, ymin = 2.5, ymax = 3.5, alpha = 0.2, fill = "red")
+```
+
+## テーマの詳細設定 (Theme Customization)
+
+文字の大きさ、角度、背景色など、グラフの「見た目」の全てを調整できます。
+
+```{webr-r}
+p + theme_bw() + # 基本テーマ
+  theme(
+    # テキスト設定
+    text = element_text(family = "sans"),
+    plot.title = element_text(size = 20, face = "bold", hjust = 0.5), # タイトル中央寄せ
+    axis.text.x = element_text(angle = 45, hjust = 1), # X軸ラベルを45度回転
+    
+    # 背景・枠線設定
+    panel.background = element_rect(fill = "white"),
+    panel.grid.major = element_line(color = "grey90", linetype = "dashed"),
+    panel.border = element_rect(color = "black", fill = NA, size = 1)
+  )
+```
+
+## ファセット (Faceting)
+
+データをグループごとに分割して表示します。
+
+```{webr-r}
+# グレードごとに分割
+trial |>
+  ggplot(aes(x = age, y = marker)) +
+  geom_point() +
+  facet_wrap(~ grade) 
+
+# スケールを自由にする (y軸の範囲を個別に設定)
+trial |>
+  ggplot(aes(x = age, y = marker)) +
+  geom_point() +
+  facet_wrap(~ grade, scales = "free_y")
+```
